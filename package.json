@@ -1,0 +1,81 @@
+{
+    "name": "@debounce-kit/core",
+    "version": "1.0.0",
+    "description": "Strictly typed, framework-agnostic debounce and throttle utilities. Zero `any` types, perfect TypeScript inference.",
+    "main": "dist/core.js",
+    "types": "dist/core.d.ts",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": "./dist/core.js",
+            "types": "./dist/core.d.ts"
+        },
+        "./react": {
+            "import": "./dist/react.js",
+            "types": "./dist/react.d.ts"
+        },
+        "./vue": {
+            "import": "./dist/vue.js",
+            "types": "./dist/vue.d.ts"
+        }
+    },
+    "peerDependencies": {
+        "react": ">=16.8.0",
+        "vue": ">=3.0.0"
+    },
+    "peerDependenciesMeta": {
+        "react": {
+            "optional": true
+        },
+        "vue": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@types/node": "^25.5.0",
+        "@types/react": "^19.2.14",
+        "react": "^18.2.0",
+        "typescript": "^5.0.0",
+        "vite": "^8.0.1",
+        "vite-plugin-dts": "^4.5.4",
+        "vue": "^3.3.0"
+    },
+    "scripts": {
+        "build": "npm run typecheck && vite build",
+        "typecheck": "tsc --noEmit",
+        "clean": "rm -rf dist",
+        "prebuild": "npm run clean",
+        "prepare": "npm run build",
+        "dev": "vite build --watch",
+        "lint": "tsc --noEmit --strict"
+    },
+    "keywords": [
+        "debounce",
+        "throttle",
+        "typescript",
+        "react",
+        "vue",
+        "hooks",
+        "composables",
+        "utility",
+        "zero-any",
+        "framework-agnostic",
+        "performance",
+        "event-handling"
+    ],
+    "author": "",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/debounce-kit"
+    },
+    "bugs": {
+        "url": "https://github.com/yourusername/debounce-kit/issues"
+    },
+    "homepage": "https://github.com/yourusername/debounce-kit#readme",
+    "files": [
+        "dist",
+        "package.json",
+        "README.md"
+    ]
+}

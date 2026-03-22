@@ -1,0 +1,86 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.tsc-out/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.production.local
+.env.development.local
+.env.test.local
+
+# IDE and Editor
+.vscode/
+.vscode-test/
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+.idea_modules/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+.project
+.pydevproject
+.settings/
+*.iml
+.DS_Store
+*.orig
+
+# Testing and Coverage
+coverage/
+.nyc_output/
+test-results/
+*.lcov
+.jest-cache/
+.mocha-cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.apdisk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Misc
+.cache/
+.turbo/
+.next/
+.nuxt/
+dist-ssr/
+out/
+.cache-loader
+*.bak
+*.tmp
+temp/
+tmp/
+
+# Local development
+.dev.env
+.local/
+
