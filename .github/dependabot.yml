@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Check npm dependencies
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '04:00'
+      timezone: UTC
+    open-pull-requests-limit: 10
+    reviewers:
+      - 'owner'
+    labels:
+      - 'dependencies'
+      - 'npm'
+    commit-message:
+      prefix: 'chore(deps):'
+      prefix-major: 'chore(deps)!:'
+      include: 'scope'
+    allow:
+      - dependency-type: 'production'
+      - dependency-type: 'development'
+    rebase-strategy: 'auto'
+    versioning-strategy: 'auto'
+    pull-request-branch-name:
+      separator: '/'

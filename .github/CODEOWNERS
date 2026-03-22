@@ -1,0 +1,35 @@
+# Code Owners for this repository
+
+# GitHub will automatically assign reviews based on these patterns
+
+# All files
+
+- @owner
+
+# Core debounce/throttle implementations
+
+/src/core/\*\* @owner
+
+# Framework integrations
+
+/src/integrations/react.ts @owner
+/src/integrations/vue.ts @owner
+
+# Type definitions
+
+/src/types/\*\* @owner
+
+# Build and package configuration
+
+package.json @owner
+vite.config.ts @owner
+tsconfig.json @owner
+
+# GitHub configuration
+
+/.github/\*\* @owner
+
+# Documentation
+
+README.md @owner
+CONTRIBUTING.md @owner
