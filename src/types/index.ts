@@ -1,70 +1,77 @@
 /**
- * Options for configuring debounce behavior
+ * Options for configuring debounce behavior.
  */
 export interface DebounceOptions {
-    /**
-     * If true, invoke on the leading edge of the timeout
-     * @default false
-     */
-    leading?: boolean;
+  /**
+   * Invoke on the leading edge of the timeout.
+   * @default false
+   */
+  leading?: boolean;
 
-    /**
-     * If true, invoke on the trailing edge of the timeout
-     * @default true
-     */
-    trailing?: boolean;
+  /**
+   * Invoke on the trailing edge of the timeout.
+   * @default true
+   */
+  trailing?: boolean;
 
-    /**
-     * Maximum time the function can be delayed before forced invocation
-     * @default undefined (no maximum wait)
-     */
-    maxWait?: number;
+  /**
+   * Maximum time (ms) the function can be delayed before it is force-invoked.
+   * Effectively turns the debounce into a throttle with a `wait`-ms cooldown.
+   * @default undefined — no maximum wait
+   */
+  maxWait?: number;
 }
 
 /**
- * A debounced function with lifecycle management
- */
-export interface DebouncedFunction<Args extends unknown[]> {
-    /**
-     * Call the debounced function with arguments
-     */
-    (...args: Args): void;
-
-    /**
-     * Cancel any pending invocation
-     */
-    cancel: () => void;
-
-    /**
-     * Flush pending invocation immediately
-     */
-    flush: () => void;
-
-    /**
-     * Check if an invocation is pending
-     */
-    pending: () => boolean;
-}
-
-/**
- * Options for configuring throttle behavior
+ * Options for configuring throttle behavior.
  */
 export interface ThrottleOptions {
-    /**
-     * If true, invoke on the leading edge
-     * @default true
-     */
-    leading?: boolean;
+  /**
+   * Invoke on the leading edge of each throttle interval.
+   * @default true
+   */
+  leading?: boolean;
 
-    /**
-     * If true, invoke on the trailing edge
-     * @default true
-     */
-    trailing?: boolean;
+  /**
+   * Invoke on the trailing edge of each throttle interval.
+   * @default true
+   */
+  trailing?: boolean;
 }
 
 /**
- * A throttled function with lifecycle management
+ * A debounced function with lifecycle-management helpers.
+ *
+ * @template Args   - Tuple of argument types the wrapped function accepts.
+ * @template Return - Return type of the wrapped function.
+ *
+ * The debounced call itself always returns `void` because the actual
+ * invocation is deferred. Use `flush()` to obtain the return value.
  */
-export interface ThrottledFunction<Args extends unknown[]>
-    extends DebouncedFunction<Args> { }
+export interface DebouncedFunction<Args extends unknown[], Return = void> {
+  /** Schedule (or reschedule) a deferred invocation with these arguments. */
+  (...args: Args): void;
+
+  /** Cancel any pending invocation without executing it. */
+  cancel(): void;
+
+  /**
+   * Execute any pending invocation immediately and return the result,
+   * or return the result of the last completed invocation if nothing is pending.
+   */
+  flush(): Return | undefined;
+
+  /** Returns `true` if an invocation is currently pending. */
+  pending(): boolean;
+}
+
+/**
+ * A throttled function — identical API to {@link DebouncedFunction}.
+ *
+ * @template Args   - Tuple of argument types the wrapped function accepts.
+ * @template Return - Return type of the wrapped function.
+ */
+export type ThrottledFunction<Args extends unknown[], Return = void> = DebouncedFunction<
+  Args,
+  Return
+>;

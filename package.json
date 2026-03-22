@@ -1,81 +1,87 @@
 {
-    "name": "@debounce-kit/core",
-    "version": "1.0.0",
-    "description": "Strictly typed, framework-agnostic debounce and throttle utilities. Zero `any` types, perfect TypeScript inference.",
-    "main": "dist/core.js",
-    "types": "dist/core.d.ts",
-    "type": "module",
-    "exports": {
-        ".": {
-            "import": "./dist/core.js",
-            "types": "./dist/core.d.ts"
-        },
-        "./react": {
-            "import": "./dist/react.js",
-            "types": "./dist/react.d.ts"
-        },
-        "./vue": {
-            "import": "./dist/vue.js",
-            "types": "./dist/vue.d.ts"
-        }
+  "name": "@debounce-kit/core",
+  "version": "1.0.0",
+  "description": "Strictly typed, framework-agnostic debounce and throttle utilities. Zero `any` types, perfect TypeScript inference.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
     },
-    "peerDependencies": {
-        "react": ">=16.8.0",
-        "vue": ">=3.0.0"
+    "./react": {
+      "import": "./dist/react.js",
+      "types": "./dist/react.d.ts"
     },
-    "peerDependenciesMeta": {
-        "react": {
-            "optional": true
-        },
-        "vue": {
-            "optional": true
-        }
-    },
-    "devDependencies": {
-        "@types/node": "^25.5.0",
-        "@types/react": "^19.2.14",
-        "react": "^18.2.0",
-        "typescript": "^5.0.0",
-        "vite": "^8.0.1",
-        "vite-plugin-dts": "^4.5.4",
-        "vue": "^3.3.0"
-    },
-    "scripts": {
-        "build": "npm run typecheck && vite build",
-        "typecheck": "tsc --noEmit",
-        "clean": "rm -rf dist",
-        "prebuild": "npm run clean",
-        "prepare": "npm run build",
-        "dev": "vite build --watch",
-        "lint": "tsc --noEmit --strict"
-    },
-    "keywords": [
-        "debounce",
-        "throttle",
-        "typescript",
-        "react",
-        "vue",
-        "hooks",
-        "composables",
-        "utility",
-        "zero-any",
-        "framework-agnostic",
-        "performance",
-        "event-handling"
-    ],
-    "author": "",
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/yourusername/debounce-kit"
-    },
-    "bugs": {
-        "url": "https://github.com/yourusername/debounce-kit/issues"
-    },
-    "homepage": "https://github.com/yourusername/debounce-kit#readme",
-    "files": [
-        "dist",
-        "package.json",
-        "README.md"
-    ]
+    "./vue": {
+      "import": "./dist/vue.js",
+      "types": "./dist/vue.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "package.json",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "vue": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "vue": { "optional": true }
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.0",
+    "react": "^18.2.0",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.0.0",
+    "vue": "^3.3.0"
+  },
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
+    "clean": "rm -rf dist",
+    "validate": "npm run typecheck && npm run lint && npm run format:check",
+    "prepublishOnly": "npm run validate && npm run build"
+  },
+  "keywords": [
+    "debounce",
+    "throttle",
+    "typescript",
+    "react",
+    "vue",
+    "hooks",
+    "composables",
+    "utility",
+    "zero-any",
+    "framework-agnostic",
+    "performance",
+    "event-handling"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/debounce-kit"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/debounce-kit/issues"
+  },
+  "homepage": "https://github.com/yourusername/debounce-kit#readme"
 }
