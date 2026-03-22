@@ -9,7 +9,7 @@ This project uses GitHub Actions for continuous integration and deployment. All 
 #### 1. **CI Workflow** (`ci.yml`)
 
 - **Triggers**: Pushes to `main`/`develop`, Pull Requests
-- **Runs on**: Node.js 18.x, 20.x, 22.x (matrix)
+- **Runs on**: Node.js 18.x, 24.x, 22.x (matrix)
 - **Tasks**:
   - Installs dependencies
   - Validates code quality (typecheck, lint, format)
@@ -76,7 +76,7 @@ To enable automatic npm publishing:
 4. Enable:
    - ✅ Require a pull request before merging
    - ✅ Require status checks to pass before merging
-   - Select `validate (18.x, 20.x, 22.x)` and `code-quality` as required
+   - Select `validate (18.x, 24.x, 22.x)` and `code-quality` as required
 
 #### Step 3: Update Repository Topics (Optional)
 
@@ -181,7 +181,7 @@ npm run format
    - Fix issues locally, then push
 
 5. **Test multiple Node versions**:
-   - CI runs on 18.x, 20.x, 22.x
+   - CI runs on 18.x, 24.x, 22.x
    - Ensure compatibility across versions
 
 ### Scripts Reference

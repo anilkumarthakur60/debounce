@@ -96,7 +96,7 @@ git push origin main --follow-tags
 
 ## Configuration Notes
 
-- **Node versions**: Pinned to LTS (18.x, 20.x) and latest (22.x)
+- **Node versions**: Pinned to LTS (18.x, 24.x) and latest (22.x)
 - **npm registry**: Uses official npmjs.org
 - **Branch protection**: Recommended for main branch
 - **Status checks**: All CI jobs must pass before merge
