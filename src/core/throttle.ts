@@ -1,21 +1,17 @@
 import type { ThrottledFunction, ThrottleOptions } from '../types/index';
 
 /**
- * Creates a throttled function that invokes `func` at most once per `wait` milliseconds.
+ * Creates a throttled function that invokes `func` at most once per `wait` ms.
+ *
+ * Honors `leading`, `trailing`, an optional `maxWait` cap, and an `AbortSignal`
+ * for lifetime control.
  *
  * @template Args   - The argument types of the function to throttle
  * @template Return - The return type of the function to throttle
- * @param func - The function to throttle
- * @param wait - The number of milliseconds to throttle
- * @param options - Configuration options
- * @returns A throttled function with `cancel`, `flush`, and `pending` methods
  *
  * @example
  * ```typescript
- * const handleScroll = throttle((event: Event) => {
- *   console.log('Scroll position:', window.scrollY);
- * }, 100);
- *
+ * const handleScroll = throttle(() => trackPosition(), 100);
  * window.addEventListener('scroll', handleScroll);
  * ```
  */
@@ -24,15 +20,15 @@ export function throttle<Args extends unknown[], Return = void>(
   wait: number,
   options?: ThrottleOptions
 ): ThrottledFunction<Args, Return> {
-  const { leading = true, trailing = true } = options || {};
+  const { leading = true, trailing = true, maxWait, signal } = options ?? {};
+  const resolvedMaxWait = maxWait !== undefined ? Math.max(maxWait, wait) : wait;
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
-  let maxWaitTimeoutId: ReturnType<typeof setTimeout> | undefined;
-  let lastInvokeTime = leading ? 0 : Date.now();
+  let lastInvokeTime: number | undefined;
   let lastArgs: Args | undefined;
-  // Capture call context once at entry for use in deferred setTimeout callbacks
   let callContext: unknown;
   let result: Return | undefined;
+  let aborted = false;
 
   function invokeFunc(time: number, args: Args, context: unknown): Return {
     lastArgs = undefined;
@@ -41,50 +37,53 @@ export function throttle<Args extends unknown[], Return = void>(
     return result;
   }
 
+  function clearTimers(): void {
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+      timeoutId = undefined;
+    }
+  }
+
   const throttled = function (this: unknown, ...args: Args): void {
+    if (aborted) return;
+
     const time = Date.now();
-    const isInvoking = lastInvokeTime === 0 && !leading ? false : time - lastInvokeTime >= wait;
+    // First call: with leading=true, fire immediately. With leading=false,
+    // schedule for `wait` ms from now.
+    const isFirstCall = lastInvokeTime === undefined;
+    const elapsed = isFirstCall ? 0 : time - (lastInvokeTime as number);
+    const isInvoking = isFirstCall ? leading : elapsed >= resolvedMaxWait;
 
     lastArgs = args;
     callContext = this;
 
     if (isInvoking) {
       invokeFunc(time, args, this);
-      if (timeoutId !== undefined) {
-        clearTimeout(timeoutId);
-        timeoutId = undefined;
-      }
-      if (maxWaitTimeoutId !== undefined) {
-        clearTimeout(maxWaitTimeoutId);
-        maxWaitTimeoutId = undefined;
-      }
+      clearTimers();
       return;
     }
 
-    if (!timeoutId && trailing) {
-      timeoutId = setTimeout(
-        () => {
-          if (lastArgs !== undefined) {
-            invokeFunc(Date.now(), lastArgs, callContext);
-          }
-          timeoutId = undefined;
-        },
-        wait - (time - lastInvokeTime)
-      );
+    if (isFirstCall && !leading) {
+      // Initialize the cooldown clock so trailing fires at wait ms from first call.
+      lastInvokeTime = time;
+    }
+
+    if (timeoutId === undefined && trailing) {
+      const remaining = Math.max(0, resolvedMaxWait - elapsed);
+      timeoutId = setTimeout(() => {
+        timeoutId = undefined;
+        if (lastArgs !== undefined) {
+          invokeFunc(Date.now(), lastArgs, callContext);
+        }
+      }, remaining);
     }
   };
 
   throttled.cancel = (): void => {
-    if (timeoutId !== undefined) {
-      clearTimeout(timeoutId);
-    }
-    if (maxWaitTimeoutId !== undefined) {
-      clearTimeout(maxWaitTimeoutId);
-    }
-    timeoutId = undefined;
-    maxWaitTimeoutId = undefined;
+    clearTimers();
     lastArgs = undefined;
-    lastInvokeTime = leading ? 0 : Date.now();
+    callContext = undefined;
+    lastInvokeTime = undefined;
   };
 
   throttled.flush = (): Return | undefined => {
@@ -95,9 +94,22 @@ export function throttle<Args extends unknown[], Return = void>(
     return result;
   };
 
-  throttled.pending = (): boolean => {
-    return timeoutId !== undefined || maxWaitTimeoutId !== undefined;
-  };
+  throttled.pending = (): boolean => timeoutId !== undefined;
+
+  if (signal) {
+    if (signal.aborted) {
+      aborted = true;
+    } else {
+      signal.addEventListener(
+        'abort',
+        () => {
+          aborted = true;
+          throttled.cancel();
+        },
+        { once: true }
+      );
+    }
+  }
 
   return throttled;
 }

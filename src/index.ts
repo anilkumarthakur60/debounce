@@ -9,10 +9,20 @@
  * import { useDebounce } from '@debounce-kit/core/vue';
  * ```
  */
-export { debounce, throttle } from './core/index';
+export {
+  debounce,
+  throttle,
+  rafThrottle,
+  idleDebounce,
+  debounceByKey,
+  debounceAsync,
+} from './core/index';
 export type {
   DebouncedFunction,
   DebounceOptions,
   ThrottledFunction,
   ThrottleOptions,
+  DebouncedAsyncFunction,
+  DebounceAsyncOptions,
+  KeyedDebouncedFunction,
 } from './types/index';

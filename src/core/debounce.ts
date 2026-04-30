@@ -4,8 +4,9 @@ import type { DebouncedFunction, DebounceOptions } from '../types/index';
  * Creates a debounced function that delays invoking `func` until after `wait`
  * milliseconds have elapsed since the last time it was called.
  *
- * Supports leading-edge invocation, trailing-edge invocation, and a `maxWait`
- * cap that forces invocation if the function keeps being called continuously.
+ * Supports leading-edge invocation, trailing-edge invocation, a `maxWait` cap
+ * that forces invocation if calls keep coming, and an `AbortSignal` to wire
+ * cleanup to an external lifetime.
  *
  * @template Args   - Tuple of argument types the wrapped function accepts.
  * @template Return - Return type of the wrapped function.
@@ -31,10 +32,9 @@ export function debounce<Args extends unknown[], Return = void>(
   wait: number,
   options?: DebounceOptions
 ): DebouncedFunction<Args, Return> {
-  const { leading = false, trailing = true, maxWait } = options ?? {};
+  const { leading = false, trailing = true, maxWait, signal } = options ?? {};
   const hasMaxWait = maxWait !== undefined;
-  // When maxWait is set, the effective max-wait is at least `wait`.
-  const resolvedMaxWait = hasMaxWait ? Math.max(maxWait as number, wait) : 0;
+  const resolvedMaxWait = hasMaxWait ? Math.max(maxWait, wait) : 0;
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
   let maxWaitTimeoutId: ReturnType<typeof setTimeout> | undefined;
@@ -43,8 +43,18 @@ export function debounce<Args extends unknown[], Return = void>(
   let lastArgs: Args | undefined;
   let callContext: unknown;
   let result: Return | undefined;
+  let aborted = false;
 
-  // ─── Internal helpers ────────────────────────────────────────────────────
+  function clearTimers(): void {
+    if (timeoutId !== undefined) {
+      clearTimeout(timeoutId);
+      timeoutId = undefined;
+    }
+    if (maxWaitTimeoutId !== undefined) {
+      clearTimeout(maxWaitTimeoutId);
+      maxWaitTimeoutId = undefined;
+    }
+  }
 
   function invokeFunc(time: number): Return {
     const args = lastArgs as Args;
@@ -52,42 +62,27 @@ export function debounce<Args extends unknown[], Return = void>(
     lastArgs = undefined;
     callContext = undefined;
     lastInvokeTime = time;
-    // `apply` thisArg is typed `any` in lib.d.ts — no explicit `any` here.
     result = func.apply(context, args) as Return;
     return result;
   }
 
-  /**
-   * Returns `true` when enough time has passed to trigger a new invocation.
-   * Evaluated on every call and also when the trailing timer expires.
-   */
   function shouldInvoke(time: number): boolean {
-    if (lastCallTime === undefined) {
-      // Very first call ever.
-      return true;
-    }
+    if (lastCallTime === undefined) return true;
     const timeSinceLastCall = time - lastCallTime;
     const timeSinceLastInvoke = time - lastInvokeTime;
     return (
       timeSinceLastCall >= wait ||
-      timeSinceLastCall < 0 || // system clock moved backward
+      timeSinceLastCall < 0 ||
       (hasMaxWait && timeSinceLastInvoke >= resolvedMaxWait)
     );
   }
 
   function trailingEdge(time: number): Return | undefined {
-    timeoutId = undefined;
-
-    // Always cancel the maxWait timer when the trailing edge fires.
-    if (maxWaitTimeoutId !== undefined) {
-      clearTimeout(maxWaitTimeoutId);
-      maxWaitTimeoutId = undefined;
-    }
-
+    // Clear BOTH timers — whichever didn't fire would otherwise leak.
+    clearTimers();
     if (trailing && lastArgs !== undefined) {
       return invokeFunc(time);
     }
-
     lastArgs = undefined;
     callContext = undefined;
     return result;
@@ -99,7 +94,6 @@ export function debounce<Args extends unknown[], Return = void>(
       trailingEdge(time);
       return;
     }
-    // Not time yet — reschedule for the remaining duration.
     const timeSinceLastCall = lastCallTime !== undefined ? time - lastCallTime : 0;
     const timeSinceLastInvoke = time - lastInvokeTime;
     const timeWaiting = wait - timeSinceLastCall;
@@ -112,14 +106,17 @@ export function debounce<Args extends unknown[], Return = void>(
   function leadingEdge(time: number): void {
     lastInvokeTime = time;
     timeoutId = setTimeout(timerExpired, wait);
+    if (hasMaxWait) {
+      maxWaitTimeoutId = setTimeout(timerExpired, resolvedMaxWait);
+    }
     if (leading) {
       invokeFunc(time);
     }
   }
 
-  // ─── Public debounced function ───────────────────────────────────────────
-
   const debounced = function (this: unknown, ...args: Args): void {
+    if (aborted) return;
+
     const time = Date.now();
     const isInvoking = shouldInvoke(time);
 
@@ -129,44 +126,24 @@ export function debounce<Args extends unknown[], Return = void>(
 
     if (isInvoking) {
       if (timeoutId === undefined) {
-        // First call in a new quiet period.
         leadingEdge(time);
         return;
       }
       if (hasMaxWait) {
-        // maxWait expired while the debounce timer was ticking:
-        // invoke immediately and restart the wait window.
-        clearTimeout(timeoutId);
+        clearTimers();
         timeoutId = setTimeout(timerExpired, wait);
+        maxWaitTimeoutId = setTimeout(timerExpired, resolvedMaxWait);
         invokeFunc(time);
         return;
       }
     }
 
-    // Reset the trailing timer.
-    if (timeoutId !== undefined) {
-      clearTimeout(timeoutId);
-    }
+    if (timeoutId !== undefined) clearTimeout(timeoutId);
     timeoutId = setTimeout(timerExpired, wait);
-
-    // Start the maxWait guard timer (only once per quiet period).
-    if (hasMaxWait && maxWaitTimeoutId === undefined) {
-      const timeSinceLastInvoke = time - lastInvokeTime;
-      maxWaitTimeoutId = setTimeout(timerExpired, resolvedMaxWait - timeSinceLastInvoke);
-    }
   };
 
-  // ─── Helpers ─────────────────────────────────────────────────────────────
-
   debounced.cancel = (): void => {
-    if (timeoutId !== undefined) {
-      clearTimeout(timeoutId);
-      timeoutId = undefined;
-    }
-    if (maxWaitTimeoutId !== undefined) {
-      clearTimeout(maxWaitTimeoutId);
-      maxWaitTimeoutId = undefined;
-    }
+    clearTimers();
     lastCallTime = undefined;
     lastArgs = undefined;
     callContext = undefined;
@@ -174,13 +151,28 @@ export function debounce<Args extends unknown[], Return = void>(
   };
 
   debounced.flush = (): Return | undefined => {
-    if (timeoutId !== undefined) {
+    if (timeoutId !== undefined || maxWaitTimeoutId !== undefined) {
       return trailingEdge(Date.now());
     }
     return result;
   };
 
   debounced.pending = (): boolean => timeoutId !== undefined || maxWaitTimeoutId !== undefined;
+
+  if (signal) {
+    if (signal.aborted) {
+      aborted = true;
+    } else {
+      signal.addEventListener(
+        'abort',
+        () => {
+          aborted = true;
+          debounced.cancel();
+        },
+        { once: true }
+      );
+    }
+  }
 
   return debounced;
 }

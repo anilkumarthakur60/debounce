@@ -24,9 +24,17 @@ export default [
         // Browser + timer globals (no DOM types lib needed in lint)
         setTimeout: 'readonly',
         clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
         console: 'readonly',
         window: 'readonly',
         document: 'readonly',
+        globalThis: 'readonly',
+        performance: 'readonly',
+        AbortController: 'readonly',
+        AbortSignal: 'readonly',
+        DOMException: 'readonly',
+        FrameRequestCallback: 'readonly',
       },
     },
     plugins: {
@@ -39,6 +47,9 @@ export default [
 
       // ── TypeScript ───────────────────────────────────────────────────────
       ...tsPlugin.configs.recommended.rules,
+      // TS function overloads trigger ESLint core no-redeclare; TS handles it.
+      'no-redeclare': 'off',
+      '@typescript-eslint/no-redeclare': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': [
         'error',

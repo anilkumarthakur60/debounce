@@ -20,6 +20,13 @@ export interface DebounceOptions {
    * @default undefined — no maximum wait
    */
   maxWait?: number;
+
+  /**
+   * If provided, aborting the signal cancels any pending invocation and
+   * permanently disables the debounced function. Subsequent calls become no-ops.
+   * Useful for tying lifetime to a `fetch`/component scope.
+   */
+  signal?: AbortSignal;
 }
 
 /**
@@ -36,6 +43,50 @@ export interface ThrottleOptions {
    * Invoke on the trailing edge of each throttle interval.
    * @default true
    */
+  trailing?: boolean;
+
+  /**
+   * Optional cap that forces the throttled function to fire if calls keep
+   * coming continuously beyond `maxWait` ms. Defaults to `wait` (standard
+   * throttle behavior). Set to `Infinity` to disable.
+   */
+  maxWait?: number;
+
+  /**
+   * Aborting the signal cancels pending invocations and disables the throttle.
+   */
+  signal?: AbortSignal;
+}
+
+/**
+ * Options for `debounceAsync`.
+ */
+export interface DebounceAsyncOptions {
+  /**
+   * If true, the previous in-flight promise is aborted via AbortSignal when a
+   * new debounced call arrives. The wrapped async function receives the signal
+   * as the last argument (when `passSignal` is true) or via `options.signal`.
+   * @default true
+   */
+  abortInFlight?: boolean;
+
+  /**
+   * If true, the wrapped function is called with an AbortSignal appended as
+   * the last argument. Use this to cancel `fetch` requests.
+   * @default false
+   */
+  passSignal?: boolean;
+
+  /**
+   * Optional external AbortSignal — aborting it rejects all pending and
+   * in-flight invocations.
+   */
+  signal?: AbortSignal;
+
+  /** Invoke on the leading edge. @default false */
+  leading?: boolean;
+
+  /** Invoke on the trailing edge. @default true */
   trailing?: boolean;
 }
 
@@ -75,3 +126,28 @@ export type ThrottledFunction<Args extends unknown[], Return = void> = Debounced
   Args,
   Return
 >;
+
+/**
+ * An async-aware debounced function.
+ *
+ * Calling it returns a Promise that resolves with the result of the *next*
+ * actual invocation (or rejects if cancelled / aborted).
+ */
+export interface DebouncedAsyncFunction<Args extends unknown[], Return> {
+  (...args: Args): Promise<Return>;
+  cancel(reason?: unknown): void;
+  flush(): Promise<Return | undefined>;
+  pending(): boolean;
+}
+
+/**
+ * A keyed debounce factory — one independent debounced function per key.
+ */
+export interface KeyedDebouncedFunction<Args extends unknown[], Return = void> {
+  (key: string, ...args: Args): void;
+  cancel(key?: string): void;
+  flush(key?: string): Return | undefined;
+  pending(key?: string): boolean;
+  /** Number of currently active per-key debouncers. */
+  size(): number;
+}
