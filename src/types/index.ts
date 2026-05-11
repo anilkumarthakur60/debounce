@@ -141,6 +141,20 @@ export interface DebouncedAsyncFunction<Args extends unknown[], Return> {
 }
 
 /**
+ * Options unique to `debounceByKey`.
+ */
+export interface DebounceByKeyOptions extends DebounceOptions {
+  /**
+   * Maximum number of distinct keys to retain at once. When exceeded, the
+   * least-recently-used key's pending invocation is flushed (trailing) or
+   * cancelled and its entry evicted. Prevents unbounded growth on apps with
+   * high-cardinality key spaces.
+   * @default Infinity
+   */
+  maxKeys?: number;
+}
+
+/**
  * A keyed debounce factory — one independent debounced function per key.
  */
 export interface KeyedDebouncedFunction<Args extends unknown[], Return = void> {

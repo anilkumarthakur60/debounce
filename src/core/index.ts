@@ -19,4 +19,5 @@ export type {
   DebouncedAsyncFunction,
   DebounceAsyncOptions,
   KeyedDebouncedFunction,
+  DebounceByKeyOptions,
 } from '../types/index';

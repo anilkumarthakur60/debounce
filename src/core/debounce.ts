@@ -38,7 +38,7 @@ export function debounce<Args extends unknown[], Return = void>(
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined;
   let maxWaitTimeoutId: ReturnType<typeof setTimeout> | undefined;
-  let lastInvokeTime = 0;
+  let lastInvokeTime: number | undefined;
   let lastCallTime: number | undefined;
   let lastArgs: Args | undefined;
   let callContext: unknown;
@@ -69,7 +69,7 @@ export function debounce<Args extends unknown[], Return = void>(
   function shouldInvoke(time: number): boolean {
     if (lastCallTime === undefined) return true;
     const timeSinceLastCall = time - lastCallTime;
-    const timeSinceLastInvoke = time - lastInvokeTime;
+    const timeSinceLastInvoke = lastInvokeTime !== undefined ? time - lastInvokeTime : Infinity;
     return (
       timeSinceLastCall >= wait ||
       timeSinceLastCall < 0 ||
@@ -95,7 +95,7 @@ export function debounce<Args extends unknown[], Return = void>(
       return;
     }
     const timeSinceLastCall = lastCallTime !== undefined ? time - lastCallTime : 0;
-    const timeSinceLastInvoke = time - lastInvokeTime;
+    const timeSinceLastInvoke = lastInvokeTime !== undefined ? time - lastInvokeTime : 0;
     const timeWaiting = wait - timeSinceLastCall;
     const remaining = hasMaxWait
       ? Math.min(timeWaiting, resolvedMaxWait - timeSinceLastInvoke)
@@ -147,7 +147,7 @@ export function debounce<Args extends unknown[], Return = void>(
     lastCallTime = undefined;
     lastArgs = undefined;
     callContext = undefined;
-    lastInvokeTime = 0;
+    lastInvokeTime = undefined;
   };
 
   debounced.flush = (): Return | undefined => {

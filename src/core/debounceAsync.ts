@@ -119,16 +119,17 @@ export function debounceAsync<Args extends unknown[], Return>(
   }
 
   function joinWaiting(): Promise<Return> {
-    if (!waitingPromise) {
-      waitingPromise = new Promise<Return>((resolve, reject) => {
-        waitingResolvers.push({ resolve, reject });
-      });
-    } else {
-      // Subscribe a new resolver to the same shared promise.
-      waitingPromise = new Promise<Return>((resolve, reject) => {
+    if (waitingPromise) {
+      // Add a resolver to the existing group; every member is settled together
+      // via settleGroup, so the new resolver receives the same outcome as the
+      // shared promise.
+      return new Promise<Return>((resolve, reject) => {
         waitingResolvers.push({ resolve, reject });
       });
     }
+    waitingPromise = new Promise<Return>((resolve, reject) => {
+      waitingResolvers.push({ resolve, reject });
+    });
     return waitingPromise;
   }
 

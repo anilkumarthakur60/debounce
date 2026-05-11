@@ -7,41 +7,108 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": ["./dist/react.d.ts"],
+      "vue": ["./dist/vue.d.ts"],
+      "svelte": ["./dist/svelte.d.ts"],
+      "solid": ["./dist/solid.d.ts"],
+      "angular": ["./dist/angular.d.ts"],
+      "preact": ["./dist/preact.d.ts"],
+      "qwik": ["./dist/qwik.d.ts"],
+      "lit": ["./dist/lit.d.ts"]
+    }
+  },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./react": {
-      "types": "./dist/react.d.ts",
-      "import": "./dist/react.js",
-      "require": "./dist/react.cjs"
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
     },
     "./vue": {
-      "types": "./dist/vue.d.ts",
-      "import": "./dist/vue.js",
-      "require": "./dist/vue.cjs"
+      "import": {
+        "types": "./dist/vue.d.ts",
+        "default": "./dist/vue.js"
+      },
+      "require": {
+        "types": "./dist/vue.d.cts",
+        "default": "./dist/vue.cjs"
+      }
     },
     "./svelte": {
-      "types": "./dist/svelte.d.ts",
-      "import": "./dist/svelte.js",
-      "require": "./dist/svelte.cjs"
+      "import": {
+        "types": "./dist/svelte.d.ts",
+        "default": "./dist/svelte.js"
+      },
+      "require": {
+        "types": "./dist/svelte.d.cts",
+        "default": "./dist/svelte.cjs"
+      }
     },
     "./solid": {
-      "types": "./dist/solid.d.ts",
-      "import": "./dist/solid.js",
-      "require": "./dist/solid.cjs"
+      "import": {
+        "types": "./dist/solid.d.ts",
+        "default": "./dist/solid.js"
+      },
+      "require": {
+        "types": "./dist/solid.d.cts",
+        "default": "./dist/solid.cjs"
+      }
     },
     "./angular": {
-      "types": "./dist/angular.d.ts",
-      "import": "./dist/angular.js",
-      "require": "./dist/angular.cjs"
+      "import": {
+        "types": "./dist/angular.d.ts",
+        "default": "./dist/angular.js"
+      },
+      "require": {
+        "types": "./dist/angular.d.cts",
+        "default": "./dist/angular.cjs"
+      }
     },
     "./preact": {
-      "types": "./dist/preact.d.ts",
-      "import": "./dist/preact.js",
-      "require": "./dist/preact.cjs"
+      "import": {
+        "types": "./dist/preact.d.ts",
+        "default": "./dist/preact.js"
+      },
+      "require": {
+        "types": "./dist/preact.d.cts",
+        "default": "./dist/preact.cjs"
+      }
+    },
+    "./qwik": {
+      "import": {
+        "types": "./dist/qwik.d.ts",
+        "default": "./dist/qwik.js"
+      },
+      "require": {
+        "types": "./dist/qwik.d.cts",
+        "default": "./dist/qwik.cjs"
+      }
+    },
+    "./lit": {
+      "import": {
+        "types": "./dist/lit.d.ts",
+        "default": "./dist/lit.js"
+      },
+      "require": {
+        "types": "./dist/lit.d.cts",
+        "default": "./dist/lit.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
@@ -53,7 +120,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=16"
+    "node": ">=18"
   },
   "peerDependencies": {
     "react": ">=16.8.0",
@@ -61,7 +128,9 @@
     "svelte": ">=4.0.0",
     "solid-js": ">=1.7.0",
     "@angular/core": ">=16.0.0",
-    "preact": ">=10.0.0"
+    "preact": ">=10.0.0",
+    "@builder.io/qwik": ">=1.5.0",
+    "lit": ">=2.0.0"
   },
   "peerDependenciesMeta": {
     "react": { "optional": true },
@@ -69,9 +138,13 @@
     "svelte": { "optional": true },
     "solid-js": { "optional": true },
     "@angular/core": { "optional": true },
-    "preact": { "optional": true }
+    "preact": { "optional": true },
+    "@builder.io/qwik": { "optional": true },
+    "lit": { "optional": true }
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.16.4",
+    "@builder.io/qwik": "^1.9.0",
     "@eslint/js": "^10.0.1",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.1.0",
@@ -85,8 +158,10 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "happy-dom": "^15.11.6",
+    "lit": "^3.2.1",
     "preact": "^10.24.0",
     "prettier": "^3.8.1",
+    "publint": "^0.2.12",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "rxjs": "^7.8.0",
@@ -110,8 +185,10 @@
     "format": "prettier --write \"src/**/*.{ts,tsx}\"",
     "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
     "clean": "rm -rf dist",
+    "publint": "publint",
+    "attw": "attw --pack",
     "validate": "npm run typecheck && npm run lint && npm run format:check && npm run test",
-    "prepublishOnly": "npm run validate && npm run build"
+    "prepublishOnly": "npm run validate && npm run build && npm run publint"
   },
   "keywords": [
     "debounce",
@@ -122,6 +199,12 @@
     "typescript",
     "react",
     "vue",
+    "svelte",
+    "solid",
+    "angular",
+    "preact",
+    "qwik",
+    "lit",
     "hooks",
     "composables",
     "utility",
@@ -139,5 +222,9 @@
   "bugs": {
     "url": "https://github.com/yourusername/debounce-kit/issues"
   },
-  "homepage": "https://github.com/yourusername/debounce-kit#readme"
+  "homepage": "https://github.com/yourusername/debounce-kit#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }
