@@ -1,0 +1,69 @@
+{
+  "name": "@anil-labs/debounce-angular",
+  "version": "0.1.0",
+  "description": "Angular helpers for debounce & throttle  signal-based debouncedSignal/throttledSignal with DestroyRef cleanup, plus useDebounce/useThrottle. Built on @anil-labs/debounce-core.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "angular",
+    "debounce",
+    "throttle",
+    "signals",
+    "rxjs",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Er. Anil Kumar Thakur <anilkumarthakur60@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anilkumarthakur60/debounce.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://github.com/anilkumarthakur60/debounce/tree/main/packages/angular#readme",
+  "bugs": "https://github.com/anilkumarthakur60/debounce/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@anil-labs/debounce-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=16.0.0"
+  },
+  "devDependencies": {
+    "@angular/core": "^22.3.4",
+    "happy-dom": "^21.0.4",
+    "rxjs": "^7.8.2",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "zone.js": "^0.16.4"
+  }
+}
