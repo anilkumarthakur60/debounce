@@ -1,14 +1,14 @@
-import type { DebouncedFunction } from '../types/index';
+import type { DebouncedFunction } from '../types/index'
 
 interface IdleDeadline {
-  didTimeout: boolean;
-  timeRemaining(): number;
+  didTimeout: boolean
+  timeRemaining(): number
 }
-type IdleCallback = (deadline: IdleDeadline) => void;
+type IdleCallback = (deadline: IdleDeadline) => void
 
 interface IdleGlobals {
-  requestIdleCallback?: (cb: IdleCallback, opts?: { timeout?: number }) => number;
-  cancelIdleCallback?: (id: number) => void;
+  requestIdleCallback?: (cb: IdleCallback, opts?: { timeout?: number }) => number
+  cancelIdleCallback?: (id: number) => void
 }
 
 /**
@@ -31,69 +31,66 @@ interface IdleGlobals {
  */
 export function idleDebounce<Args extends unknown[], Return = void>(
   func: (...args: Args) => Return,
-  timeout = 1000
+  timeout = 1000,
 ): DebouncedFunction<Args, Return> {
-  const g = globalThis as IdleGlobals;
+  const g = globalThis as IdleGlobals
   const requestIdle =
     typeof g.requestIdleCallback === 'function'
       ? g.requestIdleCallback.bind(globalThis)
       : (cb: IdleCallback): number =>
-          setTimeout(
-            () => cb({ didTimeout: true, timeRemaining: () => 0 }),
-            timeout
-          ) as unknown as number;
+          setTimeout(() => cb({ didTimeout: true, timeRemaining: () => 0 }), timeout)
   const cancelIdle =
     typeof g.cancelIdleCallback === 'function'
       ? g.cancelIdleCallback.bind(globalThis)
-      : (id: number): void => clearTimeout(id as unknown as ReturnType<typeof setTimeout>);
+      : (id: number): void => clearTimeout(id)
 
-  let handle: number | undefined;
-  let lastArgs: Args | undefined;
-  let callContext: unknown;
-  let result: Return | undefined;
+  let handle: number | undefined
+  let lastArgs: Args | undefined
+  let callContext: unknown
+  let result: Return | undefined
 
   function flushPending(): Return | undefined {
     if (lastArgs !== undefined) {
-      const args = lastArgs;
-      const ctx = callContext;
-      lastArgs = undefined;
-      callContext = undefined;
-      result = func.apply(ctx, args) as Return;
+      const args = lastArgs
+      const ctx = callContext
+      lastArgs = undefined
+      callContext = undefined
+      result = func.apply(ctx, args)
     }
-    return result;
+    return result
   }
 
   const debounced = function (this: unknown, ...args: Args): void {
-    lastArgs = args;
-    callContext = this;
-    if (handle !== undefined) cancelIdle(handle);
+    lastArgs = args
+    callContext = this
+    if (handle !== undefined) cancelIdle(handle)
     handle = requestIdle(
       () => {
-        handle = undefined;
-        flushPending();
+        handle = undefined
+        flushPending()
       },
-      { timeout }
-    );
-  };
+      { timeout },
+    )
+  }
 
   debounced.cancel = (): void => {
     if (handle !== undefined) {
-      cancelIdle(handle);
-      handle = undefined;
+      cancelIdle(handle)
+      handle = undefined
     }
-    lastArgs = undefined;
-    callContext = undefined;
-  };
+    lastArgs = undefined
+    callContext = undefined
+  }
 
   debounced.flush = (): Return | undefined => {
     if (handle !== undefined) {
-      cancelIdle(handle);
-      handle = undefined;
+      cancelIdle(handle)
+      handle = undefined
     }
-    return flushPending();
-  };
+    return flushPending()
+  }
 
-  debounced.pending = (): boolean => handle !== undefined;
+  debounced.pending = (): boolean => handle !== undefined
 
-  return debounced;
+  return debounced
 }

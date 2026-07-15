@@ -1,12 +1,12 @@
 /**
- * @debounce-kit/core — main entry point
+ * @anil-labs/debounce-core — main entry point
  *
  * Re-exports the framework-agnostic core. For framework-specific hooks import
  * the sub-path directly:
  *
  * ```typescript
- * import { useDebounce } from '@debounce-kit/core/react';
- * import { useDebounce } from '@debounce-kit/core/vue';
+ * import { useDebounce } from '@anil-labs/debounce-react';
+ * import { useDebounce } from '@anil-labs/debounce-vue';
  * ```
  */
 export {
@@ -16,7 +16,7 @@ export {
   idleDebounce,
   debounceByKey,
   debounceAsync,
-} from './core/index';
+} from './core/index'
 export type {
   DebouncedFunction,
   DebounceOptions,
@@ -26,4 +26,4 @@ export type {
   DebounceAsyncOptions,
   KeyedDebouncedFunction,
   DebounceByKeyOptions,
-} from './types/index';
+} from './types/index'

@@ -1,8 +1,8 @@
-import type { DebouncedAsyncFunction, DebounceAsyncOptions } from '../types/index';
+import type { DebouncedAsyncFunction, DebounceAsyncOptions } from '../types/index'
 
-const ABORTED = Symbol('debounceAsync.aborted');
+const ABORTED = Symbol('debounceAsync.aborted')
 
-type Resolver<T> = { resolve: (v: T) => void; reject: (e: unknown) => void };
+type Resolver<T> = { resolve: (v: T) => void; reject: (e: unknown) => void }
 
 /**
  * Async-aware debounce. Calling the wrapper returns a Promise that resolves
@@ -32,52 +32,51 @@ type Resolver<T> = { resolve: (v: T) => void; reject: (e: unknown) => void };
 export function debounceAsync<Args extends unknown[], Return>(
   func: (...args: [...Args, AbortSignal]) => Promise<Return>,
   wait: number,
-  options: DebounceAsyncOptions & { passSignal: true }
-): DebouncedAsyncFunction<Args, Return>;
+  options: DebounceAsyncOptions & { passSignal: true },
+): DebouncedAsyncFunction<Args, Return>
 export function debounceAsync<Args extends unknown[], Return>(
   func: (...args: Args) => Promise<Return>,
   wait: number,
-  options?: DebounceAsyncOptions & { passSignal?: false }
-): DebouncedAsyncFunction<Args, Return>;
+  options?: DebounceAsyncOptions & { passSignal?: false },
+): DebouncedAsyncFunction<Args, Return>
 export function debounceAsync<Args extends unknown[], Return>(
   // Implementation signature broad enough to satisfy both overloads.
   func:
-    | ((...args: Args) => Promise<Return>)
-    | ((...args: [...Args, AbortSignal]) => Promise<Return>),
+    ((...args: Args) => Promise<Return>) | ((...args: [...Args, AbortSignal]) => Promise<Return>),
   wait: number,
-  options?: DebounceAsyncOptions
+  options?: DebounceAsyncOptions,
 ): DebouncedAsyncFunction<Args, Return> {
-  const fn = func as (...args: unknown[]) => Promise<Return>;
+  const fn = func as (...args: unknown[]) => Promise<Return>
   const {
     abortInFlight = true,
     passSignal = false,
     signal: externalSignal,
     leading = false,
     trailing = true,
-  } = options ?? {};
+  } = options ?? {}
 
-  let timeoutId: ReturnType<typeof setTimeout> | undefined;
-  let lastArgs: Args | undefined;
-  let callContext: unknown;
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+  let lastArgs: Args | undefined
+  let callContext: unknown
 
   // Callers waiting for the *next* invocation. When invocation actually
   // starts, the current array is captured by that invocation and reset here
   // so subsequent callers form a new group.
-  let waitingResolvers: Array<Resolver<Return>> = [];
-  let waitingPromise: Promise<Return> | undefined;
+  let waitingResolvers: Array<Resolver<Return>> = []
+  let waitingPromise: Promise<Return> | undefined
 
-  let inFlightController: AbortController | undefined;
-  let cancelled = false;
+  let inFlightController: AbortController | undefined
+  let cancelled = false
 
   function settleGroup(
     group: Array<Resolver<Return>>,
     value: Return | typeof ABORTED,
-    error?: unknown
+    error?: unknown,
   ): void {
     if (value === ABORTED) {
-      for (const r of group) r.reject(error);
+      for (const r of group) r.reject(error)
     } else {
-      for (const r of group) r.resolve(value);
+      for (const r of group) r.resolve(value)
     }
   }
 
@@ -85,35 +84,35 @@ export function debounceAsync<Args extends unknown[], Return>(
     // Capture the resolvers waiting at the moment invocation starts. Future
     // callers form a new group and won't be affected by this invocation's
     // outcome (especially abort).
-    const myResolvers = waitingResolvers;
-    waitingResolvers = [];
-    waitingPromise = undefined;
+    const myResolvers = waitingResolvers
+    waitingResolvers = []
+    waitingPromise = undefined
 
     if (abortInFlight && inFlightController) {
-      inFlightController.abort();
+      inFlightController.abort()
     }
-    const controller = new AbortController();
-    inFlightController = controller;
+    const controller = new AbortController()
+    inFlightController = controller
 
     try {
       const callArgs = passSignal
         ? ([...args, controller.signal] as unknown[])
-        : (args as unknown[]);
-      const value = await fn.apply(ctx, callArgs);
+        : (args as unknown[])
+      const value = await fn.apply(ctx, callArgs)
       if (controller.signal.aborted) {
         settleGroup(
           myResolvers,
           ABORTED,
-          controller.signal.reason ?? new DOMException('Aborted', 'AbortError')
-        );
-        return;
+          controller.signal.reason ?? new DOMException('Aborted', 'AbortError'),
+        )
+        return
       }
-      settleGroup(myResolvers, value);
+      settleGroup(myResolvers, value)
     } catch (err) {
-      settleGroup(myResolvers, ABORTED, err);
+      settleGroup(myResolvers, ABORTED, err)
     } finally {
       if (inFlightController === controller) {
-        inFlightController = undefined;
+        inFlightController = undefined
       }
     }
   }
@@ -124,99 +123,99 @@ export function debounceAsync<Args extends unknown[], Return>(
       // via settleGroup, so the new resolver receives the same outcome as the
       // shared promise.
       return new Promise<Return>((resolve, reject) => {
-        waitingResolvers.push({ resolve, reject });
-      });
+        waitingResolvers.push({ resolve, reject })
+      })
     }
     waitingPromise = new Promise<Return>((resolve, reject) => {
-      waitingResolvers.push({ resolve, reject });
-    });
-    return waitingPromise;
+      waitingResolvers.push({ resolve, reject })
+    })
+    return waitingPromise
   }
 
   const debounced = function (this: unknown, ...args: Args): Promise<Return> {
     if (cancelled) {
-      return Promise.reject(new DOMException('Aborted', 'AbortError'));
+      return Promise.reject(new DOMException('Aborted', 'AbortError'))
     }
 
-    lastArgs = args;
-    callContext = this;
-    const promise = joinWaiting();
+    lastArgs = args
+    callContext = this
+    const promise = joinWaiting()
 
     if (timeoutId === undefined && leading) {
-      invoke(args, this).catch(() => {});
+      invoke(args, this).catch(() => {})
     }
 
-    if (timeoutId !== undefined) clearTimeout(timeoutId);
+    if (timeoutId !== undefined) clearTimeout(timeoutId)
 
     if (trailing) {
       timeoutId = setTimeout(() => {
-        timeoutId = undefined;
+        timeoutId = undefined
         if (lastArgs !== undefined) {
-          const a = lastArgs;
-          const c = callContext;
-          lastArgs = undefined;
+          const a = lastArgs
+          const c = callContext
+          lastArgs = undefined
           // invoke catches its own errors; the .catch is defensive
-          invoke(a, c).catch(() => {});
+          invoke(a, c).catch(() => {})
         }
-      }, wait);
+      }, wait)
     } else if (!leading) {
-      const group = waitingResolvers;
-      waitingResolvers = [];
-      waitingPromise = undefined;
+      const group = waitingResolvers
+      waitingResolvers = []
+      waitingPromise = undefined
       settleGroup(
         group,
         ABORTED,
-        new TypeError('debounceAsync: leading and trailing both disabled')
-      );
+        new TypeError('debounceAsync: leading and trailing both disabled'),
+      )
     }
 
-    return promise;
-  } as DebouncedAsyncFunction<Args, Return>;
+    return promise
+  } as DebouncedAsyncFunction<Args, Return>
 
   debounced.cancel = (reason?: unknown): void => {
-    cancelled = true;
+    cancelled = true
     if (timeoutId !== undefined) {
-      clearTimeout(timeoutId);
-      timeoutId = undefined;
+      clearTimeout(timeoutId)
+      timeoutId = undefined
     }
     if (inFlightController) {
-      inFlightController.abort(reason);
-      inFlightController = undefined;
+      inFlightController.abort(reason)
+      inFlightController = undefined
     }
-    const group = waitingResolvers;
-    waitingResolvers = [];
-    waitingPromise = undefined;
-    settleGroup(group, ABORTED, reason ?? new DOMException('Aborted', 'AbortError'));
-    lastArgs = undefined;
-    callContext = undefined;
-  };
+    const group = waitingResolvers
+    waitingResolvers = []
+    waitingPromise = undefined
+    settleGroup(group, ABORTED, reason ?? new DOMException('Aborted', 'AbortError'))
+    lastArgs = undefined
+    callContext = undefined
+  }
 
   debounced.flush = (): Promise<Return | undefined> => {
     if (timeoutId === undefined) {
-      return Promise.resolve(undefined);
+      return Promise.resolve(undefined)
     }
-    clearTimeout(timeoutId);
-    timeoutId = undefined;
-    if (lastArgs === undefined) return Promise.resolve(undefined);
-    const promise = waitingPromise ?? joinWaiting();
-    const a = lastArgs;
-    const c = callContext;
-    lastArgs = undefined;
-    invoke(a, c).catch(() => {});
-    return promise;
-  };
+    clearTimeout(timeoutId)
+    timeoutId = undefined
+    if (lastArgs === undefined) return Promise.resolve(undefined)
+    const promise = waitingPromise ?? joinWaiting()
+    const a = lastArgs
+    const c = callContext
+    lastArgs = undefined
+    invoke(a, c).catch(() => {})
+    return promise
+  }
 
-  debounced.pending = (): boolean => timeoutId !== undefined || inFlightController !== undefined;
+  debounced.pending = (): boolean => timeoutId !== undefined || inFlightController !== undefined
 
   if (externalSignal) {
     if (externalSignal.aborted) {
-      debounced.cancel(externalSignal.reason);
+      debounced.cancel(externalSignal.reason)
     } else {
       externalSignal.addEventListener('abort', () => debounced.cancel(externalSignal.reason), {
         once: true,
-      });
+      })
     }
   }
 
-  return debounced;
+  return debounced
 }

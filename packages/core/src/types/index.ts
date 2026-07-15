@@ -6,27 +6,27 @@ export interface DebounceOptions {
    * Invoke on the leading edge of the timeout.
    * @default false
    */
-  leading?: boolean;
+  leading?: boolean
 
   /**
    * Invoke on the trailing edge of the timeout.
    * @default true
    */
-  trailing?: boolean;
+  trailing?: boolean
 
   /**
    * Maximum time (ms) the function can be delayed before it is force-invoked.
    * Effectively turns the debounce into a throttle with a `wait`-ms cooldown.
    * @default undefined — no maximum wait
    */
-  maxWait?: number;
+  maxWait?: number
 
   /**
    * If provided, aborting the signal cancels any pending invocation and
    * permanently disables the debounced function. Subsequent calls become no-ops.
    * Useful for tying lifetime to a `fetch`/component scope.
    */
-  signal?: AbortSignal;
+  signal?: AbortSignal
 }
 
 /**
@@ -37,25 +37,25 @@ export interface ThrottleOptions {
    * Invoke on the leading edge of each throttle interval.
    * @default true
    */
-  leading?: boolean;
+  leading?: boolean
 
   /**
    * Invoke on the trailing edge of each throttle interval.
    * @default true
    */
-  trailing?: boolean;
+  trailing?: boolean
 
   /**
    * Optional cap that forces the throttled function to fire if calls keep
    * coming continuously beyond `maxWait` ms. Defaults to `wait` (standard
    * throttle behavior). Set to `Infinity` to disable.
    */
-  maxWait?: number;
+  maxWait?: number
 
   /**
    * Aborting the signal cancels pending invocations and disables the throttle.
    */
-  signal?: AbortSignal;
+  signal?: AbortSignal
 }
 
 /**
@@ -68,26 +68,26 @@ export interface DebounceAsyncOptions {
    * as the last argument (when `passSignal` is true) or via `options.signal`.
    * @default true
    */
-  abortInFlight?: boolean;
+  abortInFlight?: boolean
 
   /**
    * If true, the wrapped function is called with an AbortSignal appended as
    * the last argument. Use this to cancel `fetch` requests.
    * @default false
    */
-  passSignal?: boolean;
+  passSignal?: boolean
 
   /**
    * Optional external AbortSignal — aborting it rejects all pending and
    * in-flight invocations.
    */
-  signal?: AbortSignal;
+  signal?: AbortSignal
 
   /** Invoke on the leading edge. @default false */
-  leading?: boolean;
+  leading?: boolean
 
   /** Invoke on the trailing edge. @default true */
-  trailing?: boolean;
+  trailing?: boolean
 }
 
 /**
@@ -101,19 +101,19 @@ export interface DebounceAsyncOptions {
  */
 export interface DebouncedFunction<Args extends unknown[], Return = void> {
   /** Schedule (or reschedule) a deferred invocation with these arguments. */
-  (...args: Args): void;
+  (...args: Args): void
 
   /** Cancel any pending invocation without executing it. */
-  cancel(): void;
+  cancel(): void
 
   /**
    * Execute any pending invocation immediately and return the result,
    * or return the result of the last completed invocation if nothing is pending.
    */
-  flush(): Return | undefined;
+  flush(): Return | undefined
 
   /** Returns `true` if an invocation is currently pending. */
-  pending(): boolean;
+  pending(): boolean
 }
 
 /**
@@ -125,7 +125,7 @@ export interface DebouncedFunction<Args extends unknown[], Return = void> {
 export type ThrottledFunction<Args extends unknown[], Return = void> = DebouncedFunction<
   Args,
   Return
->;
+>
 
 /**
  * An async-aware debounced function.
@@ -134,10 +134,10 @@ export type ThrottledFunction<Args extends unknown[], Return = void> = Debounced
  * actual invocation (or rejects if cancelled / aborted).
  */
 export interface DebouncedAsyncFunction<Args extends unknown[], Return> {
-  (...args: Args): Promise<Return>;
-  cancel(reason?: unknown): void;
-  flush(): Promise<Return | undefined>;
-  pending(): boolean;
+  (...args: Args): Promise<Return>
+  cancel(reason?: unknown): void
+  flush(): Promise<Return | undefined>
+  pending(): boolean
 }
 
 /**
@@ -151,17 +151,17 @@ export interface DebounceByKeyOptions extends DebounceOptions {
    * high-cardinality key spaces.
    * @default Infinity
    */
-  maxKeys?: number;
+  maxKeys?: number
 }
 
 /**
  * A keyed debounce factory — one independent debounced function per key.
  */
 export interface KeyedDebouncedFunction<Args extends unknown[], Return = void> {
-  (key: string, ...args: Args): void;
-  cancel(key?: string): void;
-  flush(key?: string): Return | undefined;
-  pending(key?: string): boolean;
+  (key: string, ...args: Args): void
+  cancel(key?: string): void
+  flush(key?: string): Return | undefined
+  pending(key?: string): boolean
   /** Number of currently active per-key debouncers. */
-  size(): number;
+  size(): number
 }

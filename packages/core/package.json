@@ -1,0 +1,64 @@
+{
+  "name": "@anil-labs/debounce-core",
+  "version": "0.1.0",
+  "description": "Strictly-typed, framework-agnostic debounce & throttle utilities — leading/trailing/maxWait, AbortSignal, rafThrottle, idleDebounce, debounceByKey and debounceAsync. Zero dependencies, zero `any`.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.global.js",
+  "jsdelivr": "./dist/index.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "debounce",
+    "throttle",
+    "raf-throttle",
+    "idle-debounce",
+    "debounce-async",
+    "abort-signal",
+    "typescript",
+    "framework-agnostic",
+    "zero-any",
+    "performance",
+    "utility"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Er. Anil Kumar Thakur <anilkumarthakur60@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anilkumarthakur60/debounce.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/anilkumarthakur60/debounce/tree/main/packages/core#readme",
+  "bugs": "https://github.com/anilkumarthakur60/debounce/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.1.10",
+    "happy-dom": "^15.11.6",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}

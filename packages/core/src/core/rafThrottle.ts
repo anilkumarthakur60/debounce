@@ -1,4 +1,4 @@
-import type { ThrottledFunction } from '../types/index';
+import type { ThrottledFunction } from '../types/index'
 
 /**
  * `requestAnimationFrame`-based throttle. The wrapped function fires at most
@@ -15,62 +15,61 @@ import type { ThrottledFunction } from '../types/index';
  * ```
  */
 export function rafThrottle<Args extends unknown[], Return = void>(
-  func: (...args: Args) => Return
+  func: (...args: Args) => Return,
 ): ThrottledFunction<Args, Return> {
   const raf =
     typeof globalThis.requestAnimationFrame === 'function'
       ? globalThis.requestAnimationFrame
-      : (cb: FrameRequestCallback): number =>
-          setTimeout(() => cb(performance.now()), 16) as unknown as number;
+      : (cb: FrameRequestCallback): number => setTimeout(() => cb(performance.now()), 16)
   const cancelRaf =
     typeof globalThis.cancelAnimationFrame === 'function'
       ? globalThis.cancelAnimationFrame
-      : (id: number): void => clearTimeout(id as unknown as ReturnType<typeof setTimeout>);
+      : (id: number): void => clearTimeout(id)
 
-  let frameId: number | undefined;
-  let lastArgs: Args | undefined;
-  let callContext: unknown;
-  let result: Return | undefined;
+  let frameId: number | undefined
+  let lastArgs: Args | undefined
+  let callContext: unknown
+  let result: Return | undefined
 
   function flushPending(): Return | undefined {
     if (lastArgs !== undefined) {
-      const args = lastArgs;
-      const ctx = callContext;
-      lastArgs = undefined;
-      callContext = undefined;
-      result = func.apply(ctx, args) as Return;
+      const args = lastArgs
+      const ctx = callContext
+      lastArgs = undefined
+      callContext = undefined
+      result = func.apply(ctx, args)
     }
-    return result;
+    return result
   }
 
   const throttled = function (this: unknown, ...args: Args): void {
-    lastArgs = args;
-    callContext = this;
-    if (frameId !== undefined) return;
+    lastArgs = args
+    callContext = this
+    if (frameId !== undefined) return
     frameId = raf(() => {
-      frameId = undefined;
-      flushPending();
-    });
-  };
+      frameId = undefined
+      flushPending()
+    })
+  }
 
   throttled.cancel = (): void => {
     if (frameId !== undefined) {
-      cancelRaf(frameId);
-      frameId = undefined;
+      cancelRaf(frameId)
+      frameId = undefined
     }
-    lastArgs = undefined;
-    callContext = undefined;
-  };
+    lastArgs = undefined
+    callContext = undefined
+  }
 
   throttled.flush = (): Return | undefined => {
     if (frameId !== undefined) {
-      cancelRaf(frameId);
-      frameId = undefined;
+      cancelRaf(frameId)
+      frameId = undefined
     }
-    return flushPending();
-  };
+    return flushPending()
+  }
 
-  throttled.pending = (): boolean => frameId !== undefined;
+  throttled.pending = (): boolean => frameId !== undefined
 
-  return throttled;
+  return throttled
 }
