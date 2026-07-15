@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@anil-labs/debounce — Vanilla feature gallery</title>
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <span class="badge">Vanilla JS · the zero-dependency core</span>
+        <h1>@anil-labs/debounce</h1>
+        <p class="tag">
+          Every utility, one page. Each card is a self-contained, interactive example — find the one
+          that matches your use case.
+        </p>
+        <nav class="toc">
+          <a href="#debounce">debounce</a>
+          <a href="#throttle">throttle</a>
+          <a href="#raf">rafThrottle</a>
+          <a href="#idle">idleDebounce</a>
+          <a href="#bykey">debounceByKey</a>
+          <a href="#async">debounceAsync</a>
+          <a href="#control">cancel / flush</a>
+        </nav>
+      </div>
+
+      <!-- 1 · debounce -->
+      <section class="section" id="debounce">
+        <div class="section-head">
+          <h2><span class="n">01</span> debounce</h2>
+          <p class="desc">
+            <code>debounce(fn, 400)</code> waits until you stop typing for 400&nbsp;ms before it
+            runs — the classic search-as-you-type pattern.
+          </p>
+          <p class="use"><b>Use it for</b> search boxes, autosave, validation, resize handlers.</p>
+        </div>
+        <div class="card">
+          <div class="field">
+            <label for="d-input">Type here</label>
+            <input type="text" id="d-input" placeholder="Search…" autocomplete="off" />
+          </div>
+          <div class="out">Debounced value: <strong id="d-out" class="muted">—</strong></div>
+          <div class="stats" style="margin-top: 16px">
+            <div class="stat">
+              <div class="stat-num" id="d-keystrokes">0</div>
+              <div class="stat-label">keystrokes</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num accent" id="d-calls">0</div>
+              <div class="stat-label">debounced calls</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 · throttle -->
+      <section class="section" id="throttle">
+        <div class="section-head">
+          <h2><span class="n">02</span> throttle</h2>
+          <p class="desc">
+            <code>throttle(fn, 600)</code> runs at most once every 600&nbsp;ms — fires immediately
+            on the leading edge, then rate-limits the rest.
+          </p>
+          <p class="use">
+            <b>Use it for</b> scroll/mousemove handlers, buttons, rate-limited saves.
+          </p>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <button class="btn primary" id="t-hammer">Click me as fast as you can</button>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-num" id="t-clicks">0</div>
+              <div class="stat-label">clicks</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num accent" id="t-calls">0</div>
+              <div class="stat-label">throttled calls</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 · rafThrottle -->
+      <section class="section" id="raf">
+        <div class="section-head">
+          <h2><span class="n">03</span> rafThrottle</h2>
+          <p class="desc">
+            <code>rafThrottle(fn)</code> coalesces calls to one per animation frame — perfect for
+            pointer/scroll work that writes to the DOM. Move your pointer over the pad.
+          </p>
+          <p class="use">
+            <b>Use it for</b> drag, parallax, canvas painting, scroll-linked effects.
+          </p>
+        </div>
+        <div class="card">
+          <div class="pad" id="raf-pad">
+            move your pointer here
+            <span class="dot" id="raf-dot" style="display: none"></span>
+          </div>
+          <div class="out" style="margin-top: 14px">
+            Position: <strong id="raf-out" class="muted">—</strong>
+          </div>
+          <div class="stats" style="margin-top: 14px">
+            <div class="stat">
+              <div class="stat-num" id="raf-events">0</div>
+              <div class="stat-label">pointer events</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num live" id="raf-frames">0</div>
+              <div class="stat-label">frame updates</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 · idleDebounce -->
+      <section class="section" id="idle">
+        <div class="section-head">
+          <h2><span class="n">04</span> idleDebounce</h2>
+          <p class="desc">
+            <code>idleDebounce(fn, 1200)</code> defers work until the browser is idle
+            (<code>requestIdleCallback</code>), or after a 1200&nbsp;ms cap — non-urgent background
+            work that never blocks input.
+          </p>
+          <p class="use"><b>Use it for</b> analytics, prefetching, autosave, cache warming.</p>
+        </div>
+        <div class="card">
+          <div class="field">
+            <label for="idle-input">Type — it saves once you pause</label>
+            <input type="text" id="idle-input" placeholder="Draft…" autocomplete="off" />
+          </div>
+          <div class="out">Status: <span id="idle-status" class="pill">idle</span></div>
+        </div>
+      </section>
+
+      <!-- 5 · debounceByKey -->
+      <section class="section" id="bykey">
+        <div class="section-head">
+          <h2><span class="n">05</span> debounceByKey</h2>
+          <p class="desc">
+            <code>debounceByKey(fn, 700)</code> keeps an independent timer per key — editing one row
+            never resets another's. Type in several rows at once.
+          </p>
+          <p class="use">
+            <b>Use it for</b> multi-row editors, per-field autosave, per-user actions.
+          </p>
+        </div>
+        <div class="card">
+          <div class="rows">
+            <div class="row">
+              <span class="row-label">Row A</span>
+              <input
+                type="text"
+                class="inp"
+                id="bk-a"
+                placeholder="Edit row A…"
+                autocomplete="off"
+              />
+              <span class="status" id="bk-a-s">idle</span>
+            </div>
+            <div class="row">
+              <span class="row-label">Row B</span>
+              <input
+                type="text"
+                class="inp"
+                id="bk-b"
+                placeholder="Edit row B…"
+                autocomplete="off"
+              />
+              <span class="status" id="bk-b-s">idle</span>
+            </div>
+            <div class="row">
+              <span class="row-label">Row C</span>
+              <input
+                type="text"
+                class="inp"
+                id="bk-c"
+                placeholder="Edit row C…"
+                autocomplete="off"
+              />
+              <span class="status" id="bk-c-s">idle</span>
+            </div>
+          </div>
+          <div class="log" id="bk-log"><div class="empty">Saved rows will appear here…</div></div>
+        </div>
+      </section>
+
+      <!-- 6 · debounceAsync -->
+      <section class="section" id="async">
+        <div class="section-head">
+          <h2><span class="n">06</span> debounceAsync</h2>
+          <p class="desc">
+            <code>debounceAsync(fn, 400, { passSignal: true, abortInFlight: true })</code> debounces
+            <em>and</em> hands your callback an <code>AbortSignal</code>, cancelling the in-flight
+            request when a newer one starts. No race conditions.
+          </p>
+          <p class="use">
+            <b>Use it for</b> typeahead / autocomplete, live search, remote validation.
+          </p>
+        </div>
+        <div class="card">
+          <div class="field">
+            <label for="async-input">Live search (simulated 700&nbsp;ms request)</label>
+            <input
+              type="search"
+              id="async-input"
+              placeholder="Type to search…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="out">Result: <strong id="async-out" class="muted">—</strong></div>
+          <div class="log" id="async-log">
+            <div class="empty">Request lifecycle appears here…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 · cancel / flush / pending -->
+      <section class="section" id="control">
+        <div class="section-head">
+          <h2><span class="n">07</span> cancel / flush / pending</h2>
+          <p class="desc">
+            Every debounced function carries <code>.cancel()</code>, <code>.flush()</code> and
+            <code>.pending()</code>. Here the delay is a long 1500&nbsp;ms so you can drive it by
+            hand.
+          </p>
+          <p class="use"><b>Use it for</b> "save now" buttons, cleanup on unmount, form submit.</p>
+        </div>
+        <div class="card">
+          <div class="field">
+            <label for="ctl-input">Type, then flush or cancel before it settles</label>
+            <input type="text" id="ctl-input" placeholder="Type something…" autocomplete="off" />
+          </div>
+          <div class="toolbar">
+            <button class="btn" id="ctl-flush">Flush now</button>
+            <button class="btn" id="ctl-cancel">Cancel</button>
+            <span class="pill" id="ctl-pending" style="align-self: center">idle</span>
+          </div>
+          <div class="out">Committed value: <strong id="ctl-out" class="muted">—</strong></div>
+        </div>
+      </section>
+
+      <footer>
+        Every card runs the same zero-dependency <code>@anil-labs/debounce-core</code> engine.
+        <a href="https://github.com/anilkumarthakur60/debounce">View source on GitHub</a>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
