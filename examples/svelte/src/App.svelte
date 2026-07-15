@@ -71,6 +71,7 @@
     rowStatus[key] = 'saved'
     bkLog = [{ k: `save ${key.toUpperCase()}`, text: `"${value}"` }, ...bkLog].slice(0, 20)
   }, 700)
+  let bkSize = $state(0)
   function onRow(k: string, e: Event): void {
     rowStatus[k] = 'saving'
     saveKey(k, (e.currentTarget as HTMLInputElement).value)
@@ -131,9 +132,36 @@
     committed = '(cancelled)'
   }
   $effect(() => {
-    const id = setInterval(() => (pending = apply.pending()), 200)
+    const id = setInterval(() => {
+      pending = apply.pending()
+      bkSize = saveKey.size()
+    }, 200)
     return () => clearInterval(id)
   })
+
+  // 8 · options — leading / trailing / maxWait
+  let optTrailing = $state(0)
+  let optLeading = $state(0)
+  let optBoth = $state(0)
+  let optMaxwait = $state(0)
+  const dTrailing = useDebounce(() => optTrailing++, 500)
+  const dLeading = useDebounce(() => optLeading++, 500, { leading: true, trailing: false })
+  const dBoth = useDebounce(() => optBoth++, 500, { leading: true, trailing: true })
+  const dMaxwait = useDebounce(() => optMaxwait++, 500, { maxWait: 1000 })
+  let optHold = 0
+  function optTick(): void {
+    dTrailing()
+    dLeading()
+    dBoth()
+    dMaxwait()
+  }
+  function optStart(): void {
+    optTick()
+    optHold = window.setInterval(optTick, 60)
+  }
+  function optStop(): void {
+    window.clearInterval(optHold)
+  }
 </script>
 
 <main>
@@ -152,6 +180,7 @@
       <a href="#bykey">useDebounceByKey</a>
       <a href="#async">useDebouncedAsync</a>
       <a href="#control">cancel / flush</a>
+      <a href="#options">options</a>
     </nav>
   </div>
 
@@ -309,6 +338,10 @@
           </div>
         {/each}
       </div>
+      <div class="out" style="margin-top: 14px">
+        Active per-key timers (<code>.size()</code>):
+        <strong class={bkSize === 0 ? 'muted' : ''}>{bkSize}</strong>
+      </div>
       <div class="log">
         {#if bkLog.length === 0}
           <div class="empty">Saved rows will appear here…</div>
@@ -391,6 +424,51 @@
       </div>
       <div class="out">
         Committed value: <strong class={committed === '—' ? 'muted' : ''}>{committed}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="options">
+    <div class="section-head">
+      <h2><span class="n">08</span> leading / trailing / maxWait</h2>
+      <p class="desc">
+        The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options — hold the
+        button and watch each variant fire.
+      </p>
+      <p class="use">
+        <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (<code
+          >trailing</code
+        >), or at least every N&nbsp;ms (<code>maxWait</code>).
+      </p>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <button
+          class="btn primary"
+          onpointerdown={optStart}
+          onpointerup={optStop}
+          onpointerleave={optStop}
+        >
+          🔨 Hold to fire continuously
+        </button>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">{optTrailing}</div>
+          <div class="stat-label">trailing (default)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num accent">{optLeading}</div>
+          <div class="stat-label">leading only</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num accent">{optBoth}</div>
+          <div class="stat-label">leading + trailing</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num live">{optMaxwait}</div>
+          <div class="stat-label">maxWait 1000ms</div>
+        </div>
       </div>
     </div>
   </section>

@@ -203,6 +203,11 @@ function ByKeyDemo(): ReactNode {
     setStatus((s) => ({ ...s, [key]: 'saved' }))
     setLog((l) => [{ k: `save ${key.toUpperCase()}`, text: `"${value}"` }, ...l].slice(0, 20))
   }, 700)
+  const [size, setSize] = useState(0)
+  useEffect(() => {
+    const id = window.setInterval(() => setSize(save.size()), 200)
+    return () => window.clearInterval(id)
+  }, [save])
   return (
     <>
       <div className="rows">
@@ -233,6 +238,10 @@ function ByKeyDemo(): ReactNode {
             </div>
           )
         })}
+      </div>
+      <div className="out" style={{ marginTop: 14 }}>
+        Active per-key timers (<code>.size()</code>):{' '}
+        <strong className={size ? '' : 'muted'}>{size}</strong>
       </div>
       <LogView entries={log} />
     </>
@@ -339,6 +348,48 @@ function ControlDemo(): ReactNode {
   )
 }
 
+function OptionsDemo(): ReactNode {
+  const [counts, setCounts] = useState({ trailing: 0, leading: 0, both: 0, maxwait: 0 })
+  const bump = (k: keyof typeof counts): void => setCounts((c) => ({ ...c, [k]: c[k] + 1 }))
+  // Same callback, same 500ms wait — only the options differ.
+  const trailing = useDebounce(() => bump('trailing'), 500)
+  const leading = useDebounce(() => bump('leading'), 500, { leading: true, trailing: false })
+  const both = useDebounce(() => bump('both'), 500, { leading: true, trailing: true })
+  const maxwait = useDebounce(() => bump('maxwait'), 500, { maxWait: 1000 })
+  const holdRef = useRef<number | undefined>(undefined)
+  const tick = (): void => {
+    trailing()
+    leading()
+    both()
+    maxwait()
+  }
+  const start = (): void => {
+    tick()
+    holdRef.current = window.setInterval(tick, 60)
+  }
+  const stop = (): void => window.clearInterval(holdRef.current)
+  return (
+    <>
+      <div className="toolbar">
+        <button
+          className="btn primary"
+          onPointerDown={start}
+          onPointerUp={stop}
+          onPointerLeave={stop}
+        >
+          🔨 Hold to fire continuously
+        </button>
+      </div>
+      <div className="stats">
+        <Stat n={counts.trailing} label="trailing (default)" />
+        <Stat n={counts.leading} label="leading only" tone="accent" />
+        <Stat n={counts.both} label="leading + trailing" tone="accent" />
+        <Stat n={counts.maxwait} label="maxWait 1000ms" tone="live" />
+      </div>
+    </>
+  )
+}
+
 export default function App(): ReactNode {
   return (
     <main>
@@ -357,6 +408,7 @@ export default function App(): ReactNode {
           <a href="#bykey">useDebounceByKey</a>
           <a href="#async">useDebouncedAsync</a>
           <a href="#control">cancel / flush</a>
+          <a href="#options">options</a>
         </nav>
       </div>
 
@@ -491,6 +543,26 @@ export default function App(): ReactNode {
         }
       >
         <ControlDemo />
+      </Section>
+
+      <Section
+        id="options"
+        n="08"
+        title="leading / trailing / maxWait"
+        desc={
+          <>
+            The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options —
+            hold the button and watch each variant fire.
+          </>
+        }
+        use={
+          <>
+            <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (
+            <code>trailing</code>), or at least every N ms (<code>maxWait</code>).
+          </>
+        }
+      >
+        <OptionsDemo />
       </Section>
 
       <footer>

@@ -75,6 +75,7 @@ const saveKey = useDebounceByKey((key: string, value: string) => {
     20,
   )
 }, 700)
+const bkSize = ref(0)
 function onRow(k: string, e: Event): void {
   rowStatus[k] = 'saving'
   saveKey(k, (e.target as HTMLInputElement).value)
@@ -131,9 +132,36 @@ function cancel(): void {
 }
 let pollId = 0
 onMounted(() => {
-  pollId = window.setInterval(() => (pending.value = apply.pending()), 200)
+  pollId = window.setInterval(() => {
+    pending.value = apply.pending()
+    bkSize.value = saveKey.size()
+  }, 200)
 })
 onBeforeUnmount(() => window.clearInterval(pollId))
+
+// 8 · options — leading / trailing / maxWait
+const optTrailing = ref(0)
+const optLeading = ref(0)
+const optBoth = ref(0)
+const optMaxwait = ref(0)
+const dTrailing = useDebounce(() => optTrailing.value++, 500)
+const dLeading = useDebounce(() => optLeading.value++, 500, { leading: true, trailing: false })
+const dBoth = useDebounce(() => optBoth.value++, 500, { leading: true, trailing: true })
+const dMaxwait = useDebounce(() => optMaxwait.value++, 500, { maxWait: 1000 })
+let optHold = 0
+function optTick(): void {
+  dTrailing()
+  dLeading()
+  dBoth()
+  dMaxwait()
+}
+function optStart(): void {
+  optTick()
+  optHold = window.setInterval(optTick, 60)
+}
+function optStop(): void {
+  window.clearInterval(optHold)
+}
 
 const rowStatusText = (k: string): string => {
   const s = rowStatus[k] ?? 'idle'
@@ -162,6 +190,7 @@ const rowStatusColor = (k: string): string | undefined => {
         <a href="#bykey">useDebounceByKey</a>
         <a href="#async">useDebouncedAsync</a>
         <a href="#control">cancel / flush</a>
+        <a href="#options">options</a>
       </nav>
     </div>
 
@@ -326,6 +355,10 @@ const rowStatusColor = (k: string): string | undefined => {
             <span class="status" :style="{ color: rowStatusColor(k) }">{{ rowStatusText(k) }}</span>
           </div>
         </div>
+        <div class="out" style="margin-top: 14px">
+          Active per-key timers (<code>.size()</code>):
+          <strong :class="{ muted: bkSize === 0 }">{{ bkSize }}</strong>
+        </div>
         <div class="log">
           <div v-if="bkLog.length === 0" class="empty">Saved rows will appear here…</div>
           <div v-for="(e, i) in bkLog" :key="i" class="log-row">
@@ -399,6 +432,50 @@ const rowStatusColor = (k: string): string | undefined => {
         </div>
         <div class="out">
           Committed value: <strong :class="{ muted: committed === '—' }">{{ committed }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="options">
+      <div class="section-head">
+        <h2><span class="n">08</span> leading / trailing / maxWait</h2>
+        <p class="desc">
+          The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options — hold
+          the button and watch each variant fire.
+        </p>
+        <p class="use">
+          <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause
+          (<code>trailing</code>), or at least every N&nbsp;ms (<code>maxWait</code>).
+        </p>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <button
+            class="btn primary"
+            @pointerdown="optStart"
+            @pointerup="optStop"
+            @pointerleave="optStop"
+          >
+            🔨 Hold to fire continuously
+          </button>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">{{ optTrailing }}</div>
+            <div class="stat-label">trailing (default)</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num accent">{{ optLeading }}</div>
+            <div class="stat-label">leading only</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num accent">{{ optBoth }}</div>
+            <div class="stat-label">leading + trailing</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num live">{{ optMaxwait }}</div>
+            <div class="stat-label">maxWait 1000ms</div>
+          </div>
         </div>
       </div>
     </section>

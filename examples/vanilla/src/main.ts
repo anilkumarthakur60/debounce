@@ -5,6 +5,7 @@ import {
   idleDebounce,
   debounceByKey,
   debounceAsync,
+  type DebounceOptions,
 } from '@anil-labs/debounce-core'
 
 const $ = <T extends Element = HTMLElement>(sel: string): T => document.querySelector(sel) as T
@@ -120,6 +121,14 @@ const val = (el: HTMLInputElement): string => el.value
       save(k, val(inp))
     })
   })
+  // `.size()` reports how many keys still have a pending timer — entries
+  // self-evict once they fire, so this rises as you type and falls as rows save.
+  const sizeEl = $('#bk-size')
+  window.setInterval(() => {
+    const n = save.size()
+    sizeEl.textContent = String(n)
+    sizeEl.classList.toggle('muted', n === 0)
+  }, 200)
 }
 
 // ── 6 · debounceAsync — cancellable live search ──────────────────────
@@ -202,4 +211,38 @@ const val = (el: HTMLInputElement): string => el.value
     tick()
   })
   window.setInterval(tick, 200)
+}
+
+// ── 8 · options — leading / trailing / maxWait ───────────────────────
+{
+  const make = (id: string, options: DebounceOptions): (() => void) => {
+    const el = $(`#opt-${id}`)
+    let n = 0
+    return debounce(
+      () => {
+        n++
+        el.textContent = String(n)
+      },
+      500,
+      options,
+    )
+  }
+  // Same fn, same 500ms wait — only the options differ.
+  const variants = [
+    make('trailing', {}), // fires once, after the burst ends (default)
+    make('leading', { leading: true, trailing: false }), // fires once, at the start
+    make('both', { leading: true, trailing: true }), // fires at the start AND the end
+    make('maxwait', { maxWait: 1000 }), // forced to fire at least every 1s during a burst
+  ]
+  const tick = (): void => variants.forEach((f) => f())
+  const btn = $('#opt-hammer')
+  let holdId = 0
+  const start = (): void => {
+    tick()
+    holdId = window.setInterval(tick, 60)
+  }
+  const stop = (): void => window.clearInterval(holdId)
+  btn.addEventListener('pointerdown', start)
+  btn.addEventListener('pointerup', stop)
+  btn.addEventListener('pointerleave', stop)
 }

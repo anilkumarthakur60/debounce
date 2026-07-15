@@ -207,6 +207,11 @@ function ByKeyDemo(): JSX.Element {
     setStatus((s) => ({ ...s, [key]: 'saved' }))
     setLog((l) => [{ k: `save ${key.toUpperCase()}`, text: `"${value}"` }, ...l].slice(0, 20))
   }, 700)
+  const [size, setSize] = createSignal(0)
+  onMount(() => {
+    const id = window.setInterval(() => setSize(save.size()), 200)
+    onCleanup(() => window.clearInterval(id))
+  })
   const text = (k: string): string => {
     const s = status()[k] ?? 'idle'
     return s === 'saved' ? 'saved ✓' : s === 'saving' ? 'saving…' : 'idle'
@@ -238,6 +243,10 @@ function ByKeyDemo(): JSX.Element {
             </div>
           )}
         </For>
+      </div>
+      <div class="out" style="margin-top: 14px">
+        Active per-key timers (<code>.size()</code>):{' '}
+        <strong class={size() ? '' : 'muted'}>{size()}</strong>
       </div>
       <LogView entries={log()} />
     </>
@@ -344,6 +353,48 @@ function ControlDemo(): JSX.Element {
   )
 }
 
+function OptionsDemo(): JSX.Element {
+  const [trailing, setTrailing] = createSignal(0)
+  const [leading, setLeading] = createSignal(0)
+  const [both, setBoth] = createSignal(0)
+  const [maxwait, setMaxwait] = createSignal(0)
+  // Same callback, same 500ms wait — only the options differ.
+  const dTrailing = createDebounced(() => setTrailing((n) => n + 1), 500)
+  const dLeading = createDebounced(() => setLeading((n) => n + 1), 500, {
+    leading: true,
+    trailing: false,
+  })
+  const dBoth = createDebounced(() => setBoth((n) => n + 1), 500, { leading: true, trailing: true })
+  const dMaxwait = createDebounced(() => setMaxwait((n) => n + 1), 500, { maxWait: 1000 })
+  let holdId = 0
+  const tick = (): void => {
+    dTrailing()
+    dLeading()
+    dBoth()
+    dMaxwait()
+  }
+  const start = (): void => {
+    tick()
+    holdId = window.setInterval(tick, 60)
+  }
+  const stop = (): void => window.clearInterval(holdId)
+  return (
+    <>
+      <div class="toolbar">
+        <button class="btn primary" onPointerDown={start} onPointerUp={stop} onPointerLeave={stop}>
+          🔨 Hold to fire continuously
+        </button>
+      </div>
+      <div class="stats">
+        <Stat n={trailing()} label="trailing (default)" />
+        <Stat n={leading()} label="leading only" tone="accent" />
+        <Stat n={both()} label="leading + trailing" tone="accent" />
+        <Stat n={maxwait()} label="maxWait 1000ms" tone="live" />
+      </div>
+    </>
+  )
+}
+
 export default function App(): JSX.Element {
   return (
     <main>
@@ -362,6 +413,7 @@ export default function App(): JSX.Element {
           <a href="#bykey">createDebounceByKey</a>
           <a href="#async">createDebouncedAsync</a>
           <a href="#control">cancel / flush</a>
+          <a href="#options">options</a>
         </nav>
       </div>
 
@@ -498,6 +550,26 @@ export default function App(): JSX.Element {
         }
       >
         <ControlDemo />
+      </Section>
+
+      <Section
+        id="options"
+        n="08"
+        title="leading / trailing / maxWait"
+        desc={
+          <>
+            The same <code>createDebounced(fn, 500, …)</code> behaves very differently per options —
+            hold the button and watch each variant fire.
+          </>
+        }
+        use={
+          <>
+            <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (
+            <code>trailing</code>), or at least every N ms (<code>maxWait</code>).
+          </>
+        }
+      >
+        <OptionsDemo />
       </Section>
 
       <footer>
