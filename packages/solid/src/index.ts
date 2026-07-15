@@ -1,4 +1,4 @@
-import { createEffect, createSignal, onCleanup, type Accessor, type Setter } from 'solid-js';
+import { createEffect, createSignal, onCleanup, type Accessor, type Setter } from 'solid-js'
 import {
   debounce,
   throttle,
@@ -6,7 +6,7 @@ import {
   idleDebounce,
   debounceAsync,
   debounceByKey,
-} from '../core/index';
+} from '@anil-labs/debounce-core'
 import type {
   DebouncedFunction,
   DebounceOptions,
@@ -16,11 +16,11 @@ import type {
   DebounceAsyncOptions,
   DebounceByKeyOptions,
   KeyedDebouncedFunction,
-} from '../types/index';
+} from '@anil-labs/debounce-core'
 
 function tryOnCleanup(fn: () => void): void {
   try {
-    onCleanup(fn);
+    onCleanup(fn)
   } catch {
     /* not in a reactive root */
   }
@@ -29,79 +29,78 @@ function tryOnCleanup(fn: () => void): void {
 export function createDebounced<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
   delay: number,
-  options?: DebounceOptions
+  options?: DebounceOptions,
 ): DebouncedFunction<Args, Return> {
-  const d = debounce(callback, delay, options);
-  tryOnCleanup(() => d.cancel());
-  return d;
+  const d = debounce(callback, delay, options)
+  tryOnCleanup(() => d.cancel())
+  return d
 }
 
 export function createThrottled<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
   wait: number,
-  options?: ThrottleOptions
+  options?: ThrottleOptions,
 ): ThrottledFunction<Args, Return> {
-  const t = throttle(callback, wait, options);
-  tryOnCleanup(() => t.cancel());
-  return t;
+  const t = throttle(callback, wait, options)
+  tryOnCleanup(() => t.cancel())
+  return t
 }
 
 export function createRafThrottled<Args extends unknown[], Return = void>(
-  callback: (...args: Args) => Return
+  callback: (...args: Args) => Return,
 ): ThrottledFunction<Args, Return> {
-  const t = rafThrottle(callback);
-  tryOnCleanup(() => t.cancel());
-  return t;
+  const t = rafThrottle(callback)
+  tryOnCleanup(() => t.cancel())
+  return t
 }
 
 export function createIdleDebounced<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
-  timeout = 1000
+  timeout = 1000,
 ): DebouncedFunction<Args, Return> {
-  const d = idleDebounce(callback, timeout);
-  tryOnCleanup(() => d.cancel());
-  return d;
+  const d = idleDebounce(callback, timeout)
+  tryOnCleanup(() => d.cancel())
+  return d
 }
 
 export function createDebouncedAsync<Args extends unknown[], Return>(
   callback: (...args: [...Args, AbortSignal]) => Promise<Return>,
   delay: number,
-  options: DebounceAsyncOptions & { passSignal: true }
-): DebouncedAsyncFunction<Args, Return>;
+  options: DebounceAsyncOptions & { passSignal: true },
+): DebouncedAsyncFunction<Args, Return>
 export function createDebouncedAsync<Args extends unknown[], Return>(
   callback: (...args: Args) => Promise<Return>,
   delay: number,
-  options?: DebounceAsyncOptions & { passSignal?: false }
-): DebouncedAsyncFunction<Args, Return>;
+  options?: DebounceAsyncOptions & { passSignal?: false },
+): DebouncedAsyncFunction<Args, Return>
 export function createDebouncedAsync<Args extends unknown[], Return>(
   callback:
-    | ((...args: Args) => Promise<Return>)
-    | ((...args: [...Args, AbortSignal]) => Promise<Return>),
+    ((...args: Args) => Promise<Return>) | ((...args: [...Args, AbortSignal]) => Promise<Return>),
   delay: number,
-  options?: DebounceAsyncOptions
+  options?: DebounceAsyncOptions,
 ): DebouncedAsyncFunction<Args, Return> {
   const d = options?.passSignal
     ? debounceAsync<Args, Return>(
         callback as (...args: [...Args, AbortSignal]) => Promise<Return>,
         delay,
-        { ...options, passSignal: true }
+        { ...options, passSignal: true },
       )
     : debounceAsync<Args, Return>(callback as (...args: Args) => Promise<Return>, delay, {
         ...(options ?? {}),
         passSignal: false,
-      });
-  tryOnCleanup(() => d.cancel());
-  return d;
+      })
+  tryOnCleanup(() => d.cancel())
+  return d
 }
 
 export function createDebounceByKey<Args extends unknown[], Return = void>(
   callback: (key: string, ...args: Args) => Return,
   delay: number,
-  options?: DebounceByKeyOptions
+  options?: DebounceByKeyOptions,
 ): KeyedDebouncedFunction<Args, Return> {
-  const k = debounceByKey(callback, delay, options);
-  tryOnCleanup(() => k.cancel());
-  return k;
+  const k = debounceByKey(callback, delay, options)
+  tryOnCleanup(() => k.cancel())
+  return k
 }
 
 /**
@@ -112,20 +111,20 @@ export function createDebounceByKey<Args extends unknown[], Return = void>(
 export function createDebouncedSignal<T>(
   initial: T,
   delay: number,
-  options?: DebounceOptions
+  options?: DebounceOptions,
 ): [Accessor<T>, Setter<T>] {
-  const [value, setValue] = createSignal<T>(initial);
+  const [value, setValue] = createSignal<T>(initial)
 
-  const apply = debounce((next: T) => setValue(() => next), delay, options);
-  tryOnCleanup(() => apply.cancel());
+  const apply = debounce((next: T) => setValue(() => next), delay, options)
+  tryOnCleanup(() => apply.cancel())
 
   const setter = ((next: T | ((prev: T) => T)) => {
-    const resolved = typeof next === 'function' ? (next as (prev: T) => T)(value()) : next;
-    apply(resolved);
-    return resolved;
-  }) as Setter<T>;
+    const resolved = typeof next === 'function' ? (next as (prev: T) => T)(value()) : next
+    apply(resolved)
+    return resolved
+  }) as Setter<T>
 
-  return [value, setter];
+  return [value, setter]
 }
 
 /**
@@ -134,20 +133,20 @@ export function createDebouncedSignal<T>(
 export function createThrottledSignal<T>(
   initial: T,
   wait: number,
-  options?: ThrottleOptions
+  options?: ThrottleOptions,
 ): [Accessor<T>, Setter<T>] {
-  const [value, setValue] = createSignal<T>(initial);
+  const [value, setValue] = createSignal<T>(initial)
 
-  const apply = throttle((next: T) => setValue(() => next), wait, options);
-  tryOnCleanup(() => apply.cancel());
+  const apply = throttle((next: T) => setValue(() => next), wait, options)
+  tryOnCleanup(() => apply.cancel())
 
   const setter = ((next: T | ((prev: T) => T)) => {
-    const resolved = typeof next === 'function' ? (next as (prev: T) => T)(value()) : next;
-    apply(resolved);
-    return resolved;
-  }) as Setter<T>;
+    const resolved = typeof next === 'function' ? (next as (prev: T) => T)(value()) : next
+    apply(resolved)
+    return resolved
+  }) as Setter<T>
 
-  return [value, setter];
+  return [value, setter]
 }
 
 /**
@@ -155,28 +154,28 @@ export function createThrottledSignal<T>(
  * most once per animation frame.
  */
 export function createRafThrottledValue<T>(source: Accessor<T>): Accessor<T> {
-  const [out, setOut] = createSignal<T>(source());
-  const apply = rafThrottle((next: T) => setOut(() => next));
+  const [out, setOut] = createSignal<T>(source())
+  const apply = rafThrottle((next: T) => setOut(() => next))
 
-  createEffect(() => apply(source()));
+  createEffect(() => apply(source()))
 
-  tryOnCleanup(() => apply.cancel());
+  tryOnCleanup(() => apply.cancel())
 
-  return out;
+  return out
 }
 
 /** Returns a readonly accessor whose value mirrors `source()` debounced. */
 export function createDebouncedValue<T>(
   source: Accessor<T>,
   delay: number,
-  options?: DebounceOptions
+  options?: DebounceOptions,
 ): Accessor<T> {
-  const [out, setOut] = createSignal<T>(source());
-  const apply = debounce((next: T) => setOut(() => next), delay, options);
+  const [out, setOut] = createSignal<T>(source())
+  const apply = debounce((next: T) => setOut(() => next), delay, options)
 
-  createEffect(() => apply(source()));
+  createEffect(() => apply(source()))
 
-  tryOnCleanup(() => apply.cancel());
+  tryOnCleanup(() => apply.cancel())
 
-  return out;
+  return out
 }

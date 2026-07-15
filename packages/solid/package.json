@@ -1,0 +1,63 @@
+{
+  "name": "@anil-labs/debounce-solid",
+  "version": "0.1.0",
+  "description": "SolidJS primitives for debounce & throttle — createDebounced, createDebouncedSignal, createThrottled and more. Built on @anil-labs/debounce-core.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "solid",
+    "solidjs",
+    "debounce",
+    "throttle",
+    "signals",
+    "primitives",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Er. Anil Kumar Thakur <anilkumarthakur60@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anilkumarthakur60/debounce.git",
+    "directory": "packages/solid"
+  },
+  "homepage": "https://github.com/anilkumarthakur60/debounce/tree/main/packages/solid#readme",
+  "bugs": "https://github.com/anilkumarthakur60/debounce/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@anil-labs/debounce-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.7.0"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.6",
+    "solid-js": "^1.9.14",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.10"
+  }
+}
