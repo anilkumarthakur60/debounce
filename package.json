@@ -1,230 +1,46 @@
 {
-  "name": "@debounce-kit/core",
-  "version": "1.1.0",
-  "description": "Strictly typed, framework-agnostic debounce and throttle utilities. Zero `any` types, perfect TypeScript inference. Includes React hooks and Vue 3 composables.",
+  "name": "debounce",
+  "private": true,
   "type": "module",
-  "sideEffects": false,
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "typesVersions": {
-    "*": {
-      "react": ["./dist/react.d.ts"],
-      "vue": ["./dist/vue.d.ts"],
-      "svelte": ["./dist/svelte.d.ts"],
-      "solid": ["./dist/solid.d.ts"],
-      "angular": ["./dist/angular.d.ts"],
-      "preact": ["./dist/preact.d.ts"],
-      "qwik": ["./dist/qwik.d.ts"],
-      "lit": ["./dist/lit.d.ts"]
-    }
+  "version": "0.0.0",
+  "description": "Monorepo for @anil-labs/debounce — strictly-typed, framework-agnostic debounce & throttle utilities with React, Vue, Svelte, Solid, Angular, Preact, Qwik and Lit bindings",
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" -r build",
+    "dev": "pnpm --filter \"./packages/*\" -r --parallel dev",
+    "test": "pnpm --filter \"./packages/*\" -r test",
+    "test:coverage": "pnpm --filter @anil-labs/debounce-core test:coverage",
+    "typecheck": "pnpm --filter \"./packages/*\" -r typecheck",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test",
+    "example:vanilla": "pnpm --filter example-vanilla dev",
+    "example:react": "pnpm --filter example-react dev",
+    "example:vue": "pnpm --filter example-vue dev",
+    "example:svelte": "pnpm --filter example-svelte dev",
+    "example:solid": "pnpm --filter example-solid dev",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build && changeset publish",
+    "build:demos": "node scripts/build-demos.mjs",
+    "docs:dev": "pnpm --filter docs dev",
+    "docs:build": "pnpm --filter docs build",
+    "docs:preview": "pnpm --filter docs preview"
   },
-  "exports": {
-    ".": {
-      "import": {
-        "types": "./dist/index.d.ts",
-        "default": "./dist/index.js"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
-    },
-    "./react": {
-      "import": {
-        "types": "./dist/react.d.ts",
-        "default": "./dist/react.js"
-      },
-      "require": {
-        "types": "./dist/react.d.cts",
-        "default": "./dist/react.cjs"
-      }
-    },
-    "./vue": {
-      "import": {
-        "types": "./dist/vue.d.ts",
-        "default": "./dist/vue.js"
-      },
-      "require": {
-        "types": "./dist/vue.d.cts",
-        "default": "./dist/vue.cjs"
-      }
-    },
-    "./svelte": {
-      "import": {
-        "types": "./dist/svelte.d.ts",
-        "default": "./dist/svelte.js"
-      },
-      "require": {
-        "types": "./dist/svelte.d.cts",
-        "default": "./dist/svelte.cjs"
-      }
-    },
-    "./solid": {
-      "import": {
-        "types": "./dist/solid.d.ts",
-        "default": "./dist/solid.js"
-      },
-      "require": {
-        "types": "./dist/solid.d.cts",
-        "default": "./dist/solid.cjs"
-      }
-    },
-    "./angular": {
-      "import": {
-        "types": "./dist/angular.d.ts",
-        "default": "./dist/angular.js"
-      },
-      "require": {
-        "types": "./dist/angular.d.cts",
-        "default": "./dist/angular.cjs"
-      }
-    },
-    "./preact": {
-      "import": {
-        "types": "./dist/preact.d.ts",
-        "default": "./dist/preact.js"
-      },
-      "require": {
-        "types": "./dist/preact.d.cts",
-        "default": "./dist/preact.cjs"
-      }
-    },
-    "./qwik": {
-      "import": {
-        "types": "./dist/qwik.d.ts",
-        "default": "./dist/qwik.js"
-      },
-      "require": {
-        "types": "./dist/qwik.d.cts",
-        "default": "./dist/qwik.cjs"
-      }
-    },
-    "./lit": {
-      "import": {
-        "types": "./dist/lit.d.ts",
-        "default": "./dist/lit.js"
-      },
-      "require": {
-        "types": "./dist/lit.d.cts",
-        "default": "./dist/lit.cjs"
-      }
-    },
-    "./package.json": "./package.json"
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.7.0",
+    "prettier": "^3.9.5",
+    "prettier-plugin-svelte": "^4.1.1",
+    "typescript-eslint": "^8.64.0"
   },
-  "files": [
-    "dist",
-    "package.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
   "engines": {
     "node": ">=18"
   },
-  "peerDependencies": {
-    "react": ">=16.8.0",
-    "vue": ">=3.0.0",
-    "svelte": ">=4.0.0",
-    "solid-js": ">=1.7.0",
-    "@angular/core": ">=16.0.0",
-    "preact": ">=10.0.0",
-    "@builder.io/qwik": ">=1.5.0",
-    "lit": ">=2.0.0"
-  },
-  "peerDependenciesMeta": {
-    "react": { "optional": true },
-    "vue": { "optional": true },
-    "svelte": { "optional": true },
-    "solid-js": { "optional": true },
-    "@angular/core": { "optional": true },
-    "preact": { "optional": true },
-    "@builder.io/qwik": { "optional": true },
-    "lit": { "optional": true }
-  },
-  "devDependencies": {
-    "@arethetypeswrong/cli": "^0.16.4",
-    "@builder.io/qwik": "^1.9.0",
-    "@eslint/js": "^10.0.1",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/react": "^16.1.0",
-    "@types/node": "^25.5.0",
-    "@types/react": "^19.2.14",
-    "@typescript-eslint/eslint-plugin": "^8.57.1",
-    "@typescript-eslint/parser": "^8.57.1",
-    "@angular/core": "^18.0.0",
-    "@vitest/coverage-v8": "^2.1.8",
-    "eslint": "^10.1.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
-    "happy-dom": "^15.11.6",
-    "lit": "^3.2.1",
-    "preact": "^10.24.0",
-    "prettier": "^3.8.1",
-    "publint": "^0.2.12",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "rxjs": "^7.8.0",
-    "solid-js": "^1.9.0",
-    "svelte": "^4.2.19",
-    "typescript": "^5.9.3",
-    "zone.js": "^0.14.10",
-    "vite": "^8.0.1",
-    "vite-plugin-dts": "^4.5.4",
-    "vitest": "^2.1.8",
-    "vue": "^3.5.30"
-  },
-  "scripts": {
-    "build": "vite build",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint": "eslint src/",
-    "lint:fix": "eslint src/ --fix",
-    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
-    "clean": "rm -rf dist",
-    "publint": "publint",
-    "attw": "attw --pack",
-    "validate": "npm run typecheck && npm run lint && npm run format:check && npm run test",
-    "prepublishOnly": "npm run validate && npm run build && npm run publint"
-  },
-  "keywords": [
-    "debounce",
-    "throttle",
-    "raf-throttle",
-    "debounce-async",
-    "abort-signal",
-    "typescript",
-    "react",
-    "vue",
-    "svelte",
-    "solid",
-    "angular",
-    "preact",
-    "qwik",
-    "lit",
-    "hooks",
-    "composables",
-    "utility",
-    "zero-any",
-    "framework-agnostic",
-    "performance",
-    "event-handling"
-  ],
-  "author": "",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/yourusername/debounce-kit.git"
-  },
-  "bugs": {
-    "url": "https://github.com/yourusername/debounce-kit/issues"
-  },
-  "homepage": "https://github.com/yourusername/debounce-kit#readme",
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
-  }
+  "packageManager": "pnpm@11.13.0"
 }

@@ -1,77 +1,104 @@
-import js from '@eslint/js';
-import tsPlugin from '@typescript-eslint/eslint-plugin';
-import tsParser from '@typescript-eslint/parser';
-import prettierPlugin from 'eslint-plugin-prettier';
-import prettierConfig from 'eslint-config-prettier';
+import js from '@eslint/js'
+import tseslint from 'typescript-eslint'
+import reactHooks from 'eslint-plugin-react-hooks'
+import prettier from 'eslint-config-prettier'
+import globals from 'globals'
+import { fileURLToPath } from 'node:url'
 
-export default [
-  // ── Global ignores ────────────────────────────────────────────────────────
+const rootDir = fileURLToPath(new URL('.', import.meta.url))
+
+/**
+ * Flat ESLint config.
+ *
+ * - Published package source (`packages/*`/src) is linted with full
+ *   **type-aware** rules — `any` is a hard error and unsafe/untyped access is
+ *   banned.
+ * - Tests, example apps, build scripts and docs get a lighter, non-type-checked
+ *   pass that still forbids `any`.
+ * - Prettier owns all formatting; `eslint-config-prettier` disables any rule
+ *   that would fight it.
+ */
+export default tseslint.config(
   {
-    ignores: ['dist/', 'node_modules/', 'coverage/', '*.log'],
+    ignores: [
+      '**/dist/**',
+      '**/dist-demos/**',
+      '**/node_modules/**',
+      '**/.vitepress/cache/**',
+      '**/.vitepress/dist/**',
+      '**/coverage/**',
+      // Framework single-file components are formatted by Prettier, not linted here.
+      '**/*.vue',
+      '**/*.svelte',
+    ],
   },
 
-  // ── TypeScript source files ───────────────────────────────────────────────
+  // ─── Published library source: strict, type-aware, zero `any`. ─────────────
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['packages/*/src/**/*.ts'],
+    extends: [js.configs.recommended, ...tseslint.configs.recommendedTypeChecked],
     languageOptions: {
-      parser: tsParser,
       parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-        ecmaFeatures: { jsx: true },
+        projectService: true,
+        tsconfigRootDir: rootDir,
       },
-      globals: {
-        // Browser + timer globals (no DOM types lib needed in lint)
-        setTimeout: 'readonly',
-        clearTimeout: 'readonly',
-        setInterval: 'readonly',
-        clearInterval: 'readonly',
-        console: 'readonly',
-        window: 'readonly',
-        document: 'readonly',
-        globalThis: 'readonly',
-        performance: 'readonly',
-        AbortController: 'readonly',
-        AbortSignal: 'readonly',
-        DOMException: 'readonly',
-        FrameRequestCallback: 'readonly',
-      },
-    },
-    plugins: {
-      '@typescript-eslint': tsPlugin,
-      prettier: prettierPlugin,
+      globals: { ...globals.browser },
     },
     rules: {
-      // ── ESLint core ──────────────────────────────────────────────────────
-      ...js.configs.recommended.rules,
+      // TypeScript already resolves identifiers; the base rule reports false positives.
+      'no-undef': 'off',
+      // Debounce/throttle deliberately capture the caller's `this` to forward it
+      // to the deferred invocation, so aliasing `this` is intentional here.
+      '@typescript-eslint/no-this-alias': 'off',
+      '@typescript-eslint/no-explicit-any': 'error',
+      '@typescript-eslint/consistent-type-imports': 'error',
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
+      ],
+    },
+  },
 
-      // ── TypeScript ───────────────────────────────────────────────────────
-      ...tsPlugin.configs.recommended.rules,
-      // TS function overloads trigger ESLint core no-redeclare; TS handles it.
-      'no-redeclare': 'off',
-      '@typescript-eslint/no-redeclare': 'error',
+  // Hook-based bindings (React + Preact) rely on the hooks linter.
+  {
+    files: ['packages/react/src/**/*.ts', 'packages/preact/src/**/*.ts'],
+    plugins: { 'react-hooks': reactHooks },
+    rules: {
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+    },
+  },
+
+  // Qwik's task context exposes `cleanup`/`track` as methods meant to be
+  // destructured from the closure argument — unbound-method is a false positive.
+  {
+    files: ['packages/qwik/src/**/*.ts'],
+    rules: {
+      '@typescript-eslint/unbound-method': 'off',
+    },
+  },
+
+  // ─── Tests, example apps, build scripts & docs: forbid `any`, no typecheck. ─
+  {
+    files: [
+      'packages/*/test/**/*.{ts,tsx}',
+      'examples/**/*.{ts,tsx}',
+      'scripts/**/*.{js,mjs}',
+      'docs/**/*.{ts,mts}',
+    ],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    languageOptions: {
+      globals: { ...globals.browser, ...globals.node },
+    },
+    rules: {
+      'no-undef': 'off',
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': [
         'error',
-        { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
       ],
-      '@typescript-eslint/no-non-null-assertion': 'warn',
-      // Allow callContext as a named `this` alias (used in debounce/throttle).
-      '@typescript-eslint/no-this-alias': ['error', { allowedNames: ['callContext'] }],
-      '@typescript-eslint/consistent-type-imports': [
-        'error',
-        { prefer: 'type-imports', fixStyle: 'inline-type-imports' },
-      ],
-
-      // ── Style / safety ───────────────────────────────────────────────────
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
-      'no-debugger': 'warn',
-      'prefer-const': 'error',
-      'no-var': 'error',
-
-      // ── Prettier (must be last to override conflicting rules) ─────────────
-      ...prettierConfig.rules,
-      'prettier/prettier': 'error',
     },
   },
-];
+
+  prettier,
+)

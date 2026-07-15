@@ -1,7 +1,0 @@
-src/
-tsconfig.json
-vite.config.ts
-README.md
-.gitignore
-.npmignore
-*.log

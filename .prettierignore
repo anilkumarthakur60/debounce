@@ -1,7 +1,18 @@
-node_modules/
-dist/
-.DS_Store
-.env
-.env.local
+# Build output
+**/dist/
+dist-demos/
+**/.vitepress/cache/
+**/.vitepress/dist/
 coverage/
-*.log
+
+# Dependencies & lockfiles
+**/node_modules/
+pnpm-lock.yaml
+
+# Markdown is authored by hand (tables, aligned columns) — keep it as-is.
+*.md
+
+# Generated / vendored
+.vercel/
+.claude/
+LICENSE

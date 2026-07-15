@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+  - examples/*
+  - docs
+allowBuilds:
+  esbuild: true
+minimumReleaseAgeExclude:
+  - svelte@5.56.5
+  - '@vitejs/plugin-vue@6.0.8'
