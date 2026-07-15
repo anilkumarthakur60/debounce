@@ -1,84 +1,43 @@
 name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Release version (e.g., 1.0.1, 1.1.0, 2.0.0)'
-        required: true
-      release_type:
-        description: 'Release type'
-        required: true
-        type: choice
-        options:
-          - patch
-          - minor
-          - major
-          - prerelease
+  push:
+    branches: [main]
+
+# Only one release run at a time.
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write # push version-bump commits / git tags
+  pull-requests: write # open the "Version Packages" PR
+  id-token: write # npm provenance (OIDC)
 
 jobs:
   release:
     runs-on: ubuntu-latest
-    name: Create Release
-
-    permissions:
-      contents: write
-      id-token: write
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
         with:
-          fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          node-version: lts/*
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # When changesets exist -> opens/updates a "Version Packages" PR.
+      # When that PR is merged (no changesets left) -> builds and publishes to npm.
+      - name: Create release PR or publish
+        uses: changesets/action@v1
         with:
-          node-version: 24.x
-          cache: npm
-
-      - name: Configure Git
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate release version
-        run: |
-          VERSION="${{ inputs.version }}"
-          if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9]+)?$ ]]; then
-            echo "Invalid version format: $VERSION"
-            exit 1
-          fi
-          echo "Version: $VERSION"
-
-      - name: Update version in package.json
-        run: |
-          npm version ${{ inputs.version }} --no-git-tag-version
-          echo "Updated version to: $(npm pkg get version)"
-
-      - name: Run validation and build
-        run: npm run validate && npm run build
-
-      - name: Commit version bump
-        run: |
-          git add package.json package-lock.json
-          git commit -m "chore: release v${{ inputs.version }}"
-
-      - name: Create and push tag
-        run: |
-          git tag -a "v${{ inputs.version }}" -m "Release v${{ inputs.version }}"
-          git push origin main --follow-tags
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          tag_name: v${{ inputs.version }}
-          name: Release ${{ inputs.version }}
-          generate_release_notes: true
-          files: dist/**/*
+          version: pnpm version-packages
+          publish: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
