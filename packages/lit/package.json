@@ -1,0 +1,60 @@
+{
+  "name": "@anil-labs/debounce-lit",
+  "version": "0.1.0",
+  "description": "Lit reactive controllers for debounce & throttle — DebounceController, ThrottleController, RafThrottleController and more. Built on @anil-labs/debounce-core.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "echo \"covered by @anil-labs/debounce-core\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "lit",
+    "debounce",
+    "throttle",
+    "reactive-controller",
+    "web-components",
+    "typescript"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "Er. Anil Kumar Thakur <anilkumarthakur60@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anilkumarthakur60/debounce.git",
+    "directory": "packages/lit"
+  },
+  "homepage": "https://github.com/anilkumarthakur60/debounce/tree/main/packages/lit#readme",
+  "bugs": "https://github.com/anilkumarthakur60/debounce/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@anil-labs/debounce-core": "workspace:^"
+  },
+  "peerDependencies": {
+    "lit": ">=2.0.0"
+  },
+  "devDependencies": {
+    "lit": "^3.2.1",
+    "tsup": "^8.5.1",
+    "typescript": "^5.7.2"
+  }
+}

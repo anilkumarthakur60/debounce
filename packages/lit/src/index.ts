@@ -1,4 +1,4 @@
-import type { ReactiveController, ReactiveControllerHost } from 'lit';
+import type { ReactiveController, ReactiveControllerHost } from 'lit'
 import {
   debounce,
   throttle,
@@ -6,7 +6,7 @@ import {
   idleDebounce,
   debounceAsync,
   debounceByKey,
-} from '../core/index';
+} from '@anil-labs/debounce-core'
 import type {
   DebouncedFunction,
   DebounceOptions,
@@ -16,7 +16,7 @@ import type {
   DebounceAsyncOptions,
   DebounceByKeyOptions,
   KeyedDebouncedFunction,
-} from '../types/index';
+} from '@anil-labs/debounce-core'
 
 /**
  * Lit `ReactiveController` that owns a debounced function. Cleanup runs on
@@ -40,18 +40,18 @@ export class DebounceController<
   Args extends unknown[],
   Return = void,
 > implements ReactiveController {
-  readonly fn: DebouncedFunction<Args, Return>;
+  readonly fn: DebouncedFunction<Args, Return>
   constructor(
     host: ReactiveControllerHost,
     callback: (...args: Args) => Return,
     delay: number,
-    options?: DebounceOptions
+    options?: DebounceOptions,
   ) {
-    this.fn = debounce(callback, delay, options);
-    host.addController(this);
+    this.fn = debounce(callback, delay, options)
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
 
@@ -59,18 +59,18 @@ export class ThrottleController<
   Args extends unknown[],
   Return = void,
 > implements ReactiveController {
-  readonly fn: ThrottledFunction<Args, Return>;
+  readonly fn: ThrottledFunction<Args, Return>
   constructor(
     host: ReactiveControllerHost,
     callback: (...args: Args) => Return,
     wait: number,
-    options?: ThrottleOptions
+    options?: ThrottleOptions,
   ) {
-    this.fn = throttle(callback, wait, options);
-    host.addController(this);
+    this.fn = throttle(callback, wait, options)
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
 
@@ -78,13 +78,13 @@ export class RafThrottleController<
   Args extends unknown[],
   Return = void,
 > implements ReactiveController {
-  readonly fn: ThrottledFunction<Args, Return>;
+  readonly fn: ThrottledFunction<Args, Return>
   constructor(host: ReactiveControllerHost, callback: (...args: Args) => Return) {
-    this.fn = rafThrottle(callback);
-    host.addController(this);
+    this.fn = rafThrottle(callback)
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
 
@@ -92,40 +92,39 @@ export class IdleDebounceController<
   Args extends unknown[],
   Return = void,
 > implements ReactiveController {
-  readonly fn: DebouncedFunction<Args, Return>;
+  readonly fn: DebouncedFunction<Args, Return>
   constructor(host: ReactiveControllerHost, callback: (...args: Args) => Return, timeout = 1000) {
-    this.fn = idleDebounce(callback, timeout);
-    host.addController(this);
+    this.fn = idleDebounce(callback, timeout)
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
 
 export class DebounceAsyncController<Args extends unknown[], Return> implements ReactiveController {
-  readonly fn: DebouncedAsyncFunction<Args, Return>;
+  readonly fn: DebouncedAsyncFunction<Args, Return>
   constructor(
     host: ReactiveControllerHost,
     callback:
-      | ((...args: Args) => Promise<Return>)
-      | ((...args: [...Args, AbortSignal]) => Promise<Return>),
+      ((...args: Args) => Promise<Return>) | ((...args: [...Args, AbortSignal]) => Promise<Return>),
     delay: number,
-    options?: DebounceAsyncOptions
+    options?: DebounceAsyncOptions,
   ) {
     this.fn = options?.passSignal
       ? debounceAsync<Args, Return>(
           callback as (...args: [...Args, AbortSignal]) => Promise<Return>,
           delay,
-          { ...options, passSignal: true }
+          { ...options, passSignal: true },
         )
       : debounceAsync<Args, Return>(callback as (...args: Args) => Promise<Return>, delay, {
           ...(options ?? {}),
           passSignal: false,
-        });
-    host.addController(this);
+        })
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
 
@@ -133,17 +132,17 @@ export class DebounceByKeyController<
   Args extends unknown[],
   Return = void,
 > implements ReactiveController {
-  readonly fn: KeyedDebouncedFunction<Args, Return>;
+  readonly fn: KeyedDebouncedFunction<Args, Return>
   constructor(
     host: ReactiveControllerHost,
     callback: (key: string, ...args: Args) => Return,
     delay: number,
-    options?: DebounceByKeyOptions
+    options?: DebounceByKeyOptions,
   ) {
-    this.fn = debounceByKey(callback, delay, options);
-    host.addController(this);
+    this.fn = debounceByKey(callback, delay, options)
+    host.addController(this)
   }
   hostDisconnected(): void {
-    this.fn.cancel();
+    this.fn.cancel()
   }
 }
