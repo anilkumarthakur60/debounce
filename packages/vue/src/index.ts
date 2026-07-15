@@ -8,7 +8,7 @@ import {
   type WatchOptions,
   type WatchSource,
   type WatchStopHandle,
-} from 'vue';
+} from 'vue'
 import {
   debounce,
   throttle,
@@ -16,7 +16,7 @@ import {
   idleDebounce,
   debounceAsync,
   debounceByKey,
-} from '../core/index';
+} from '@anil-labs/debounce-core'
 import type {
   DebouncedFunction,
   DebounceOptions,
@@ -26,11 +26,11 @@ import type {
   DebounceAsyncOptions,
   DebounceByKeyOptions,
   KeyedDebouncedFunction,
-} from '../types/index';
+} from '@anil-labs/debounce-core'
 
 function tryOnScopeDispose(fn: () => void): void {
   if (getCurrentScope()) {
-    onScopeDispose(fn);
+    onScopeDispose(fn)
   }
 }
 
@@ -43,61 +43,61 @@ function tryOnScopeDispose(fn: () => void): void {
 export function useDebounce<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
   delay: number,
-  options?: DebounceOptions
+  options?: DebounceOptions,
 ): DebouncedFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
-  const debounced = debounce((...args: Args): Return => callbackRef.value(...args), delay, options);
+  const debounced = debounce((...args: Args): Return => callbackRef.value(...args), delay, options)
 
-  tryOnScopeDispose(() => debounced.cancel());
+  tryOnScopeDispose(() => debounced.cancel())
 
-  return debounced;
+  return debounced
 }
 
 /** Throttle a callback inside a Vue 3 component or effect scope. */
 export function useThrottle<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
   wait: number,
-  options?: ThrottleOptions
+  options?: ThrottleOptions,
 ): ThrottledFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
-  const throttled = throttle((...args: Args): Return => callbackRef.value(...args), wait, options);
+  const throttled = throttle((...args: Args): Return => callbackRef.value(...args), wait, options)
 
-  tryOnScopeDispose(() => throttled.cancel());
+  tryOnScopeDispose(() => throttled.cancel())
 
-  return throttled;
+  return throttled
 }
 
 /** Animation-frame throttled callback. */
 export function useRafThrottle<Args extends unknown[], Return = void>(
-  callback: (...args: Args) => Return
+  callback: (...args: Args) => Return,
 ): ThrottledFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
-  const throttled = rafThrottle((...args: Args): Return => callbackRef.value(...args));
+  const throttled = rafThrottle((...args: Args): Return => callbackRef.value(...args))
 
-  tryOnScopeDispose(() => throttled.cancel());
+  tryOnScopeDispose(() => throttled.cancel())
 
-  return throttled;
+  return throttled
 }
 
 /** Idle-callback debounce composable. */
 export function useIdleDebounce<Args extends unknown[], Return = void>(
   callback: (...args: Args) => Return,
-  timeout = 1000
+  timeout = 1000,
 ): DebouncedFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
-  const debounced = idleDebounce((...args: Args): Return => callbackRef.value(...args), timeout);
+  const debounced = idleDebounce((...args: Args): Return => callbackRef.value(...args), timeout)
 
-  tryOnScopeDispose(() => debounced.cancel());
+  tryOnScopeDispose(() => debounced.cancel())
 
-  return debounced;
+  return debounced
 }
 
 /**
@@ -107,62 +107,61 @@ export function useIdleDebounce<Args extends unknown[], Return = void>(
 export function useDebouncedAsync<Args extends unknown[], Return>(
   callback: (...args: [...Args, AbortSignal]) => Promise<Return>,
   delay: number,
-  options: DebounceAsyncOptions & { passSignal: true }
-): DebouncedAsyncFunction<Args, Return>;
+  options: DebounceAsyncOptions & { passSignal: true },
+): DebouncedAsyncFunction<Args, Return>
 export function useDebouncedAsync<Args extends unknown[], Return>(
   callback: (...args: Args) => Promise<Return>,
   delay: number,
-  options?: DebounceAsyncOptions & { passSignal?: false }
-): DebouncedAsyncFunction<Args, Return>;
+  options?: DebounceAsyncOptions & { passSignal?: false },
+): DebouncedAsyncFunction<Args, Return>
 export function useDebouncedAsync<Args extends unknown[], Return>(
   callback:
-    | ((...args: Args) => Promise<Return>)
-    | ((...args: [...Args, AbortSignal]) => Promise<Return>),
+    ((...args: Args) => Promise<Return>) | ((...args: [...Args, AbortSignal]) => Promise<Return>),
   delay: number,
-  options?: DebounceAsyncOptions
+  options?: DebounceAsyncOptions,
 ): DebouncedAsyncFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
-  let debounced: DebouncedAsyncFunction<Args, Return>;
+  let debounced: DebouncedAsyncFunction<Args, Return>
   if (options?.passSignal) {
     debounced = debounceAsync<Args, Return>(
       (...args: [...Args, AbortSignal]) =>
         (callbackRef.value as (...a: [...Args, AbortSignal]) => Promise<Return>)(...args),
       delay,
-      { ...options, passSignal: true }
-    );
+      { ...options, passSignal: true },
+    )
   } else {
     debounced = debounceAsync<Args, Return>(
       (...args: Args) => (callbackRef.value as (...a: Args) => Promise<Return>)(...args),
       delay,
-      { ...(options ?? {}), passSignal: false }
-    );
+      { ...(options ?? {}), passSignal: false },
+    )
   }
 
-  tryOnScopeDispose(() => debounced.cancel());
+  tryOnScopeDispose(() => debounced.cancel())
 
-  return debounced;
+  return debounced
 }
 
 /** Keyed debounce composable. */
 export function useDebounceByKey<Args extends unknown[], Return = void>(
   callback: (key: string, ...args: Args) => Return,
   delay: number,
-  options?: DebounceByKeyOptions
+  options?: DebounceByKeyOptions,
 ): KeyedDebouncedFunction<Args, Return> {
-  const callbackRef = shallowRef(callback);
-  callbackRef.value = callback;
+  const callbackRef = shallowRef(callback)
+  callbackRef.value = callback
 
   const keyed = debounceByKey<Args, Return>(
     (key: string, ...args: Args) => callbackRef.value(key, ...args),
     delay,
-    options
-  );
+    options,
+  )
 
-  tryOnScopeDispose(() => keyed.cancel());
+  tryOnScopeDispose(() => keyed.cancel())
 
-  return keyed;
+  return keyed
 }
 
 /**
@@ -178,21 +177,21 @@ export function useDebounceByKey<Args extends unknown[], Return = void>(
 export function refDebounced<T>(
   source: Ref<T>,
   delay: number,
-  options?: DebounceOptions
+  options?: DebounceOptions,
 ): Readonly<Ref<T>> {
-  const debouncedRef = ref(source.value) as Ref<T>;
+  const debouncedRef = ref(source.value) as Ref<T>
 
   const update = useDebounce(
     (value: T) => {
-      debouncedRef.value = value;
+      debouncedRef.value = value
     },
     delay,
-    options
-  );
+    options,
+  )
 
-  watch(source, (next) => update(next), { flush: 'sync' });
+  watch(source, (next) => update(next), { flush: 'sync' })
 
-  return debouncedRef;
+  return debouncedRef
 }
 
 /**
@@ -203,11 +202,11 @@ export function watchDebounced<T>(
   source: WatchSource<T>,
   callback: (value: T, oldValue: T | undefined) => void,
   delay: number,
-  options?: DebounceOptions & WatchOptions
+  options?: DebounceOptions & WatchOptions,
 ): WatchStopHandle {
-  const { leading, trailing, maxWait, signal, ...watchOpts } = options ?? {};
-  const debouncedCb = useDebounce(callback, delay, { leading, trailing, maxWait, signal });
-  return watch(source, (value, oldValue) => debouncedCb(value, oldValue), watchOpts);
+  const { leading, trailing, maxWait, signal, ...watchOpts } = options ?? {}
+  const debouncedCb = useDebounce(callback, delay, { leading, trailing, maxWait, signal })
+  return watch(source, (value, oldValue) => debouncedCb(value, oldValue), watchOpts)
 }
 
 /**
@@ -215,36 +214,36 @@ export function watchDebounced<T>(
  * animation frame.
  */
 export function refRafThrottled<T>(source: Ref<T>): Readonly<Ref<T>> {
-  const throttledRef = ref(source.value) as Ref<T>;
+  const throttledRef = ref(source.value) as Ref<T>
 
   const update = rafThrottle((value: T) => {
-    throttledRef.value = value;
-  });
+    throttledRef.value = value
+  })
 
-  watch(source, (next) => update(next), { flush: 'sync' });
+  watch(source, (next) => update(next), { flush: 'sync' })
 
-  tryOnScopeDispose(() => update.cancel());
+  tryOnScopeDispose(() => update.cancel())
 
-  return throttledRef;
+  return throttledRef
 }
 
 /** Returns a `ref` whose value mirrors `source` throttled by `wait` ms. */
 export function refThrottled<T>(
   source: Ref<T>,
   wait: number,
-  options?: ThrottleOptions
+  options?: ThrottleOptions,
 ): Readonly<Ref<T>> {
-  const throttledRef = ref(source.value) as Ref<T>;
+  const throttledRef = ref(source.value) as Ref<T>
 
   const update = useThrottle(
     (value: T) => {
-      throttledRef.value = value;
+      throttledRef.value = value
     },
     wait,
-    options
-  );
+    options,
+  )
 
-  watch(source, (next) => update(next), { flush: 'sync' });
+  watch(source, (next) => update(next), { flush: 'sync' })
 
-  return throttledRef;
+  return throttledRef
 }
