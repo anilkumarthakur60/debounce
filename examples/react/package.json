@@ -11,7 +11,7 @@
   "dependencies": {
     "@anil-labs/debounce-core": "workspace:*",
     "@anil-labs/debounce-react": "workspace:*",
-    "react": "^19.2.7",
+    "react": "^19.2.8",
     "react-dom": "^19.2.7"
   },
   "devDependencies": {
