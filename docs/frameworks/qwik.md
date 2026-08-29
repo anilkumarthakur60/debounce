@@ -3,10 +3,10 @@
 `@anil-labs/debounce-qwik` provides **resumable-safe** debounce & throttle
 composables for Qwik. Because timers can't be serialized, each `use*$` composable
 returns a `Signal` holding a `NoSerialize` function that is created **lazily on the
-client** inside `useVisibleTask$` — so no timer ever runs during SSR. You call it
+client** inside `useVisibleTask$`  so no timer ever runs during SSR. You call it
 through the signal: `ref.value?.(...args)`.
 
-Note the `$` suffix on the composable names — it marks them for the Qwik optimizer.
+Note the `$` suffix on the composable names  it marks them for the Qwik optimizer.
 Requires **Qwik 1.5+**.
 
 ## Install
@@ -40,7 +40,7 @@ export const Search = component$(() => {
 ```
 
 Rendering a debounced value? `useDebouncedValue` takes a source `Signal` and returns
-a debounced `Signal` that is **SSR-safe** — it mirrors the source synchronously on
+a debounced `Signal` that is **SSR-safe**  it mirrors the source synchronously on
 the server, then debounces on the client:
 
 ```tsx
@@ -65,11 +65,11 @@ export const Preview = component$(() => {
 | `useDebounceByKey$(fn, delay, options?)` | `Signal<NoSerialize<Fn> \| undefined>` | One [debounce timer per key](/guide/debounce-by-key). |
 | `useDebouncedAsync$(fn, delay, options?)` | `Signal<NoSerialize<Fn> \| undefined>` | [Async](/guide/debounce-async) debounce with `AbortSignal`. |
 | `useDebouncedValue(source, delay, options?)` | `Signal<T>` | SSR-safe debounced mirror of a source signal. |
-| `$` | — | Re-exported Qwik optimizer marker, for convenience. |
+| `$` |  | Re-exported Qwik optimizer marker, for convenience. |
 
 The wrapped function inside each `use*$` signal is the core function, so once it is
 resolved on the client you can call `ref.value?.cancel()`, `.flush()` and
-`.pending()` — see the [API reference](/reference/api).
+`.pending()`  see the [API reference](/reference/api).
 
 ## Cleanup
 

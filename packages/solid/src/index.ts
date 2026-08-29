@@ -105,7 +105,7 @@ export function createDebounceByKey<Args extends unknown[], Return = void>(
 
 /**
  * Like `createSignal`, but writes are debounced. Returns
- * `[accessor, setter]` — accessor reads the debounced value, setter
+ * `[accessor, setter]`  accessor reads the debounced value, setter
  * schedules an update.
  */
 export function createDebouncedSignal<T>(

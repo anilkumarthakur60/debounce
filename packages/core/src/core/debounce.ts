@@ -21,7 +21,7 @@ import type { DebouncedFunction, DebounceOptions } from '../types/index'
  * const save = debounce(async (text: string) => api.save(text), 500);
  *
  * save('hello');  // deferred
- * save('world');  // resets timer — only 'world' is saved after 500 ms
+ * save('world');  // resets timer  only 'world' is saved after 500 ms
  *
  * save.flush();   // force immediate invocation
  * save.cancel();  // drop pending invocation
@@ -78,7 +78,7 @@ export function debounce<Args extends unknown[], Return = void>(
   }
 
   function trailingEdge(time: number): Return | undefined {
-    // Clear BOTH timers — whichever didn't fire would otherwise leak.
+    // Clear BOTH timers  whichever didn't fire would otherwise leak.
     clearTimers()
     if (trailing && lastArgs !== undefined) {
       return invokeFunc(time)

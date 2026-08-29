@@ -21,7 +21,7 @@ import type {
 
 /**
  * Try to register a destroy callback. `onDestroy` only works inside the
- * synchronous setup phase of a component — outside one (e.g. in a util called
+ * synchronous setup phase of a component  outside one (e.g. in a util called
  * late, or inside a Svelte 5 `$effect`) we silently fall back to no auto
  * cleanup; the caller is expected to invoke `.cancel()` themselves.
  */
@@ -29,7 +29,7 @@ function tryOnDestroy(fn: () => void): void {
   try {
     onDestroy(fn)
   } catch {
-    /* not in a component context — caller owns cleanup */
+    /* not in a component context  caller owns cleanup */
   }
 }
 

@@ -1,6 +1,6 @@
 # idleDebounce
 
-`idleDebounce` defers `fn` until the browser is **idle** — scheduled via `requestIdleCallback` so it runs in the gaps between rendering and input handling, or after `timeout` ms at the latest, whichever comes first. Use it for work that matters but isn't urgent and shouldn't compete with the user: flushing analytics, prefetching the next route, warming a cache, or a low-priority autosave. The `timeout` is a *deadline*, not a delay — idle work still runs promptly, but never later than the cap.
+`idleDebounce` defers `fn` until the browser is **idle**  scheduled via `requestIdleCallback` so it runs in the gaps between rendering and input handling, or after `timeout` ms at the latest, whichever comes first. Use it for work that matters but isn't urgent and shouldn't compete with the user: flushing analytics, prefetching the next route, warming a cache, or a low-priority autosave. The `timeout` is a *deadline*, not a delay  idle work still runs promptly, but never later than the cap.
 
 ## Signature
 
@@ -48,7 +48,7 @@ falls back to `setTimeout`.
 
 ## Options
 
-`idleDebounce` takes a single optional `timeout` argument — **no options object**.
+`idleDebounce` takes a single optional `timeout` argument  **no options object**.
 
 | Argument | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -59,9 +59,9 @@ control, use [`debounce`](/guide/debounce) instead.
 
 ## Lifecycle
 
-- `.cancel()` — cancel the queued idle callback.
-- `.flush()` — run the pending call now and return its result.
-- `.pending()` — `true` while an idle callback is queued.
+- `.cancel()`  cancel the queued idle callback.
+- `.flush()`  run the pending call now and return its result.
+- `.pending()`  `true` while an idle callback is queued.
 
 ```ts
 flushAnalytics.pending() // → true while queued
@@ -74,5 +74,5 @@ flushAnalytics.cancel() // drop the queued work
 Use the auto-cleaning bindings for [React](/frameworks/react),
 [Vue](/frameworks/vue), [Svelte](/frameworks/svelte), [Solid](/frameworks/solid),
 [Angular](/frameworks/angular), [Preact](/frameworks/preact),
-[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit) — or see the full
+[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit)  or see the full
 [API &amp; options reference](/reference/api).

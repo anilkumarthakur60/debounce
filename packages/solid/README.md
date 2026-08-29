@@ -1,6 +1,6 @@
 # @anil-labs/debounce-solid
 
-**SolidJS primitives for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** — debounce & throttle with perfect type inference and automatic cleanup.
+**SolidJS primitives for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  debounce & throttle with perfect type inference and automatic cleanup.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-solid?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-solid)
 
@@ -32,8 +32,8 @@ function Search() {
 | `createIdleDebounced(fn, timeout?)` | Runs when the browser is idle. |
 | `createDebouncedAsync(fn, delay, options?)` | Debounced async callback with `AbortSignal`. |
 | `createDebounceByKey(fn, delay, options?)` | One debounce timer per key. |
-| `createDebouncedSignal(initial, delay, options?)` | `[accessor, setter]` — the setter is debounced. |
-| `createThrottledSignal(initial, wait, options?)` | `[accessor, setter]` — the setter is throttled. |
+| `createDebouncedSignal(initial, delay, options?)` | `[accessor, setter]`  the setter is debounced. |
+| `createThrottledSignal(initial, wait, options?)` | `[accessor, setter]`  the setter is throttled. |
 | `createDebouncedValue(source, delay, options?)` | An accessor that trails `source`. |
 | `createRafThrottledValue(source)` | An accessor updated once per frame. |
 

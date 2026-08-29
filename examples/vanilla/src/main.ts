@@ -11,7 +11,7 @@ import {
 const $ = <T extends Element = HTMLElement>(sel: string): T => document.querySelector(sel) as T
 const val = (el: HTMLInputElement): string => el.value
 
-// ── 1 · debounce — search-as-you-type ────────────────────────────────
+// ── 1 · debounce  search-as-you-type ────────────────────────────────
 {
   const input = $<HTMLInputElement>('#d-input')
   const out = $('#d-out')
@@ -21,7 +21,7 @@ const val = (el: HTMLInputElement): string => el.value
   let calls = 0
   const apply = debounce((v: string) => {
     calls++
-    out.textContent = v || '—'
+    out.textContent = v || ''
     out.classList.toggle('muted', !v)
     callsEl.textContent = String(calls)
   }, 400)
@@ -32,7 +32,7 @@ const val = (el: HTMLInputElement): string => el.value
   })
 }
 
-// ── 2 · throttle — leading-edge rate limiting ────────────────────────
+// ── 2 · throttle  leading-edge rate limiting ────────────────────────
 {
   const btn = $('#t-hammer')
   const clicksEl = $('#t-clicks')
@@ -50,7 +50,7 @@ const val = (el: HTMLInputElement): string => el.value
   })
 }
 
-// ── 3 · rafThrottle — one update per animation frame ─────────────────
+// ── 3 · rafThrottle  one update per animation frame ─────────────────
 {
   const pad = $('#raf-pad')
   const dot = $('#raf-dot')
@@ -76,7 +76,7 @@ const val = (el: HTMLInputElement): string => el.value
   })
 }
 
-// ── 4 · idleDebounce — background autosave ───────────────────────────
+// ── 4 · idleDebounce  background autosave ───────────────────────────
 {
   const input = $<HTMLInputElement>('#idle-input')
   const status = $('#idle-status')
@@ -91,7 +91,7 @@ const val = (el: HTMLInputElement): string => el.value
   })
 }
 
-// ── 5 · debounceByKey — one timer per row ────────────────────────────
+// ── 5 · debounceByKey  one timer per row ────────────────────────────
 {
   const log = $('#bk-log')
   let logged = false
@@ -121,7 +121,7 @@ const val = (el: HTMLInputElement): string => el.value
       save(k, val(inp))
     })
   })
-  // `.size()` reports how many keys still have a pending timer — entries
+  // `.size()` reports how many keys still have a pending timer  entries
   // self-evict once they fire, so this rises as you type and falls as rows save.
   const sizeEl = $('#bk-size')
   window.setInterval(() => {
@@ -131,7 +131,7 @@ const val = (el: HTMLInputElement): string => el.value
   }, 200)
 }
 
-// ── 6 · debounceAsync — cancellable live search ──────────────────────
+// ── 6 · debounceAsync  cancellable live search ──────────────────────
 {
   const input = $<HTMLInputElement>('#async-input')
   const out = $('#async-out')
@@ -189,7 +189,7 @@ const val = (el: HTMLInputElement): string => el.value
   const out = $('#ctl-out')
   const pending = $('#ctl-pending')
   const apply = debounce((v: string) => {
-    out.textContent = v || '—'
+    out.textContent = v || ''
     out.classList.toggle('muted', !v)
   }, 1500)
   const tick = (): void => {
@@ -213,7 +213,7 @@ const val = (el: HTMLInputElement): string => el.value
   window.setInterval(tick, 200)
 }
 
-// ── 8 · options — leading / trailing / maxWait ───────────────────────
+// ── 8 · options  leading / trailing / maxWait ───────────────────────
 {
   const make = (id: string, options: DebounceOptions): (() => void) => {
     const el = $(`#opt-${id}`)
@@ -227,7 +227,7 @@ const val = (el: HTMLInputElement): string => el.value
       options,
     )
   }
-  // Same fn, same 500ms wait — only the options differ.
+  // Same fn, same 500ms wait  only the options differ.
   const variants = [
     make('trailing', {}), // fires once, after the burst ends (default)
     make('leading', { leading: true, trailing: false }), // fires once, at the start

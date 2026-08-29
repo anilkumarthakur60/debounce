@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@anil-labs/debounce — Vanilla feature gallery</title>
+    <title>@anil-labs/debounce  Vanilla feature gallery</title>
   </head>
   <body>
     <main>
@@ -11,7 +11,7 @@
         <span class="badge">Vanilla JS · the zero-dependency core</span>
         <h1>@anil-labs/debounce</h1>
         <p class="tag">
-          Every utility, one page. Each card is a self-contained, interactive example — find the one
+          Every utility, one page. Each card is a self-contained, interactive example  find the one
           that matches your use case.
         </p>
         <nav class="toc">
@@ -32,7 +32,7 @@
           <h2><span class="n">01</span> debounce</h2>
           <p class="desc">
             <code>debounce(fn, 400)</code> waits until you stop typing for 400&nbsp;ms before it
-            runs — the classic search-as-you-type pattern.
+            runs  the classic search-as-you-type pattern.
           </p>
           <p class="use"><b>Use it for</b> search boxes, autosave, validation, resize handlers.</p>
         </div>
@@ -41,7 +41,7 @@
             <label for="d-input">Type here</label>
             <input type="text" id="d-input" placeholder="Search…" autocomplete="off" />
           </div>
-          <div class="out">Debounced value: <strong id="d-out" class="muted">—</strong></div>
+          <div class="out">Debounced value: <strong id="d-out" class="muted"></strong></div>
           <div class="stats" style="margin-top: 16px">
             <div class="stat">
               <div class="stat-num" id="d-keystrokes">0</div>
@@ -60,7 +60,7 @@
         <div class="section-head">
           <h2><span class="n">02</span> throttle</h2>
           <p class="desc">
-            <code>throttle(fn, 600)</code> runs at most once every 600&nbsp;ms — fires immediately
+            <code>throttle(fn, 600)</code> runs at most once every 600&nbsp;ms  fires immediately
             on the leading edge, then rate-limits the rest.
           </p>
           <p class="use">
@@ -89,7 +89,7 @@
         <div class="section-head">
           <h2><span class="n">03</span> rafThrottle</h2>
           <p class="desc">
-            <code>rafThrottle(fn)</code> coalesces calls to one per animation frame — perfect for
+            <code>rafThrottle(fn)</code> coalesces calls to one per animation frame  perfect for
             pointer/scroll work that writes to the DOM. Move your pointer over the pad.
           </p>
           <p class="use">
@@ -102,7 +102,7 @@
             <span class="dot" id="raf-dot" style="display: none"></span>
           </div>
           <div class="out" style="margin-top: 14px">
-            Position: <strong id="raf-out" class="muted">—</strong>
+            Position: <strong id="raf-out" class="muted"></strong>
           </div>
           <div class="stats" style="margin-top: 14px">
             <div class="stat">
@@ -123,14 +123,14 @@
           <h2><span class="n">04</span> idleDebounce</h2>
           <p class="desc">
             <code>idleDebounce(fn, 1200)</code> defers work until the browser is idle
-            (<code>requestIdleCallback</code>), or after a 1200&nbsp;ms cap — non-urgent background
+            (<code>requestIdleCallback</code>), or after a 1200&nbsp;ms cap  non-urgent background
             work that never blocks input.
           </p>
           <p class="use"><b>Use it for</b> analytics, prefetching, autosave, cache warming.</p>
         </div>
         <div class="card">
           <div class="field">
-            <label for="idle-input">Type — it saves once you pause</label>
+            <label for="idle-input">Type  it saves once you pause</label>
             <input type="text" id="idle-input" placeholder="Draft…" autocomplete="off" />
           </div>
           <div class="out">Status: <span id="idle-status" class="pill">idle</span></div>
@@ -142,7 +142,7 @@
         <div class="section-head">
           <h2><span class="n">05</span> debounceByKey</h2>
           <p class="desc">
-            <code>debounceByKey(fn, 700)</code> keeps an independent timer per key — editing one row
+            <code>debounceByKey(fn, 700)</code> keeps an independent timer per key  editing one row
             never resets another's. Type in several rows at once.
           </p>
           <p class="use">
@@ -216,7 +216,7 @@
               autocomplete="off"
             />
           </div>
-          <div class="out">Result: <strong id="async-out" class="muted">—</strong></div>
+          <div class="out">Result: <strong id="async-out" class="muted"></strong></div>
           <div class="log" id="async-log">
             <div class="empty">Request lifecycle appears here…</div>
           </div>
@@ -244,7 +244,7 @@
             <button class="btn" id="ctl-cancel">Cancel</button>
             <span class="pill" id="ctl-pending" style="align-self: center">idle</span>
           </div>
-          <div class="out">Committed value: <strong id="ctl-out" class="muted">—</strong></div>
+          <div class="out">Committed value: <strong id="ctl-out" class="muted"></strong></div>
         </div>
       </section>
 

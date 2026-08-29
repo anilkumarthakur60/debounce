@@ -9,7 +9,7 @@ export default defineConfig({
   base: process.env.DOCS_BASE ?? '/',
   title: '@anil-labs/debounce',
   description:
-    'Strictly-typed, framework-agnostic debounce & throttle utilities — leading/trailing/maxWait, AbortSignal, rafThrottle, idleDebounce, debounceByKey and debounceAsync — for React, Vue, Svelte, Solid, Angular, Preact, Qwik and Lit.',
+    'Strictly-typed, framework-agnostic debounce & throttle utilities  leading/trailing/maxWait, AbortSignal, rafThrottle, idleDebounce, debounceByKey and debounceAsync  for React, Vue, Svelte, Solid, Angular, Preact, Qwik and Lit.',
   lang: 'en-US',
   cleanUrls: true,
   lastUpdated: true,

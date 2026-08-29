@@ -1,6 +1,6 @@
 # @anil-labs/debounce-svelte
 
-**Svelte stores for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** — debounce & throttle with perfect type inference and automatic cleanup.
+**Svelte stores for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  debounce & throttle with perfect type inference and automatic cleanup.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-svelte?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-svelte)
 

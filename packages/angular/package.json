@@ -1,7 +1,7 @@
 {
   "name": "@anil-labs/debounce-angular",
   "version": "0.1.0",
-  "description": "Angular helpers for debounce & throttle — signal-based debouncedSignal/throttledSignal with DestroyRef cleanup, plus useDebounce/useThrottle. Built on @anil-labs/debounce-core.",
+  "description": "Angular helpers for debounce & throttle  signal-based debouncedSignal/throttledSignal with DestroyRef cleanup, plus useDebounce/useThrottle. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

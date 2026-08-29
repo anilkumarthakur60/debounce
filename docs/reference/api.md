@@ -1,6 +1,6 @@
 # API & Options
 
-Everything in this reference lives in **`@anil-labs/debounce-core`** — the
+Everything in this reference lives in **`@anil-labs/debounce-core`**  the
 zero-dependency engine every framework binding is built on. Import exactly what you
 need:
 
@@ -16,7 +16,7 @@ import {
 ```
 
 Every function is strictly typed: the argument tuple `Args` and the `Return` type of
-your callback flow through to the value you get back — no `any`, no casts.
+your callback flow through to the value you get back  no `any`, no casts.
 
 ## Functions
 
@@ -161,8 +161,8 @@ Accepted by `debounce` (and extended by `DebounceByKeyOptions`).
 | --- | --- | --- | --- |
 | `leading` | `boolean` | `false` | Invoke on the leading edge of the timeout. |
 | `trailing` | `boolean` | `true` | Invoke on the trailing edge of the timeout. |
-| `maxWait` | `number` | — | Maximum time `fn` may be delayed before it is force-invoked. Turns the debounce into a throttle with a `wait`-ms cooldown. |
-| `signal` | `AbortSignal` | — | Aborting it cancels pending work and permanently disables the function. See [Cancellation](#cancellation-with-abortsignal). |
+| `maxWait` | `number` |  | Maximum time `fn` may be delayed before it is force-invoked. Turns the debounce into a throttle with a `wait`-ms cooldown. |
+| `signal` | `AbortSignal` |  | Aborting it cancels pending work and permanently disables the function. See [Cancellation](#cancellation-with-abortsignal). |
 
 ### `ThrottleOptions`
 
@@ -173,7 +173,7 @@ Accepted by `throttle`.
 | `leading` | `boolean` | `true` | Invoke on the leading edge of each interval. |
 | `trailing` | `boolean` | `true` | Invoke on the trailing edge of each interval. |
 | `maxWait` | `number` | `wait` | Cap forcing a fire if calls keep coming past `maxWait` ms. Set to `Infinity` to disable. |
-| `signal` | `AbortSignal` | — | Aborting it cancels pending invocations and disables the throttle. |
+| `signal` | `AbortSignal` |  | Aborting it cancels pending invocations and disables the throttle. |
 
 ### `DebounceByKeyOptions`
 
@@ -193,8 +193,8 @@ Accepted by `debounceAsync`.
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `abortInFlight` | `boolean` | `true` | When a newer call arrives, abort the previous in-flight call's `AbortSignal`. |
-| `passSignal` | `boolean` | `false` | Append an `AbortSignal` as the **last** argument to `fn` — use it to cancel `fetch`. The debounced call's own args do not include it. |
-| `signal` | `AbortSignal` | — | External signal — aborting it rejects all pending and in-flight invocations. |
+| `passSignal` | `boolean` | `false` | Append an `AbortSignal` as the **last** argument to `fn`  use it to cancel `fetch`. The debounced call's own args do not include it. |
+| `signal` | `AbortSignal` |  | External signal  aborting it rejects all pending and in-flight invocations. |
 | `leading` | `boolean` | `false` | Invoke on the leading edge. |
 | `trailing` | `boolean` | `true` | Invoke on the trailing edge. |
 
@@ -204,7 +204,7 @@ Accepted by `debounceAsync`.
 
 `debounce`, `throttle`, `rafThrottle` and `idleDebounce` all return this shape
 (`ThrottledFunction` is an alias of `DebouncedFunction`). **The plain call returns
-`void`** because the real invocation is deferred — obtain the value with `flush()`.
+`void`** because the real invocation is deferred  obtain the value with `flush()`.
 
 ```ts
 interface DebouncedFunction<Args extends unknown[], Return = void> {
@@ -269,7 +269,7 @@ interface DebouncedAsyncFunction<Args extends unknown[], Return> {
 ## Cancellation with AbortSignal
 
 Every options object accepts a standard `signal?: AbortSignal`. Pass one and
-**aborting it cancels pending work _and_ permanently disables the function** — every
+**aborting it cancels pending work _and_ permanently disables the function**  every
 later call becomes a no-op. This is the idiomatic way to tie a debounced function's
 lifetime to a `fetch`, a component scope or any other resource.
 
@@ -287,7 +287,7 @@ save('world') // no-op
 
 For `debounceAsync`, `passSignal: true` additionally hands the wrapped function an
 `AbortSignal` as its last argument, and `abortInFlight: true` (the default) aborts
-that signal when a newer call supersedes the in-flight one — perfect for cancelling a
+that signal when a newer call supersedes the in-flight one  perfect for cancelling a
 stale `fetch`:
 
 ```ts
@@ -303,13 +303,13 @@ await search('anil') // …this one wins
 
 ## Framework bindings
 
-Each framework binding re-exposes these functions through idiomatic wrappers — React
+Each framework binding re-exposes these functions through idiomatic wrappers  React
 and Preact hooks, Vue composables, Svelte stores, Solid primitives, Angular signals,
-Qwik composables and Lit controllers — and adds automatic cleanup on unmount. See:
+Qwik composables and Lit controllers  and adds automatic cleanup on unmount. See:
 
-- [Angular](/frameworks/angular) — signals + `DestroyRef` cleanup
-- [Preact](/frameworks/preact) — `preact/hooks` port of the React adapter
-- [Qwik](/frameworks/qwik) — resumable-safe composables
-- [Lit](/frameworks/lit) — reactive controllers
+- [Angular](/frameworks/angular)  signals + `DestroyRef` cleanup
+- [Preact](/frameworks/preact)  `preact/hooks` port of the React adapter
+- [Qwik](/frameworks/qwik)  resumable-safe composables
+- [Lit](/frameworks/lit)  reactive controllers
 
 All of them share the semantics documented above.

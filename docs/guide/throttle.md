@@ -1,6 +1,6 @@
 # throttle
 
-`throttle` runs `fn` at most once per `wait` milliseconds, no matter how often you call it. Where [`debounce`](/guide/debounce) waits for a burst to **end**, throttle fires **during** the burst at a steady cadence — so the UI keeps updating while the user is still active. Reach for it on high-frequency streams where you want regular progress rather than only the final value: `scroll` and `mousemove` handlers, drag position updates, or rate-limiting saves to an API.
+`throttle` runs `fn` at most once per `wait` milliseconds, no matter how often you call it. Where [`debounce`](/guide/debounce) waits for a burst to **end**, throttle fires **during** the burst at a steady cadence  so the UI keeps updating while the user is still active. Reach for it on high-frequency streams where you want regular progress rather than only the final value: `scroll` and `mousemove` handlers, drag position updates, or rate-limiting saves to an API.
 
 ## Signature
 
@@ -54,10 +54,10 @@ Use debounce to react to the *final* value; use throttle to *keep up* at a fixed
 | `leading` | `boolean` | `true` | Fire on the leading edge of each interval. |
 | `trailing` | `boolean` | `true` | Fire on the trailing edge of each interval. |
 | `maxWait` | `number` | `wait` | Cap that forces a call when calls stream continuously. Defaults to `wait` (standard throttle); set to `Infinity` to disable. |
-| `signal` | `AbortSignal` | — | Aborting cancels pending work and disables the throttle. |
+| `signal` | `AbortSignal` |  | Aborting cancels pending work and disables the throttle. |
 
 ::: tip leading defaults to `true`
-Unlike [`debounce`](/guide/debounce) — where `leading` is `false` — throttle
+Unlike [`debounce`](/guide/debounce)  where `leading` is `false`  throttle
 fires on the leading edge by default. Setting both `leading: false` and
 `trailing: false` disables the function entirely.
 :::
@@ -66,9 +66,9 @@ fires on the leading edge by default. Setting both `leading: false` and
 
 A throttled function has the same helpers as a debounced one:
 
-- `.cancel()` — drop any trailing call still scheduled.
-- `.flush()` — run the pending trailing call now and return its result.
-- `.pending()` — `true` while a trailing call is scheduled.
+- `.cancel()`  drop any trailing call still scheduled.
+- `.flush()`  run the pending trailing call now and return its result.
+- `.pending()`  `true` while a trailing call is scheduled.
 
 ```ts
 onScroll.pending() // → true between intervals
@@ -85,5 +85,5 @@ instead of a fixed millisecond interval.
 Use the auto-cleaning bindings for [React](/frameworks/react),
 [Vue](/frameworks/vue), [Svelte](/frameworks/svelte), [Solid](/frameworks/solid),
 [Angular](/frameworks/angular), [Preact](/frameworks/preact),
-[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit) — or see the full
+[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit)  or see the full
 [API &amp; options reference](/reference/api).

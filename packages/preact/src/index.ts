@@ -19,7 +19,7 @@ import type {
 } from '@anil-labs/debounce-core'
 
 /**
- * Preact adapter — a direct port of `@anil-labs/debounce-react` using
+ * Preact adapter  a direct port of `@anil-labs/debounce-react` using
  * `preact/hooks`. Identical API; use this entry to keep `react` out of your
  * bundle.
  */

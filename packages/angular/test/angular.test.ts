@@ -5,7 +5,7 @@ import { useDebounce, useThrottle } from '../src/index'
  * Smoke tests for the Angular adapter that don't require a full TestBed +
  * platform-browser-dynamic setup. The signal-based helpers (debouncedSignal /
  * throttledSignal) require an injection context with `effect` enabled, which
- * is best validated inside a real Angular app integration test — here we only
+ * is best validated inside a real Angular app integration test  here we only
  * verify the cleanup-fallback path and the public API surface.
  */
 describe('angular adapter (smoke)', () => {

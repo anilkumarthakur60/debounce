@@ -1,6 +1,6 @@
 # Solid
 
-`@anil-labs/debounce-solid` provides the core utilities as Solid primitives. They follow Solid's signal conventions — accessors and setters — and register their teardown with `onCleanup`, so debounced work is cancelled automatically when the owning scope is disposed.
+`@anil-labs/debounce-solid` provides the core utilities as Solid primitives. They follow Solid's signal conventions  accessors and setters  and register their teardown with `onCleanup`, so debounced work is cancelled automatically when the owning scope is disposed.
 
 ## Install
 
@@ -12,7 +12,7 @@ Requires `solid-js ^1.7`.
 
 ## Quick start
 
-`createDebouncedSignal` returns a `[accessor, setter]` pair where the **setter is debounced** — the accessor settles `delay` ms after the last write:
+`createDebouncedSignal` returns a `[accessor, setter]` pair where the **setter is debounced**  the accessor settles `delay` ms after the last write:
 
 ```tsx
 import { createDebouncedSignal } from '@anil-labs/debounce-solid'
@@ -51,8 +51,8 @@ function Filter() {
 
 | Export | Description |
 | --- | --- |
-| `createDebouncedSignal(initial, delay, options?)` | `[accessor, setter]` — the **setter** is debounced. |
-| `createThrottledSignal(initial, wait, options?)` | `[accessor, setter]` — the setter is throttled. |
+| `createDebouncedSignal(initial, delay, options?)` | `[accessor, setter]`  the **setter** is debounced. |
+| `createThrottledSignal(initial, wait, options?)` | `[accessor, setter]`  the setter is throttled. |
 | `createDebouncedValue(source, delay, options?)` | Accessor that trails `source` by `delay` ms. |
 | `createRafThrottledValue(source)` | Accessor updated at most once per animation frame. |
 | `createDebounced(fn, wait, options?)` | Debounced callback with `.cancel/.flush/.pending`. |
@@ -64,7 +64,7 @@ function Filter() {
 
 ## Cleanup
 
-Cleanup is **automatic**. Each primitive registers with `onCleanup`, so pending calls are cancelled when the component or reactive owner is disposed — no manual teardown.
+Cleanup is **automatic**. Each primitive registers with `onCleanup`, so pending calls are cancelled when the component or reactive owner is disposed  no manual teardown.
 
 ::: tip
 Because teardown goes through `onCleanup`, these primitives also compose inside `createRoot` and custom owners, cancelling their work exactly when that owner is disposed.
@@ -72,11 +72,11 @@ Because teardown goes through `onCleanup`, these primitives also compose inside 
 
 ## Learn more
 
-- [`debounce`](/guide/debounce) — leading/trailing edges, `maxWait` and `AbortSignal`
-- [`throttle`](/guide/throttle) — rate-limit a function to once per interval
-- [`rafThrottle`](/guide/raf-throttle) — frame-aligned throttling for animations
-- [`idleDebounce`](/guide/idle-debounce) — run work when the main thread is free
-- [`debounceByKey`](/guide/debounce-by-key) — per-key debouncing
-- [`debounceAsync`](/guide/debounce-async) — promise-aware debouncing with abort
+- [`debounce`](/guide/debounce)  leading/trailing edges, `maxWait` and `AbortSignal`
+- [`throttle`](/guide/throttle)  rate-limit a function to once per interval
+- [`rafThrottle`](/guide/raf-throttle)  frame-aligned throttling for animations
+- [`idleDebounce`](/guide/idle-debounce)  run work when the main thread is free
+- [`debounceByKey`](/guide/debounce-by-key)  per-key debouncing
+- [`debounceAsync`](/guide/debounce-async)  promise-aware debouncing with abort
 - [API & options reference](/reference/api)
 - [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

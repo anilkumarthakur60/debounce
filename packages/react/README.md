@@ -1,6 +1,6 @@
 # @anil-labs/debounce-react
 
-**React hooks for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** — debounce & throttle with perfect type inference and automatic cleanup on unmount.
+**React hooks for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  debounce & throttle with perfect type inference and automatic cleanup on unmount.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-react?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-react)
 

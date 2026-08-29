@@ -3,7 +3,7 @@ import type { ThrottledFunction } from '../types/index'
 /**
  * `requestAnimationFrame`-based throttle. The wrapped function fires at most
  * once per animation frame (~16ms at 60fps), aligned to the browser's paint
- * cycle. Ideal for scroll, resize, mousemove, and pointer handlers — using a
+ * cycle. Ideal for scroll, resize, mousemove, and pointer handlers  using a
  * setTimeout-based throttle for these often drops frames or causes jank.
  *
  * Outside the browser (Node.js, tests) it falls back to `setTimeout(fn, 16)`.

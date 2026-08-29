@@ -11,7 +11,7 @@ const rootDir = fileURLToPath(new URL('.', import.meta.url))
  * Flat ESLint config.
  *
  * - Published package source (`packages/*`/src) is linted with full
- *   **type-aware** rules — `any` is a hard error and unsafe/untyped access is
+ *   **type-aware** rules  `any` is a hard error and unsafe/untyped access is
  *   banned.
  * - Tests, example apps, build scripts and docs get a lighter, non-type-checked
  *   pass that still forbids `any`.
@@ -70,7 +70,7 @@ export default tseslint.config(
   },
 
   // Qwik's task context exposes `cleanup`/`track` as methods meant to be
-  // destructured from the closure argument — unbound-method is a false positive.
+  // destructured from the closure argument  unbound-method is a false positive.
   {
     files: ['packages/qwik/src/**/*.ts'],
     rules: {

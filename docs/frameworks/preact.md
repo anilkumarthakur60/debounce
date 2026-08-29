@@ -1,7 +1,7 @@
 # Preact
 
 `@anil-labs/debounce-preact` is a **`preact/hooks` port of the React adapter** with
-an **identical API** — the same hook names, signatures and behavior, but built
+an **identical API**  the same hook names, signatures and behavior, but built
 against Preact so React never lands in your bundle. Use it in any Preact app, or in
 `preact/compat` setups where you want to keep the runtime lean.
 
@@ -18,7 +18,7 @@ npm i @anil-labs/debounce-preact
 
 ## Quick start
 
-`useDebouncedValue` returns a debounced copy of any value — query your API off it:
+`useDebouncedValue` returns a debounced copy of any value  query your API off it:
 
 ```tsx
 import { useState } from 'preact/hooks'
@@ -29,7 +29,7 @@ export function Search() {
   const debouncedQ = useDebouncedValue(q, 300)
 
   // `debouncedQ` only changes 300 ms after typing stops.
-  // Fetch, filter or route off it — never off `q` directly.
+  // Fetch, filter or route off it  never off `q` directly.
 
   return (
     <input
@@ -67,12 +67,12 @@ const [value, setValue, debounced] = useDebouncedState('', 300)
 | `useRafThrottledValue(value)` | A copy of `value` updated once per frame. |
 
 The callback hooks return the core function, so `.cancel()`, `.flush()` and
-`.pending()` are available — see the [API reference](/reference/api).
+`.pending()` are available  see the [API reference](/reference/api).
 
 ## Cleanup
 
 Cleanup is **automatic**. Each hook cancels its pending timer on unmount via
-`useEffect`, and the value hooks tear down their internal debouncer the same way —
+`useEffect`, and the value hooks tear down their internal debouncer the same way 
 no manual disposal required.
 
 ## Learn more

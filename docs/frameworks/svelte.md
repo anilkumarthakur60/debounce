@@ -1,6 +1,6 @@
 # Svelte
 
-`@anil-labs/debounce-svelte` exposes the core utilities as Svelte stores and helpers. A `debounced` store behaves like a normal writable store — set it as fast as you like — but its subscribed value only updates once activity settles. Read it reactively with the `$` prefix.
+`@anil-labs/debounce-svelte` exposes the core utilities as Svelte stores and helpers. A `debounced` store behaves like a normal writable store  set it as fast as you like  but its subscribed value only updates once activity settles. Read it reactively with the `$` prefix.
 
 ## Install
 
@@ -59,19 +59,19 @@ A `DebouncedStore<T>` is a writable store with extra lifecycle controls. Alongsi
 
 ## Cleanup
 
-Cleanup is **automatic** — stores cancel pending work when their last subscriber goes away, and the callback composables clean up when the component is destroyed. No `onDestroy` wiring needed.
+Cleanup is **automatic**  stores cancel pending work when their last subscriber goes away, and the callback composables clean up when the component is destroyed. No `onDestroy` wiring needed.
 
 ::: tip `$store` auto-subscription
-Reading `$q` in markup or `<script>` auto-subscribes and re-renders on change — and auto-unsubscribes when the component unmounts. Call `q.set(...)` to write; read `$q` to observe.
+Reading `$q` in markup or `<script>` auto-subscribes and re-renders on change  and auto-unsubscribes when the component unmounts. Call `q.set(...)` to write; read `$q` to observe.
 :::
 
 ## Learn more
 
-- [`debounce`](/guide/debounce) — leading/trailing edges, `maxWait` and `AbortSignal`
-- [`throttle`](/guide/throttle) — rate-limit a function to once per interval
-- [`rafThrottle`](/guide/raf-throttle) — frame-aligned throttling for animations
-- [`idleDebounce`](/guide/idle-debounce) — run work when the main thread is free
-- [`debounceByKey`](/guide/debounce-by-key) — per-key debouncing
-- [`debounceAsync`](/guide/debounce-async) — promise-aware debouncing with abort
+- [`debounce`](/guide/debounce)  leading/trailing edges, `maxWait` and `AbortSignal`
+- [`throttle`](/guide/throttle)  rate-limit a function to once per interval
+- [`rafThrottle`](/guide/raf-throttle)  frame-aligned throttling for animations
+- [`idleDebounce`](/guide/idle-debounce)  run work when the main thread is free
+- [`debounceByKey`](/guide/debounce-by-key)  per-key debouncing
+- [`debounceAsync`](/guide/debounce-async)  promise-aware debouncing with abort
 - [API & options reference](/reference/api)
 - [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

@@ -1,6 +1,6 @@
 # @anil-labs/debounce
 
-**Strictly-typed, framework-agnostic `debounce` & `throttle` utilities — with idiomatic bindings for every major framework.**
+**Strictly-typed, framework-agnostic `debounce` & `throttle` utilities  with idiomatic bindings for every major framework.**
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-core?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-core)
 [![CI](https://github.com/anilkumarthakur60/debounce/actions/workflows/ci.yml/badge.svg)](https://github.com/anilkumarthakur60/debounce/actions/workflows/ci.yml)
@@ -10,18 +10,18 @@
 Zero `any`. Zero runtime dependencies. Perfect type inference for every argument and return
 value. One tiny core engine, nine framework bindings.
 
-- 🎯 **Zero `any`** — your editor always knows what a debounced callback takes and returns.
-- 🧰 **Six utilities** — `debounce`, `throttle`, `rafThrottle`, `idleDebounce`, `debounceByKey`, `debounceAsync`.
-- 🧩 **Nine bindings** — React, Vue, Svelte, Solid, Angular, Preact, Qwik, Lit — plus the raw core.
-- 🪶 **Zero dependencies** — a few kB; ships ESM, CJS and an IIFE global for CDN.
-- 🛑 **`AbortSignal`-native** — cancel pending work; `debounceAsync` aborts superseded requests.
-- 🧪 **Tested & tree-shakeable** — thorough Vitest suite; `sideEffects: false`.
+- 🎯 **Zero `any`**  your editor always knows what a debounced callback takes and returns.
+- 🧰 **Six utilities**  `debounce`, `throttle`, `rafThrottle`, `idleDebounce`, `debounceByKey`, `debounceAsync`.
+- 🧩 **Nine bindings**  React, Vue, Svelte, Solid, Angular, Preact, Qwik, Lit  plus the raw core.
+- 🪶 **Zero dependencies**  a few kB; ships ESM, CJS and an IIFE global for CDN.
+- 🛑 **`AbortSignal`-native**  cancel pending work; `debounceAsync` aborts superseded requests.
+- 🧪 **Tested & tree-shakeable**  thorough Vitest suite; `sideEffects: false`.
 
 📖 **[Documentation](https://anilkumarthakur60.github.io/debounce/)** · 🚀 **[Live demos](https://anil-labs-debounce.vercel.app)**
 
 ## Install
 
-Install the binding for your framework — the core comes with it. For plain JS, install the core.
+Install the binding for your framework  the core comes with it. For plain JS, install the core.
 
 ```bash
 npm i @anil-labs/debounce-react     # or -vue / -svelte / -solid / -angular / -preact / -qwik / -lit

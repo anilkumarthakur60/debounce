@@ -27,7 +27,7 @@ const demos = [
     slug: 'vanilla',
     filter: 'example-vanilla',
     label: 'Vanilla',
-    desc: 'The raw helpers — no framework, just the zero-dependency core.',
+    desc: 'The raw helpers  no framework, just the zero-dependency core.',
   },
   {
     slug: 'react',
@@ -83,7 +83,7 @@ const html = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@anil-labs/debounce — live demos</title>
+    <title>@anil-labs/debounce  live demos</title>
     <meta name="description" content="Live demos of @anil-labs/debounce: strictly-typed, framework-agnostic debounce & throttle utilities for React, Vue, Svelte, Solid, Angular, Preact, Qwik and Lit." />
     <style>
       :root { color-scheme: dark; }
@@ -128,7 +128,7 @@ const html = `<!doctype html>
     <main>
       <div class="hero">
         <h1>@anil-labs/debounce</h1>
-        <p class="tag">Strictly-typed, framework-agnostic <code>debounce</code> &amp; <code>throttle</code> utilities — zero <code>any</code>, perfect inference. Pick a demo:</p>
+        <p class="tag">Strictly-typed, framework-agnostic <code>debounce</code> &amp; <code>throttle</code> utilities  zero <code>any</code>, perfect inference. Pick a demo:</p>
       </div>
       <div class="grid">${cards}
       </div>

@@ -1,7 +1,7 @@
 {
   "name": "@anil-labs/debounce-core",
   "version": "0.1.0",
-  "description": "Strictly-typed, framework-agnostic debounce & throttle utilities — leading/trailing/maxWait, AbortSignal, rafThrottle, idleDebounce, debounceByKey and debounceAsync. Zero dependencies, zero `any`.",
+  "description": "Strictly-typed, framework-agnostic debounce & throttle utilities  leading/trailing/maxWait, AbortSignal, rafThrottle, idleDebounce, debounceByKey and debounceAsync. Zero dependencies, zero `any`.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
