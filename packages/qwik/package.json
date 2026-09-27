@@ -57,8 +57,8 @@
     "@builder.io/qwik": ">=1.5.0"
   },
   "devDependencies": {
-    "@builder.io/qwik": "^1.9.0",
+    "@builder.io/qwik": "^1.20.1",
     "tsup": "^8.5.1",
-    "typescript": "^5.7.2"
+    "typescript": "^7.0.2"
   }
 }

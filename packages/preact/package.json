@@ -57,10 +57,10 @@
     "preact": ">=10.0.0"
   },
   "devDependencies": {
-    "happy-dom": "^15.11.6",
-    "preact": "^10.24.0",
+    "happy-dom": "^20.14.5",
+    "preact": "^10.29.8",
     "tsup": "^8.5.1",
-    "typescript": "^5.7.2",
-    "vitest": "^4.1.10"
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.1"
   }
 }
