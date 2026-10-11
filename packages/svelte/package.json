@@ -58,7 +58,7 @@
   },
   "devDependencies": {
     "happy-dom": "^15.11.6",
-    "svelte": "^5.56.5",
+    "svelte": "^5.57.2",
     "tsup": "^8.5.1",
     "typescript": "^5.7.2",
     "vitest": "^4.1.10"
