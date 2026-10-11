@@ -11,7 +11,7 @@
   "dependencies": {
     "@anil-labs/debounce-core": "workspace:*",
     "@anil-labs/debounce-solid": "workspace:*",
-    "solid-js": "^1.9.14"
+    "solid-js": "^1.9.17"
   },
   "devDependencies": {
     "typescript": "^5.7.2",
