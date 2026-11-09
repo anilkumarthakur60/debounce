@@ -1,0 +1,21 @@
+{
+  "name": "example-svelte",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@anil-labs/debounce-core": "workspace:*",
+    "@anil-labs/debounce-svelte": "workspace:*",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
