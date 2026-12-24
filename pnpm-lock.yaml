@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@angular/core@18>zone.js:peer': '*'
+
 importers:
 
   .:
@@ -338,6 +341,9 @@ importers:
       '@angular/core':
         specifier: ^22.3.4
         version: 22.3.4(rxjs@7.8.2)(zone.js@0.16.4)
+      angular-core-18:
+        specifier: npm:@angular/core@^18.2.14
+        version: '@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.16.4)'
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
@@ -615,6 +621,13 @@ packages:
   '@algolia/requester-node-http@5.55.2':
     resolution: {integrity: sha512-Zc90xvKWUvxcNicvvTO9Pr/hT2TAnkixOIzJm/KMj5Ptm2pKjk71ngTsdkbRtJQvhZ2Kr9N1YdIjLrNHB5P2xw==}
     engines: {node: '>= 14.0.0'}
+
+  '@angular/core@18.2.14':
+    resolution: {integrity: sha512-BIPrCs93ZZTY9ym7yfoTgAQ5rs706yoYeAdrgc8kh/bDbM9DawxKlgeKBx2FLt09Y0YQ1bFhKVp0cV4gDEaMxQ==}
+    engines: {node: ^18.19.1 || ^20.11.1 || >=22.0.0}
+    peerDependencies:
+      rxjs: ^6.5.3 || ^7.4.0
+      zone.js: '*'
 
   '@angular/core@22.3.4':
     resolution: {integrity: sha512-j6TCDtgMzSEir749yvJocIWK/x+OEPDrdZ2gCTO/NLeMydH35if78ozgUIMMFO6s6HcFFK+i2XbGsfLBORTDjg==}
@@ -3400,6 +3413,12 @@ snapshots:
   '@algolia/requester-node-http@5.55.2':
     dependencies:
       '@algolia/client-common': 5.55.2
+
+  '@angular/core@18.2.14(rxjs@7.8.2)(zone.js@0.16.4)':
+    dependencies:
+      rxjs: 7.8.2
+      tslib: 2.8.1
+      zone.js: 0.16.4
 
   '@angular/core@22.3.4(rxjs@7.8.2)(zone.js@0.16.4)':
     dependencies:

@@ -4,6 +4,9 @@ packages:
   - docs
 allowBuilds:
   esbuild: true
+# Angular 18 is only installed (as angular-core-18) to test against, next to a newer zone.js.
+overrides:
+  '@angular/core@18>zone.js:peer': '*'
 minimumReleaseAgeExclude:
   - svelte@5.56.5
   - '@vitejs/plugin-vue@6.0.8'

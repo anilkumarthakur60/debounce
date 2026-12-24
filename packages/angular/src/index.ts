@@ -1,4 +1,12 @@
-import { DestroyRef, effect, inject, signal, type Signal, type WritableSignal } from '@angular/core'
+import {
+  DestroyRef,
+  effect,
+  inject,
+  signal,
+  untracked,
+  type Signal,
+  type WritableSignal,
+} from '@angular/core'
 import {
   debounce,
   throttle,
@@ -24,6 +32,18 @@ function tryOnDestroy(fn: () => void): void {
   } catch {
     /* not in an injection context */
   }
+}
+
+/**
+ * Call `apply` whenever `source` changes. A leading edge writes its output
+ * signal synchronously, which Angular 16-18 reject inside an effect unless the
+ * write is untracked.
+ */
+function onChange<T>(source: Signal<T>, apply: (value: T) => void): void {
+  effect(() => {
+    const next = source()
+    untracked(() => apply(next))
+  })
 }
 
 /** Debounce a callback with `DestroyRef` cleanup. */
@@ -121,7 +141,7 @@ export function debouncedSignal<T>(
   const out: WritableSignal<T> = signal<T>(source())
   const apply = debounce((next: T) => out.set(next), delay, options)
 
-  effect(() => apply(source()))
+  onChange(source, apply)
 
   tryOnDestroy(() => apply.cancel())
 
@@ -137,7 +157,7 @@ export function throttledSignal<T>(
   const out: WritableSignal<T> = signal<T>(source())
   const apply = throttle((next: T) => out.set(next), wait, options)
 
-  effect(() => apply(source()))
+  onChange(source, apply)
 
   tryOnDestroy(() => apply.cancel())
 
@@ -149,7 +169,7 @@ export function rafThrottledSignal<T>(source: Signal<T>): Signal<T> {
   const out: WritableSignal<T> = signal<T>(source())
   const apply = rafThrottle((next: T) => out.set(next))
 
-  effect(() => apply(source()))
+  onChange(source, apply)
 
   tryOnDestroy(() => apply.cancel())
 

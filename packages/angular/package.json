@@ -59,6 +59,7 @@
   },
   "devDependencies": {
     "@angular/core": "^22.3.4",
+    "angular-core-18": "npm:@angular/core@^18.2.14",
     "happy-dom": "^21.0.4",
     "rxjs": "^7.8.2",
     "tsup": "^9.0.0",

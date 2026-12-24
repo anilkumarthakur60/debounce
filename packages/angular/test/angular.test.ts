@@ -1,13 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useDebounce, useThrottle } from '../src/index'
 
-/**
- * Smoke tests for the Angular adapter that don't require a full TestBed +
- * platform-browser-dynamic setup. The signal-based helpers (debouncedSignal /
- * throttledSignal) require an injection context with `effect` enabled, which
- * is best validated inside a real Angular app integration test - here we only
- * verify the cleanup-fallback path and the public API surface.
- */
+/** Callback helpers outside an injection context; see signals.test.ts for the rest. */
 describe('angular adapter (smoke)', () => {
   beforeEach(() => {
     vi.useFakeTimers()
