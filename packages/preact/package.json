@@ -1,6 +1,6 @@
 {
   "name": "@anil-labs/debounce-preact",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Preact hooks for debounce & throttle - a preact/hooks port of the React adapter (useDebounce, useThrottle, useDebouncedValue and more). Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",

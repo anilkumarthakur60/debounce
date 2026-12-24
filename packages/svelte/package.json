@@ -1,6 +1,6 @@
 {
   "name": "@anil-labs/debounce-svelte",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Svelte stores for debounce & throttle - debounced(), throttled(), useDebounce and more. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",
