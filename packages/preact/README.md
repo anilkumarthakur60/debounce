@@ -27,8 +27,8 @@ function Search() {
 
 Identical to [`@anil-labs/debounce-react`](https://www.npmjs.com/package/@anil-labs/debounce-react):
 `useDebounce` (and `useDebouncedCallback`), `useThrottle`, `useRafThrottle`, `useIdleDebounce`,
-`useDebouncedAsync`, `useDebounceByKey`, `useDebouncedValue`, `useDebouncedState` and
-`useRafThrottledValue`.
+`useDebouncedAsync`, `useDebounceByKey`, `useDebouncedValue`, `useDebouncedState`,
+`useThrottledValue` and `useRafThrottledValue`.
 
 Every returned callback carries `.cancel()`, `.flush()` and `.pending()`; cleanup runs on unmount.
 

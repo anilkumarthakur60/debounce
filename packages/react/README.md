@@ -40,6 +40,7 @@ function Search() {
 | `useDebounceByKey(fn, delay, options?)` | One debounce timer per key. |
 | `useDebouncedValue(value, delay, options?)` | A value that trails `value` by `delay`. |
 | `useDebouncedState(initial, delay, options?)` | `[value, setValue, debouncedValue]`. |
+| `useThrottledValue(value, wait, options?)` | A value updated at most once every `wait` ms. |
 | `useRafThrottledValue(value)` | A value updated at most once per frame. |
 
 Every returned callback carries `.cancel()`, `.flush()` and `.pending()`. Cleanup runs

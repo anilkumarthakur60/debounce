@@ -287,6 +287,26 @@ export function useDebouncedState<T>(
 }
 
 /**
+ * Throttle a *value*: it follows the input but changes at most once every
+ * `wait` ms, always settling on the latest input.
+ *
+ * @example
+ * ```tsx
+ * const throttledWidth = useThrottledValue(width, 200);
+ * ```
+ */
+export function useThrottledValue<T>(value: T, wait: number, options?: ThrottleOptions): T {
+  const [throttledValue, setThrottledValue] = useState<T>(value)
+  const setter = useThrottle((next: T) => setThrottledValue(() => next), wait, options)
+
+  useEffect(() => {
+    setter(value)
+  }, [value, setter])
+
+  return throttledValue
+}
+
+/**
  * Throttle a value at the animation-frame rate. Use for values that drive
  * frequent visual updates (drag handles, hover positions, scroll progress).
  *

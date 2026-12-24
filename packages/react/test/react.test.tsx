@@ -1,11 +1,14 @@
+import { StrictMode } from 'react'
 import { act, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   useDebounce,
+  useDebouncedAsync,
   useDebouncedCallback,
   useDebouncedState,
   useDebouncedValue,
   useThrottle,
+  useThrottledValue,
 } from '../src/index'
 
 describe('react hooks', () => {
@@ -92,5 +95,35 @@ describe('react hooks', () => {
       vi.advanceTimersByTime(200)
     })
     expect(fn).not.toHaveBeenCalled()
+  })
+
+  it('useDebouncedAsync works under StrictMode', async () => {
+    const { result } = renderHook(() => useDebouncedAsync(async (q: string) => q, 100), {
+      wrapper: StrictMode,
+    })
+
+    const p = result.current('a')
+    p.catch(() => {})
+    await vi.advanceTimersByTimeAsync(100)
+    await expect(p).resolves.toBe('a')
+  })
+
+  it('useThrottledValue updates at most once per window', () => {
+    const { result, rerender } = renderHook(({ v }) => useThrottledValue(v, 100), {
+      initialProps: { v: 0 },
+    })
+
+    act(() => {
+      vi.advanceTimersByTime(100)
+    })
+    rerender({ v: 1 })
+    expect(result.current).toBe(1)
+    rerender({ v: 2 })
+    rerender({ v: 3 })
+    expect(result.current).toBe(1)
+    act(() => {
+      vi.advanceTimersByTime(100)
+    })
+    expect(result.current).toBe(3)
   })
 })

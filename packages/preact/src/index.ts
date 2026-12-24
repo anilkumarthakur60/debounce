@@ -19,6 +19,26 @@ import type {
 } from '@anil-labs/debounce-core'
 
 /**
+ * Throttle a *value*: it follows the input but changes at most once every
+ * `wait` ms, always settling on the latest input.
+ *
+ * @example
+ * ```tsx
+ * const throttledWidth = useThrottledValue(width, 200);
+ * ```
+ */
+export function useThrottledValue<T>(value: T, wait: number, options?: ThrottleOptions): T {
+  const [throttledValue, setThrottledValue] = useState<T>(value)
+  const setter = useThrottle((next: T) => setThrottledValue(() => next), wait, options)
+
+  useEffect(() => {
+    setter(value)
+  }, [value, setter])
+
+  return throttledValue
+}
+
+/**
  * Preact adapter - a direct port of `@anil-labs/debounce-react` using
  * `preact/hooks`. Identical API; use this entry to keep `react` out of your
  * bundle.
