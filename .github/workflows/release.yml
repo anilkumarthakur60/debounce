@@ -11,7 +11,7 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 permissions:
   contents: write # push version-bump commits / git tags
   pull-requests: write # open the "Version Packages" PR
-  id-token: write # npm provenance (OIDC)
+  id-token: write # npm trusted publishing and provenance (OIDC), no token needed
 
 jobs:
   release:
@@ -38,6 +38,4 @@ jobs:
           version-script: pnpm version-packages
           publish-script: pnpm release
         env:
-          # Read by the .npmrc that actions/setup-node writes for registry-url.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
