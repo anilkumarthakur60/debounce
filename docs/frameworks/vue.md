@@ -8,7 +8,7 @@
 npm i @anil-labs/debounce-vue
 ```
 
-Requires `vue ^3`.
+Requires `vue ^3.2`.
 
 ## Quick start
 
