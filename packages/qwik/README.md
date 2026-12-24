@@ -37,7 +37,10 @@ export const Search = component$(() => {
 `useDebounceByKey$` each return a `Signal` holding the debounced function (wrapped in
 `noSerialize`), created lazily on the client so timers never run during SSR - call it as
 `ref.value?.(…)`. `useDebouncedValue(source, delay, options?)` returns a reactive `Signal` that
-trails `source` and is SSR-safe.
+trails `source` and is SSR-safe; `useThrottledValue(source, wait)` is its throttled counterpart.
+
+Callbacks are loaded on demand, so `.flush()` returns a Promise of the result. The `signal` option
+isn't available: an `AbortSignal` can't be serialized, and cleanup is automatic.
 
 ## Documentation
 
