@@ -1,7 +1,7 @@
 {
   "name": "@anil-labs/debounce-lit",
   "version": "0.1.0",
-  "description": "Lit reactive controllers for debounce & throttle  DebounceController, ThrottleController, RafThrottleController and more. Built on @anil-labs/debounce-core.",
+  "description": "Lit reactive controllers for debounce & throttle - DebounceController, ThrottleController, RafThrottleController and more. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

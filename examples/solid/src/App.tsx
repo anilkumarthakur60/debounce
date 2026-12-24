@@ -95,7 +95,7 @@ function DebounceDemo(): JSX.Element {
         />
       </div>
       <div class="out">
-        Debounced value: <strong class={debouncedQ() ? '' : 'muted'}>{debouncedQ() || ''}</strong>
+        Debounced value: <strong class={debouncedQ() ? '' : 'muted'}>{debouncedQ() || '-'}</strong>
       </div>
       <div class="stats" style="margin-top: 16px">
         <Stat n={keys()} label="keystrokes" />
@@ -156,7 +156,7 @@ function RafDemo(): JSX.Element {
       <div class="out" style="margin-top: 14px">
         Position:{' '}
         <strong class={pos() ? '' : 'muted'}>
-          <Show when={pos()} fallback="">
+          <Show when={pos()} fallback="-">
             {(p) => `x ${Math.round(p().x)}, y ${Math.round(p().y)}`}
           </Show>
         </strong>
@@ -179,7 +179,7 @@ function IdleDemo(): JSX.Element {
   return (
     <>
       <div class="field">
-        <label for="idle-input">Type it saves once you pause</label>
+        <label for="idle-input">Type - it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -254,7 +254,7 @@ function ByKeyDemo(): JSX.Element {
 }
 
 function AsyncDemo(): JSX.Element {
-  const [result, setResult] = createSignal('')
+  const [result, setResult] = createSignal('-')
   const [log, setLog] = createSignal<LogEntry[]>([])
   let seq = 0
   const search = createDebouncedAsync(
@@ -302,7 +302,7 @@ function AsyncDemo(): JSX.Element {
         />
       </div>
       <div class="out">
-        Result: <strong class={result() === '' ? 'muted' : ''}>{result()}</strong>
+        Result: <strong class={result() === '-' ? 'muted' : ''}>{result()}</strong>
       </div>
       <LogView entries={log()} />
     </>
@@ -310,9 +310,9 @@ function AsyncDemo(): JSX.Element {
 }
 
 function ControlDemo(): JSX.Element {
-  const [committed, setCommitted] = createSignal('')
+  const [committed, setCommitted] = createSignal('-')
   const [pending, setPending] = createSignal(false)
-  const apply = createDebounced((v: string) => setCommitted(v || ''), 1500)
+  const apply = createDebounced((v: string) => setCommitted(v || '-'), 1500)
   onMount(() => {
     const id = window.setInterval(() => setPending(apply.pending()), 200)
     onCleanup(() => window.clearInterval(id))
@@ -347,7 +347,7 @@ function ControlDemo(): JSX.Element {
         </span>
       </div>
       <div class="out">
-        Committed value: <strong class={committed() === '' ? 'muted' : ''}>{committed()}</strong>
+        Committed value: <strong class={committed() === '-' ? 'muted' : ''}>{committed()}</strong>
       </div>
     </>
   )
@@ -358,7 +358,7 @@ function OptionsDemo(): JSX.Element {
   const [leading, setLeading] = createSignal(0)
   const [both, setBoth] = createSignal(0)
   const [maxwait, setMaxwait] = createSignal(0)
-  // Same callback, same 500ms wait  only the options differ.
+  // Same callback, same 500ms wait - only the options differ.
   const dTrailing = createDebounced(() => setTrailing((n) => n + 1), 500)
   const dLeading = createDebounced(() => setLeading((n) => n + 1), 500, {
     leading: true,
@@ -402,7 +402,7 @@ export default function App(): JSX.Element {
         <span class="badge">Solid · primitives</span>
         <h1>@anil-labs/debounce</h1>
         <p class="tag">
-          Every utility, one page. Each card is a self-contained, interactive example find the one
+          Every utility, one page. Each card is a self-contained, interactive example - find the one
           that matches your use case.
         </p>
         <nav class="toc">
@@ -442,8 +442,8 @@ export default function App(): JSX.Element {
         title="createThrottled"
         desc={
           <>
-            <code>createThrottled(fn, 600)</code> runs at most once every 600 ms fires immediately,
-            then rate-limits the rest.
+            <code>createThrottled(fn, 600)</code> runs at most once every 600 ms - fires
+            immediately, then rate-limits the rest.
           </>
         }
         use={
@@ -499,8 +499,8 @@ export default function App(): JSX.Element {
         title="createDebounceByKey"
         desc={
           <>
-            <code>createDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one
-            row never resets another's.
+            <code>createDebounceByKey(fn, 700)</code> keeps an independent timer per key - editing
+            one row never resets another's.
           </>
         }
         use={
@@ -558,7 +558,7 @@ export default function App(): JSX.Element {
         title="leading / trailing / maxWait"
         desc={
           <>
-            The same <code>createDebounced(fn, 500, …)</code> behaves very differently per options
+            The same <code>createDebounced(fn, 500, …)</code> behaves very differently per options -
             hold the button and watch each variant fire.
           </>
         }

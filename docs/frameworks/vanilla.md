@@ -1,6 +1,6 @@
 # Vanilla / CDN
 
-The zero-dependency core, `@anil-labs/debounce-core`, runs anywhere JavaScript does  no framework required. Use it as an ES module in a bundler, or drop in the IIFE global straight from a CDN. Every utility returns a fully-typed function that carries `.cancel()`, `.flush()` and `.pending()`, so you stay in full control of pending work.
+The zero-dependency core, `@anil-labs/debounce-core`, runs anywhere JavaScript does - no framework required. Use it as an ES module in a bundler, or drop in the IIFE global straight from a CDN. Every utility returns a fully-typed function that carries `.cancel()`, `.flush()` and `.pending()`, so you stay in full control of pending work.
 
 ## Install
 
@@ -24,7 +24,7 @@ input.addEventListener('input', (e) => {
 })
 ```
 
-Type quickly and `fetch` fires **once**, 300 ms after the last keystroke  not on every character.
+Type quickly and `fetch` fires **once**, 300 ms after the last keystroke - not on every character.
 
 ### From a CDN
 
@@ -40,7 +40,7 @@ No build step? Load the IIFE bundle and read the utilities off the global `Debou
 </script>
 ```
 
-jsDelivr works identically  use `https://cdn.jsdelivr.net/npm/@anil-labs/debounce-core` as the `src`.
+jsDelivr works identically - use `https://cdn.jsdelivr.net/npm/@anil-labs/debounce-core` as the `src`.
 
 ## Available APIs
 
@@ -50,7 +50,7 @@ All six utilities are named exports of the core package.
 | --- | --- |
 | `debounce(fn, wait, options?)` | Defer `fn` until calls stop for `wait` ms. Supports `leading`, `trailing`, `maxWait` and `signal`. |
 | `throttle(fn, wait, options?)` | Run `fn` at most once per `wait` ms. Leading edge fires by default. |
-| `rafThrottle(fn)` | Throttle `fn` to a single call per animation frame  ideal for scroll and resize. |
+| `rafThrottle(fn)` | Throttle `fn` to a single call per animation frame - ideal for scroll and resize. |
 | `idleDebounce(fn, timeout = 1000)` | Run `fn` when the browser is idle (`requestIdleCallback`), or after `timeout` ms. |
 | `debounceByKey(fn, wait, options?)` | Maintain an independent debounce per key; adds `.size()` for the live-key count. |
 | `debounceAsync(fn, wait, options)` | Debounce an async `fn`; each call returns a `Promise` and superseded calls can abort. |
@@ -70,7 +70,7 @@ search.cancel() // drop the pending call
 
 ## Cleanup
 
-There is no component lifecycle here, so **cleanup is yours to manage**. Call `.cancel()` when a debounced function is no longer needed  for example when tearing down a widget or removing its event listener  to drop any queued call and clear its timer:
+There is no component lifecycle here, so **cleanup is yours to manage**. Call `.cancel()` when a debounced function is no longer needed - for example when tearing down a widget or removing its event listener - to drop any queued call and clear its timer:
 
 ```ts
 input.removeEventListener('input', onInput)
@@ -81,11 +81,11 @@ Passing an `AbortSignal` via `options.signal` cancels the pending call automatic
 
 ## Learn more
 
-- [`debounce`](/guide/debounce)  leading/trailing edges, `maxWait` and `AbortSignal`
-- [`throttle`](/guide/throttle)  rate-limit a function to once per interval
-- [`rafThrottle`](/guide/raf-throttle)  frame-aligned throttling for animations
-- [`idleDebounce`](/guide/idle-debounce)  run work when the main thread is free
-- [`debounceByKey`](/guide/debounce-by-key)  per-key debouncing
-- [`debounceAsync`](/guide/debounce-async)  promise-aware debouncing with abort
+- [`debounce`](/guide/debounce) - leading/trailing edges, `maxWait` and `AbortSignal`
+- [`throttle`](/guide/throttle) - rate-limit a function to once per interval
+- [`rafThrottle`](/guide/raf-throttle) - frame-aligned throttling for animations
+- [`idleDebounce`](/guide/idle-debounce) - run work when the main thread is free
+- [`debounceByKey`](/guide/debounce-by-key) - per-key debouncing
+- [`debounceAsync`](/guide/debounce-async) - promise-aware debouncing with abort
 - [API & options reference](/reference/api)
 - [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

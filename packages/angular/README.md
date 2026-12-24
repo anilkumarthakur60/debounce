@@ -1,6 +1,6 @@
 # @anil-labs/debounce-angular
 
-**Angular helpers for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  signal-based debounce & throttle with `DestroyRef` cleanup.
+**Angular helpers for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** - signal-based debounce & throttle with `DestroyRef` cleanup.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-angular?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-angular)
 

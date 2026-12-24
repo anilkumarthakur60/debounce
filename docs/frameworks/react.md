@@ -77,7 +77,7 @@ function Filter() {
 
 ## Cleanup
 
-Cleanup is **automatic**. Each hook calls `.cancel()` on unmount to drop any queued work and clear its timer  you never wire up an effect for it yourself.
+Cleanup is **automatic**. Each hook calls `.cancel()` on unmount to drop any queued work and clear its timer - you never wire up an effect for it yourself.
 
 ::: tip Next.js App Router
 The package includes a `'use client'` directive, so importing these hooks from a Server Component won't break the build. Call them inside client components as usual.
@@ -85,11 +85,11 @@ The package includes a `'use client'` directive, so importing these hooks from a
 
 ## Learn more
 
-- [`debounce`](/guide/debounce)  leading/trailing edges, `maxWait` and `AbortSignal`
-- [`throttle`](/guide/throttle)  rate-limit a function to once per interval
-- [`rafThrottle`](/guide/raf-throttle)  frame-aligned throttling for animations
-- [`idleDebounce`](/guide/idle-debounce)  run work when the main thread is free
-- [`debounceByKey`](/guide/debounce-by-key)  per-key debouncing
-- [`debounceAsync`](/guide/debounce-async)  promise-aware debouncing with abort
+- [`debounce`](/guide/debounce) - leading/trailing edges, `maxWait` and `AbortSignal`
+- [`throttle`](/guide/throttle) - rate-limit a function to once per interval
+- [`rafThrottle`](/guide/raf-throttle) - frame-aligned throttling for animations
+- [`idleDebounce`](/guide/idle-debounce) - run work when the main thread is free
+- [`debounceByKey`](/guide/debounce-by-key) - per-key debouncing
+- [`debounceAsync`](/guide/debounce-async) - promise-aware debouncing with abort
 - [API & options reference](/reference/api)
 - [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

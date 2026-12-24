@@ -86,7 +86,7 @@
   }
 
   // 6 · debounceAsync
-  let asyncResult = $state('')
+  let asyncResult = $state('-')
   let asyncLog = $state<LogEntry[]>([])
   let seq = 0
   const search = useDebouncedAsync(
@@ -117,10 +117,10 @@
   }
 
   // 7 · cancel / flush / pending
-  let committed = $state('')
+  let committed = $state('-')
   let pending = $state(false)
   let ctlValue = $state('')
-  const apply = useDebounce((v: string) => (committed = v || ''), 1500)
+  const apply = useDebounce((v: string) => (committed = v || '-'), 1500)
   function onCtl(): void {
     apply(ctlValue)
   }
@@ -139,7 +139,7 @@
     return () => clearInterval(id)
   })
 
-  // 8 · options  leading / trailing / maxWait
+  // 8 · options - leading / trailing / maxWait
   let optTrailing = $state(0)
   let optLeading = $state(0)
   let optBoth = $state(0)
@@ -169,8 +169,8 @@
     <span class="badge">Svelte · stores &amp; helpers</span>
     <h1>@anil-labs/debounce</h1>
     <p class="tag">
-      Every utility, one page. Each card is a self-contained, interactive example find the one that
-      matches your use case.
+      Every utility, one page. Each card is a self-contained, interactive example - find the one
+      that matches your use case.
     </p>
     <nav class="toc">
       <a href="#debounce">debounced</a>
@@ -206,7 +206,7 @@
       </div>
       <div class="out">
         Debounced value:
-        <strong class={$searchStore ? '' : 'muted'}>{$searchStore || ''}</strong>
+        <strong class={$searchStore ? '' : 'muted'}>{$searchStore || '-'}</strong>
       </div>
       <div class="stats" style="margin-top: 16px">
         <div class="stat">
@@ -225,7 +225,7 @@
     <div class="section-head">
       <h2><span class="n">02</span> useThrottle</h2>
       <p class="desc">
-        <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms fires immediately, then
+        <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms - fires immediately, then
         rate-limits the rest.
       </p>
       <p class="use"><b>Use it for</b> scroll/mousemove handlers, buttons, rate-limited saves.</p>
@@ -266,7 +266,7 @@
       <div class="out" style="margin-top: 14px">
         Position:
         <strong class={pos ? '' : 'muted'}>
-          {pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : ''}
+          {pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : '-'}
         </strong>
       </div>
       <div class="stats" style="margin-top: 14px">
@@ -293,7 +293,7 @@
     </div>
     <div class="card">
       <div class="field">
-        <label for="idle-input">Type it saves once you pause</label>
+        <label for="idle-input">Type - it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -317,7 +317,7 @@
     <div class="section-head">
       <h2><span class="n">05</span> useDebounceByKey</h2>
       <p class="desc">
-        <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one row never
+        <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key - editing one row never
         resets another's.
       </p>
       <p class="use"><b>Use it for</b> multi-row editors, per-field autosave, per-user actions.</p>
@@ -377,7 +377,7 @@
         />
       </div>
       <div class="out">
-        Result: <strong class={asyncResult === '' ? 'muted' : ''}>{asyncResult}</strong>
+        Result: <strong class={asyncResult === '-' ? 'muted' : ''}>{asyncResult}</strong>
       </div>
       <div class="log">
         {#if asyncLog.length === 0}
@@ -423,7 +423,7 @@
         </span>
       </div>
       <div class="out">
-        Committed value: <strong class={committed === '' ? 'muted' : ''}>{committed}</strong>
+        Committed value: <strong class={committed === '-' ? 'muted' : ''}>{committed}</strong>
       </div>
     </div>
   </section>
@@ -432,8 +432,8 @@
     <div class="section-head">
       <h2><span class="n">08</span> leading / trailing / maxWait</h2>
       <p class="desc">
-        The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold the button
-        and watch each variant fire.
+        The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options - hold the
+        button and watch each variant fire.
       </p>
       <p class="use">
         <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (<code>

@@ -7,7 +7,7 @@ type Resolver<T> = { resolve: (v: T) => void; reject: (e: unknown) => void }
 /**
  * Async-aware debounce. Calling the wrapper returns a Promise that resolves
  * with the result of the *next* actual invocation. All calls within the same
- * debounce window share a single pending Promise  the result is fanned out
+ * debounce window share a single pending Promise - the result is fanned out
  * to every caller.
  *
  * Cancellation: if `abortInFlight` is true (default), starting a new debounce

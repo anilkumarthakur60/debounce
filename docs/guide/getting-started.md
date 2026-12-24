@@ -2,7 +2,7 @@
 
 ## Install
 
-Install the binding for your framework  the zero-dependency core comes with it. For plain
+Install the binding for your framework - the zero-dependency core comes with it. For plain
 JavaScript, install the core directly.
 
 ::: code-group
@@ -53,7 +53,7 @@ input.addEventListener('input', (e) => {
 })
 ```
 
-Type "hello" quickly and `fetch` runs **once**, 300 ms after the last keystroke  not five
+Type "hello" quickly and `fetch` runs **once**, 300 ms after the last keystroke - not five
 times.
 
 The returned function is fully typed and carries lifecycle helpers:
@@ -119,7 +119,7 @@ function Search() {
 
 ## What's next
 
-- Learn each utility in depth  start with [`debounce`](/guide/debounce).
+- Learn each utility in depth - start with [`debounce`](/guide/debounce).
 - See the idiomatic API for your [framework](/frameworks/react).
 - Browse the full [API & options reference](/reference/api).
 - Try everything in the [live demos](https://anil-labs-debounce.vercel.app).

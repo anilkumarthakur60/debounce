@@ -1,6 +1,6 @@
 # @anil-labs/debounce-lit
 
-**Lit reactive controllers for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  debounce & throttle that clean up on `hostDisconnected`.
+**Lit reactive controllers for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** - debounce & throttle that clean up on `hostDisconnected`.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-lit?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-lit)
 
@@ -39,7 +39,7 @@ class SearchBox extends LitElement {
 `DebounceAsyncController` and `DebounceByKeyController`.
 
 Construct one with `new XController(host, callback, delay, options?)` (`RafThrottleController`
-takes no delay; `IdleDebounceController` takes a `timeout`). Each exposes `.fn`  the
+takes no delay; `IdleDebounceController` takes a `timeout`). Each exposes `.fn` - the
 debounced/throttled function, complete with `.cancel()`, `.flush()` and `.pending()`. Cleanup
 runs automatically when the host element disconnects.
 

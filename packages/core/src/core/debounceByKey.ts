@@ -61,7 +61,7 @@ export function debounceByKey<Args extends unknown[], Return = void>(
       return entry
     }
     // Wrap the user fn so the per-key entry self-evicts after each trailing
-    // invocation completes  keeps the live map size proportional to *pending*
+    // invocation completes - keeps the live map size proportional to *pending*
     // work, not lifetime cardinality.
     const wrapped = (...args: Args): Return => {
       const result = func(key, ...args)

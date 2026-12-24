@@ -82,7 +82,7 @@ function onRow(k: string, e: Event): void {
 }
 
 // 6 · debounceAsync
-const asyncResult = ref('')
+const asyncResult = ref('-')
 const asyncLog = ref<LogEntry[]>([])
 let seq = 0
 const search = useDebouncedAsync(
@@ -116,10 +116,10 @@ function onAsync(e: Event): void {
 }
 
 // 7 · cancel / flush / pending
-const committed = ref('')
+const committed = ref('-')
 const pending = ref(false)
 const ctlValue = ref('')
-const apply = useDebounce((v: string) => (committed.value = v || ''), 1500)
+const apply = useDebounce((v: string) => (committed.value = v || '-'), 1500)
 function onCtl(): void {
   apply(ctlValue.value)
 }
@@ -139,7 +139,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => window.clearInterval(pollId))
 
-// 8 · options  leading / trailing / maxWait
+// 8 · options - leading / trailing / maxWait
 const optTrailing = ref(0)
 const optLeading = ref(0)
 const optBoth = ref(0)
@@ -179,7 +179,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <span class="badge">Vue 3 · composables</span>
       <h1>@anil-labs/debounce</h1>
       <p class="tag">
-        Every utility, one page. Each card is a self-contained, interactive example find the one
+        Every utility, one page. Each card is a self-contained, interactive example - find the one
         that matches your use case.
       </p>
       <nav class="toc">
@@ -216,7 +216,7 @@ const rowStatusColor = (k: string): string | undefined => {
           />
         </div>
         <div class="out">
-          Debounced value: <strong :class="{ muted: !debounced }">{{ debounced || '' }}</strong>
+          Debounced value: <strong :class="{ muted: !debounced }">{{ debounced || '-' }}</strong>
         </div>
         <div class="stats" style="margin-top: 16px">
           <div class="stat">
@@ -235,7 +235,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">02</span> useThrottle</h2>
         <p class="desc">
-          <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms fires immediately,
+          <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms - fires immediately,
           then rate-limits the rest.
         </p>
         <p class="use"><b>Use it for</b> scroll/mousemove handlers, buttons, rate-limited saves.</p>
@@ -274,7 +274,7 @@ const rowStatusColor = (k: string): string | undefined => {
         <div class="out" style="margin-top: 14px">
           Position:
           <strong :class="{ muted: !pos }">{{
-            pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : ''
+            pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : '-'
           }}</strong>
         </div>
         <div class="stats" style="margin-top: 14px">
@@ -301,7 +301,7 @@ const rowStatusColor = (k: string): string | undefined => {
       </div>
       <div class="card">
         <div class="field">
-          <label for="idle-input">Type it saves once you pause</label>
+          <label for="idle-input">Type - it saves once you pause</label>
           <input
             id="idle-input"
             type="text"
@@ -334,8 +334,8 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">05</span> useDebounceByKey</h2>
         <p class="desc">
-          <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one row
-          never resets another's.
+          <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key - editing one
+          row never resets another's.
         </p>
         <p class="use">
           <b>Use it for</b> multi-row editors, per-field autosave, per-user actions.
@@ -391,7 +391,7 @@ const rowStatusColor = (k: string): string | undefined => {
           />
         </div>
         <div class="out">
-          Result: <strong :class="{ muted: asyncResult === '' }">{{ asyncResult }}</strong>
+          Result: <strong :class="{ muted: asyncResult === '-' }">{{ asyncResult }}</strong>
         </div>
         <div class="log">
           <div v-if="asyncLog.length === 0" class="empty">Request lifecycle appears here…</div>
@@ -431,7 +431,7 @@ const rowStatusColor = (k: string): string | undefined => {
           }}</span>
         </div>
         <div class="out">
-          Committed value: <strong :class="{ muted: committed === '' }">{{ committed }}</strong>
+          Committed value: <strong :class="{ muted: committed === '-' }">{{ committed }}</strong>
         </div>
       </div>
     </section>
@@ -440,7 +440,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">08</span> leading / trailing / maxWait</h2>
         <p class="desc">
-          The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold
+          The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options - hold
           the button and watch each variant fire.
         </p>
         <p class="use">

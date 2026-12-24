@@ -1,6 +1,6 @@
 # @anil-labs/debounce-preact
 
-**Preact hooks for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  a `preact/hooks` port of the React adapter with an identical API. Keep `react` out of your Preact bundle.
+**Preact hooks for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** - a `preact/hooks` port of the React adapter with an identical API. Keep `react` out of your Preact bundle.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-preact?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-preact)
 

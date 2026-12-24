@@ -28,7 +28,7 @@ import type {
 
 /**
  * Qwik adapter. Composables return a `Signal` holding the underlying
- * debounced/throttled function wrapped in `noSerialize`  calling it on the
+ * debounced/throttled function wrapped in `noSerialize` - calling it on the
  * client is identical to calling the raw helper. Cleanup is wired to
  * `useVisibleTask$` so the function is created lazily on the client (timers
  * never run during SSR).
@@ -153,7 +153,7 @@ export function useDebounceByKey$<Args extends unknown[], Return = void>(
 
 /**
  * Returns a `Signal` whose value mirrors `source` debounced by `delay` ms.
- * The debounced value is reactive and safe to render  only the debouncer
+ * The debounced value is reactive and safe to render - only the debouncer
  * itself is client-only.
  */
 export function useDebouncedValue<T>(
@@ -184,6 +184,6 @@ export function useDebouncedValue<T>(
   return out
 }
 
-// Silence unused-import warnings under strict TS configs  `$` is re-exported
+// Silence unused-import warnings under strict TS configs - `$` is re-exported
 // so consumers can grab it from one place when needed.
 export { $ }

@@ -17,7 +17,7 @@ export interface DebounceOptions {
   /**
    * Maximum time (ms) the function can be delayed before it is force-invoked.
    * Effectively turns the debounce into a throttle with a `wait`-ms cooldown.
-   * @default undefined  no maximum wait
+   * @default undefined - no maximum wait
    */
   maxWait?: number
 
@@ -78,7 +78,7 @@ export interface DebounceAsyncOptions {
   passSignal?: boolean
 
   /**
-   * Optional external AbortSignal  aborting it rejects all pending and
+   * Optional external AbortSignal - aborting it rejects all pending and
    * in-flight invocations.
    */
   signal?: AbortSignal
@@ -117,7 +117,7 @@ export interface DebouncedFunction<Args extends unknown[], Return = void> {
 }
 
 /**
- * A throttled function  identical API to {@link DebouncedFunction}.
+ * A throttled function - identical API to {@link DebouncedFunction}.
  *
  * @template Args   - Tuple of argument types the wrapped function accepts.
  * @template Return - Return type of the wrapped function.
@@ -155,7 +155,7 @@ export interface DebounceByKeyOptions extends DebounceOptions {
 }
 
 /**
- * A keyed debounce factory  one independent debounced function per key.
+ * A keyed debounce factory - one independent debounced function per key.
  */
 export interface KeyedDebouncedFunction<Args extends unknown[], Return = void> {
   (key: string, ...args: Args): void

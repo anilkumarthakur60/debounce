@@ -24,7 +24,7 @@ import type {
  * The returned function is stable across re-renders as long as `delay` and the
  * individual option flags do not change. The callback ref is updated
  * synchronously on every render so the debounced wrapper always calls the
- * latest version  no stale-closure issues, no lost pending invocations.
+ * latest version - no stale-closure issues, no lost pending invocations.
  *
  * Cleanup (`.cancel()`) is called automatically on unmount.
  */
@@ -56,7 +56,7 @@ export function useDebounce<Args extends unknown[], Return = void>(
 
 /**
  * Alias for {@link useDebounce}. The community standard name from
- * `use-debounce`  provided so existing code can swap import sources.
+ * `use-debounce` - provided so existing code can swap import sources.
  */
 export const useDebouncedCallback = useDebounce
 
@@ -190,7 +190,7 @@ export function useDebouncedAsync<Args extends unknown[], Return>(
 }
 
 /**
- * Keyed debounce  one independent debounce timer per `key`. Useful for
+ * Keyed debounce - one independent debounce timer per `key`. Useful for
  * forms with many inputs, multi-row editors, or per-resource throttling.
  *
  * @example

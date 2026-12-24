@@ -14,7 +14,7 @@ interface IdleGlobals {
 /**
  * Idle-callback-based debounce. Defers invocation until the browser is idle
  * (or until `timeout` ms have elapsed, whichever comes first). Use for
- * non-critical work  analytics, prefetching, log batching  that shouldn't
+ * non-critical work - analytics, prefetching, log batching - that shouldn't
  * compete with user interactions.
  *
  * Falls back to `setTimeout(fn, timeout ?? 0)` where `requestIdleCallback`

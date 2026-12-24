@@ -1,10 +1,10 @@
 # @anil-labs/debounce-core
 
-**The zero-dependency engine behind [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce).** Strictly-typed `debounce` & `throttle` utilities with perfect inference  usable in any JavaScript environment.
+**The zero-dependency engine behind [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce).** Strictly-typed `debounce` & `throttle` utilities with perfect inference - usable in any JavaScript environment.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-core?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-core)
 
-Using a framework? Prefer the binding  it adds automatic cleanup:
+Using a framework? Prefer the binding - it adds automatic cleanup:
 [React](https://www.npmjs.com/package/@anil-labs/debounce-react) ·
 [Vue](https://www.npmjs.com/package/@anil-labs/debounce-vue) ·
 [Svelte](https://www.npmjs.com/package/@anil-labs/debounce-svelte) ·
@@ -70,21 +70,21 @@ save.cancel() //  drop the pending call
 
 ## Options
 
-- **`DebounceOptions`**  `leading` (default `false`), `trailing` (default `true`), `maxWait`, `signal`.
-- **`ThrottleOptions`**  `leading` (default `true`), `trailing` (default `true`), `maxWait`, `signal`.
-- **`DebounceByKeyOptions`**  the above plus `maxKeys` (LRU eviction, default `Infinity`).
-- **`DebounceAsyncOptions`**  `abortInFlight` (default `true`), `passSignal` (default `false`), `signal`, `leading`, `trailing`.
+- **`DebounceOptions`** - `leading` (default `false`), `trailing` (default `true`), `maxWait`, `signal`.
+- **`ThrottleOptions`** - `leading` (default `true`), `trailing` (default `true`), `maxWait`, `signal`.
+- **`DebounceByKeyOptions`** - the above plus `maxKeys` (LRU eviction, default `Infinity`).
+- **`DebounceAsyncOptions`** - `abortInFlight` (default `true`), `passSignal` (default `false`), `signal`, `leading`, `trailing`.
 
-Pass an `AbortSignal` to tie a function's lifetime to a scope  aborting cancels pending work
+Pass an `AbortSignal` to tie a function's lifetime to a scope - aborting cancels pending work
 and disables further calls.
 
 ## Lifecycle
 
 Every returned function is callable **and** carries:
 
-- `.cancel()`  drop the pending invocation.
-- `.flush()`  run the pending invocation now and return its result.
-- `.pending()`  is an invocation scheduled?
+- `.cancel()` - drop the pending invocation.
+- `.flush()` - run the pending invocation now and return its result.
+- `.pending()` - is an invocation scheduled?
 
 (`debounceByKey` takes an optional `key` on each and adds `.size()`; `debounceAsync`'s call
 returns a `Promise`.)

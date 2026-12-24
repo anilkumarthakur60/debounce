@@ -1,6 +1,6 @@
 # @anil-labs/debounce-vue
 
-**Vue 3 composables for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)**  debounce & throttle with perfect type inference and automatic cleanup on scope dispose.
+**Vue 3 composables for [`@anil-labs/debounce`](https://github.com/anilkumarthakur60/debounce)** - debounce & throttle with perfect type inference and automatic cleanup on scope dispose.
 
 [![npm](https://img.shields.io/npm/v/@anil-labs/debounce-vue?color=8b7dff&label=npm)](https://www.npmjs.com/package/@anil-labs/debounce-vue)
 

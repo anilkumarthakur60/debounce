@@ -24,13 +24,13 @@ const save = debounceByKey(
 
 save('email', 'a')
 save('email', 'ab') // resets only the 'email' timer
-save('phone', '555') // independent timer  runs on its own schedule
+save('phone', '555') // independent timer - runs on its own schedule
 
 save.size() // → 2 active per-key timers
 ```
 
 Cap the number of live keys to avoid unbounded growth on high-cardinality data.
-When the limit is exceeded, the **least-recently-used** key is evicted  its
+When the limit is exceeded, the **least-recently-used** key is evicted - its
 pending call is flushed (when `trailing`) or cancelled:
 
 ```ts
@@ -57,10 +57,10 @@ timer; omit it to affect them all.
 
 ## Lifecycle
 
-- `.cancel(key?)`  drop one key's pending call, or all of them.
-- `.flush(key?)`  run one key's pending call now (returns its result), or flush all.
-- `.pending(key?)`  whether a given key (or any key) has work scheduled.
-- `.size()`  number of currently active per-key timers.
+- `.cancel(key?)` - drop one key's pending call, or all of them.
+- `.flush(key?)` - run one key's pending call now (returns its result), or flush all.
+- `.pending(key?)` - whether a given key (or any key) has work scheduled.
+- `.size()` - number of currently active per-key timers.
 
 ```ts
 save.flush('email') // save just this field now
@@ -77,5 +77,5 @@ Need a plain single-timer debounce, or a Promise back from each call? See
 Use the auto-cleaning bindings for [React](/frameworks/react),
 [Vue](/frameworks/vue), [Svelte](/frameworks/svelte), [Solid](/frameworks/solid),
 [Angular](/frameworks/angular), [Preact](/frameworks/preact),
-[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit)  or see the full
+[Qwik](/frameworks/qwik) and [Lit](/frameworks/lit) - or see the full
 [API &amp; options reference](/reference/api).

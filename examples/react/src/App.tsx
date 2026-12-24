@@ -94,7 +94,7 @@ function DebounceDemo(): ReactNode {
         />
       </div>
       <div className="out">
-        Debounced value: <strong className={debounced ? '' : 'muted'}>{debounced || ''}</strong>
+        Debounced value: <strong className={debounced ? '' : 'muted'}>{debounced || '-'}</strong>
       </div>
       <div className="stats" style={{ marginTop: 16 }}>
         <Stat n={keys} label="keystrokes" />
@@ -155,7 +155,7 @@ function RafDemo(): ReactNode {
       <div className="out" style={{ marginTop: 14 }}>
         Position:{' '}
         <strong className={pos ? '' : 'muted'}>
-          {pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : ''}
+          {pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : '-'}
         </strong>
       </div>
       <div className="stats" style={{ marginTop: 14 }}>
@@ -174,7 +174,7 @@ function IdleDemo(): ReactNode {
   return (
     <>
       <div className="field">
-        <label htmlFor="idle-input">Type it saves once you pause</label>
+        <label htmlFor="idle-input">Type - it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -249,7 +249,7 @@ function ByKeyDemo(): ReactNode {
 }
 
 function AsyncDemo(): ReactNode {
-  const [result, setResult] = useState('')
+  const [result, setResult] = useState('-')
   const [log, setLog] = useState<LogEntry[]>([])
   const seq = useRef(0)
   const search = useDebouncedAsync(
@@ -297,7 +297,7 @@ function AsyncDemo(): ReactNode {
         />
       </div>
       <div className="out">
-        Result: <strong className={result === '' ? 'muted' : ''}>{result}</strong>
+        Result: <strong className={result === '-' ? 'muted' : ''}>{result}</strong>
       </div>
       <LogView entries={log} />
     </>
@@ -305,9 +305,9 @@ function AsyncDemo(): ReactNode {
 }
 
 function ControlDemo(): ReactNode {
-  const [committed, setCommitted] = useState('')
+  const [committed, setCommitted] = useState('-')
   const [pending, setPending] = useState(false)
-  const apply = useDebounce((v: string) => setCommitted(v || ''), 1500)
+  const apply = useDebounce((v: string) => setCommitted(v || '-'), 1500)
   useEffect(() => {
     const id = window.setInterval(() => setPending(apply.pending()), 200)
     return () => window.clearInterval(id)
@@ -342,7 +342,7 @@ function ControlDemo(): ReactNode {
         </span>
       </div>
       <div className="out">
-        Committed value: <strong className={committed === '' ? 'muted' : ''}>{committed}</strong>
+        Committed value: <strong className={committed === '-' ? 'muted' : ''}>{committed}</strong>
       </div>
     </>
   )
@@ -351,7 +351,7 @@ function ControlDemo(): ReactNode {
 function OptionsDemo(): ReactNode {
   const [counts, setCounts] = useState({ trailing: 0, leading: 0, both: 0, maxwait: 0 })
   const bump = (k: keyof typeof counts): void => setCounts((c) => ({ ...c, [k]: c[k] + 1 }))
-  // Same callback, same 500ms wait  only the options differ.
+  // Same callback, same 500ms wait - only the options differ.
   const trailing = useDebounce(() => bump('trailing'), 500)
   const leading = useDebounce(() => bump('leading'), 500, { leading: true, trailing: false })
   const both = useDebounce(() => bump('both'), 500, { leading: true, trailing: true })
@@ -397,7 +397,7 @@ export default function App(): ReactNode {
         <span className="badge">React · hooks</span>
         <h1>@anil-labs/debounce</h1>
         <p className="tag">
-          Every utility, one page. Each card is a self-contained, interactive example find the one
+          Every utility, one page. Each card is a self-contained, interactive example - find the one
           that matches your use case.
         </p>
         <nav className="toc">
@@ -437,8 +437,8 @@ export default function App(): ReactNode {
         title="useThrottle"
         desc={
           <>
-            <code>useThrottle(fn, 600)</code> runs at most once every 600 ms fires immediately, then
-            rate-limits the rest.
+            <code>useThrottle(fn, 600)</code> runs at most once every 600 ms - fires immediately,
+            then rate-limits the rest.
           </>
         }
         use={
@@ -494,7 +494,7 @@ export default function App(): ReactNode {
         title="useDebounceByKey"
         desc={
           <>
-            <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one
+            <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key - editing one
             row never resets another's.
           </>
         }
@@ -551,8 +551,8 @@ export default function App(): ReactNode {
         title="leading / trailing / maxWait"
         desc={
           <>
-            The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold
-            the button and watch each variant fire.
+            The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options -
+            hold the button and watch each variant fire.
           </>
         }
         use={

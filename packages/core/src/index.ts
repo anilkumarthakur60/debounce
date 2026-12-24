@@ -1,5 +1,5 @@
 /**
- * @anil-labs/debounce-core  main entry point
+ * @anil-labs/debounce-core - main entry point
  *
  * Re-exports the framework-agnostic core. For framework-specific hooks import
  * the sub-path directly:
