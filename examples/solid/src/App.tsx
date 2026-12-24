@@ -179,7 +179,7 @@ function IdleDemo(): JSX.Element {
   return (
     <>
       <div class="field">
-        <label for="idle-input">Type  it saves once you pause</label>
+        <label for="idle-input">Type it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -402,7 +402,7 @@ export default function App(): JSX.Element {
         <span class="badge">Solid · primitives</span>
         <h1>@anil-labs/debounce</h1>
         <p class="tag">
-          Every utility, one page. Each card is a self-contained, interactive example  find the one
+          Every utility, one page. Each card is a self-contained, interactive example find the one
           that matches your use case.
         </p>
         <nav class="toc">
@@ -442,8 +442,8 @@ export default function App(): JSX.Element {
         title="createThrottled"
         desc={
           <>
-            <code>createThrottled(fn, 600)</code> runs at most once every 600 ms  fires
-            immediately, then rate-limits the rest.
+            <code>createThrottled(fn, 600)</code> runs at most once every 600 ms fires immediately,
+            then rate-limits the rest.
           </>
         }
         use={
@@ -499,8 +499,8 @@ export default function App(): JSX.Element {
         title="createDebounceByKey"
         desc={
           <>
-            <code>createDebounceByKey(fn, 700)</code> keeps an independent timer per key  editing
-            one row never resets another's.
+            <code>createDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one
+            row never resets another's.
           </>
         }
         use={
@@ -558,7 +558,7 @@ export default function App(): JSX.Element {
         title="leading / trailing / maxWait"
         desc={
           <>
-            The same <code>createDebounced(fn, 500, …)</code> behaves very differently per options 
+            The same <code>createDebounced(fn, 500, …)</code> behaves very differently per options
             hold the button and watch each variant fire.
           </>
         }

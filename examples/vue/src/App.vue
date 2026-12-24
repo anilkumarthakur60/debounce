@@ -179,7 +179,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <span class="badge">Vue 3 · composables</span>
       <h1>@anil-labs/debounce</h1>
       <p class="tag">
-        Every utility, one page. Each card is a self-contained, interactive example  find the one
+        Every utility, one page. Each card is a self-contained, interactive example find the one
         that matches your use case.
       </p>
       <nav class="toc">
@@ -235,7 +235,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">02</span> useThrottle</h2>
         <p class="desc">
-          <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms  fires immediately,
+          <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms fires immediately,
           then rate-limits the rest.
         </p>
         <p class="use"><b>Use it for</b> scroll/mousemove handlers, buttons, rate-limited saves.</p>
@@ -301,7 +301,7 @@ const rowStatusColor = (k: string): string | undefined => {
       </div>
       <div class="card">
         <div class="field">
-          <label for="idle-input">Type  it saves once you pause</label>
+          <label for="idle-input">Type it saves once you pause</label>
           <input
             id="idle-input"
             type="text"
@@ -334,8 +334,8 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">05</span> useDebounceByKey</h2>
         <p class="desc">
-          <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key  editing one
-          row never resets another's.
+          <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one row
+          never resets another's.
         </p>
         <p class="use">
           <b>Use it for</b> multi-row editors, per-field autosave, per-user actions.
@@ -440,7 +440,7 @@ const rowStatusColor = (k: string): string | undefined => {
       <div class="section-head">
         <h2><span class="n">08</span> leading / trailing / maxWait</h2>
         <p class="desc">
-          The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options  hold
+          The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold
           the button and watch each variant fire.
         </p>
         <p class="use">

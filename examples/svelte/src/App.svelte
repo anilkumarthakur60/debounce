@@ -169,8 +169,8 @@
     <span class="badge">Svelte · stores &amp; helpers</span>
     <h1>@anil-labs/debounce</h1>
     <p class="tag">
-      Every utility, one page. Each card is a self-contained, interactive example  find the one
-      that matches your use case.
+      Every utility, one page. Each card is a self-contained, interactive example find the one that
+      matches your use case.
     </p>
     <nav class="toc">
       <a href="#debounce">debounced</a>
@@ -225,7 +225,7 @@
     <div class="section-head">
       <h2><span class="n">02</span> useThrottle</h2>
       <p class="desc">
-        <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms  fires immediately, then
+        <code>useThrottle(fn, 600)</code> runs at most once every 600&nbsp;ms fires immediately, then
         rate-limits the rest.
       </p>
       <p class="use"><b>Use it for</b> scroll/mousemove handlers, buttons, rate-limited saves.</p>
@@ -265,9 +265,9 @@
       </div>
       <div class="out" style="margin-top: 14px">
         Position:
-        <strong class={pos ? '' : 'muted'}
-          >{pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : ''}</strong
-        >
+        <strong class={pos ? '' : 'muted'}>
+          {pos ? `x ${Math.round(pos.x)}, y ${Math.round(pos.y)}` : ''}
+        </strong>
       </div>
       <div class="stats" style="margin-top: 14px">
         <div class="stat">
@@ -293,7 +293,7 @@
     </div>
     <div class="card">
       <div class="field">
-        <label for="idle-input">Type  it saves once you pause</label>
+        <label for="idle-input">Type it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -317,7 +317,7 @@
     <div class="section-head">
       <h2><span class="n">05</span> useDebounceByKey</h2>
       <p class="desc">
-        <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key  editing one row never
+        <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one row never
         resets another's.
       </p>
       <p class="use"><b>Use it for</b> multi-row editors, per-field autosave, per-user actions.</p>
@@ -358,9 +358,9 @@
     <div class="section-head">
       <h2><span class="n">06</span> useDebouncedAsync</h2>
       <p class="desc">
-        <code
-          >useDebouncedAsync(fn, 400, &lbrace; passSignal: true, abortInFlight: true &rbrace;)</code
-        >
+        <code>
+          useDebouncedAsync(fn, 400, &lbrace; passSignal: true, abortInFlight: true &rbrace;)
+        </code>
         debounces <em>and</em> aborts the in-flight request when a newer one starts.
       </p>
       <p class="use"><b>Use it for</b> typeahead / autocomplete, live search, remote validation.</p>
@@ -418,9 +418,9 @@
       <div class="toolbar">
         <button class="btn" onclick={flush}>Flush now</button>
         <button class="btn" onclick={cancel}>Cancel</button>
-        <span class="pill {pending ? 'live' : ''}" style="align-self: center"
-          >{pending ? 'pending…' : 'idle'}</span
-        >
+        <span class="pill {pending ? 'live' : ''}" style="align-self: center">
+          {pending ? 'pending…' : 'idle'}
+        </span>
       </div>
       <div class="out">
         Committed value: <strong class={committed === '' ? 'muted' : ''}>{committed}</strong>
@@ -432,13 +432,13 @@
     <div class="section-head">
       <h2><span class="n">08</span> leading / trailing / maxWait</h2>
       <p class="desc">
-        The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options  hold the
-        button and watch each variant fire.
+        The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold the button
+        and watch each variant fire.
       </p>
       <p class="use">
-        <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (<code
-          >trailing</code
-        >), or at least every N&nbsp;ms (<code>maxWait</code>).
+        <b>Use it for</b> reacting instantly (<code>leading</code>), only after a pause (<code>
+          trailing
+        </code>), or at least every N&nbsp;ms (<code>maxWait</code>).
       </p>
     </div>
     <div class="card">

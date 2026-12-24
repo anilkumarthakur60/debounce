@@ -174,7 +174,7 @@ function IdleDemo(): ReactNode {
   return (
     <>
       <div className="field">
-        <label htmlFor="idle-input">Type  it saves once you pause</label>
+        <label htmlFor="idle-input">Type it saves once you pause</label>
         <input
           id="idle-input"
           type="text"
@@ -397,7 +397,7 @@ export default function App(): ReactNode {
         <span className="badge">React · hooks</span>
         <h1>@anil-labs/debounce</h1>
         <p className="tag">
-          Every utility, one page. Each card is a self-contained, interactive example  find the one
+          Every utility, one page. Each card is a self-contained, interactive example find the one
           that matches your use case.
         </p>
         <nav className="toc">
@@ -437,8 +437,8 @@ export default function App(): ReactNode {
         title="useThrottle"
         desc={
           <>
-            <code>useThrottle(fn, 600)</code> runs at most once every 600 ms  fires immediately,
-            then rate-limits the rest.
+            <code>useThrottle(fn, 600)</code> runs at most once every 600 ms fires immediately, then
+            rate-limits the rest.
           </>
         }
         use={
@@ -494,7 +494,7 @@ export default function App(): ReactNode {
         title="useDebounceByKey"
         desc={
           <>
-            <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key  editing one
+            <code>useDebounceByKey(fn, 700)</code> keeps an independent timer per key editing one
             row never resets another's.
           </>
         }
@@ -551,8 +551,8 @@ export default function App(): ReactNode {
         title="leading / trailing / maxWait"
         desc={
           <>
-            The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options 
-            hold the button and watch each variant fire.
+            The same <code>useDebounce(fn, 500, …)</code> behaves very differently per options hold
+            the button and watch each variant fire.
           </>
         }
         use={
