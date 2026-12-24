@@ -1,6 +1,6 @@
 {
   "name": "@anil-labs/debounce-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 composables for debounce & throttle - useDebounce, refDebounced, watchDebounced, refThrottled and more. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",

@@ -1,6 +1,6 @@
 {
   "name": "@anil-labs/debounce-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SolidJS primitives for debounce & throttle - createDebounced, createDebouncedSignal, createThrottled and more. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",

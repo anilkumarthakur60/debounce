@@ -1,6 +1,6 @@
 {
   "name": "@anil-labs/debounce-react",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React hooks for debounce & throttle - useDebounce, useThrottle, useDebouncedValue, useDebouncedState, useDebouncedAsync and more. Built on @anil-labs/debounce-core.",
   "type": "module",
   "main": "./dist/index.cjs",
