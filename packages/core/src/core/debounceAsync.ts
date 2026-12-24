@@ -15,6 +15,9 @@ type Resolver<T> = { resolve: (v: T) => void; reject: (e: unknown) => void }
  * invocation via AbortSignal. Set `passSignal: true` to receive the signal as
  * the last argument of `func` (typically passed to `fetch`).
  *
+ * `cancel()` rejects pending and in-flight calls but leaves the function
+ * usable; aborting `options.signal` disables it permanently.
+ *
  * @example
  * ```typescript
  * const search = debounceAsync(
@@ -66,7 +69,10 @@ export function debounceAsync<Args extends unknown[], Return>(
   let waitingPromise: Promise<Return> | undefined
 
   let inFlightController: AbortController | undefined
-  let cancelled = false
+  let disabled = false
+  // With `trailing: false`, calls made inside a window share the result of the
+  // leading invocation that opened it.
+  let leadingPromise: Promise<Return> | undefined
 
   function settleGroup(
     group: Array<Resolver<Return>>,
@@ -133,47 +139,43 @@ export function debounceAsync<Args extends unknown[], Return>(
   }
 
   const debounced = function (this: unknown, ...args: Args): Promise<Return> {
-    if (cancelled) {
+    if (disabled) {
       return Promise.reject(new DOMException('Aborted', 'AbortError'))
     }
+    if (!leading && !trailing) {
+      return Promise.reject(new TypeError('debounceAsync: leading and trailing both disabled'))
+    }
+
+    const opensWindow = timeoutId === undefined
+    if (timeoutId !== undefined) clearTimeout(timeoutId)
+    timeoutId = setTimeout(() => {
+      timeoutId = undefined
+      leadingPromise = undefined
+      if (lastArgs !== undefined) {
+        const a = lastArgs
+        const c = callContext
+        lastArgs = undefined
+        callContext = undefined
+        // invoke catches its own errors; the .catch is defensive
+        invoke(a, c).catch(() => {})
+      }
+    }, wait)
+
+    if (leading && opensWindow) {
+      const promise = joinWaiting()
+      if (!trailing) leadingPromise = promise
+      invoke(args, this).catch(() => {})
+      return promise
+    }
+    if (leadingPromise) return leadingPromise
 
     lastArgs = args
     callContext = this
-    const promise = joinWaiting()
-
-    if (timeoutId === undefined && leading) {
-      invoke(args, this).catch(() => {})
-    }
-
-    if (timeoutId !== undefined) clearTimeout(timeoutId)
-
-    if (trailing) {
-      timeoutId = setTimeout(() => {
-        timeoutId = undefined
-        if (lastArgs !== undefined) {
-          const a = lastArgs
-          const c = callContext
-          lastArgs = undefined
-          // invoke catches its own errors; the .catch is defensive
-          invoke(a, c).catch(() => {})
-        }
-      }, wait)
-    } else if (!leading) {
-      const group = waitingResolvers
-      waitingResolvers = []
-      waitingPromise = undefined
-      settleGroup(
-        group,
-        ABORTED,
-        new TypeError('debounceAsync: leading and trailing both disabled'),
-      )
-    }
-
-    return promise
+    return joinWaiting()
   } as DebouncedAsyncFunction<Args, Return>
 
   debounced.cancel = (reason?: unknown): void => {
-    cancelled = true
+    leadingPromise = undefined
     if (timeoutId !== undefined) {
       clearTimeout(timeoutId)
       timeoutId = undefined
@@ -196,6 +198,7 @@ export function debounceAsync<Args extends unknown[], Return>(
     }
     clearTimeout(timeoutId)
     timeoutId = undefined
+    leadingPromise = undefined
     if (lastArgs === undefined) return Promise.resolve(undefined)
     const promise = waitingPromise ?? joinWaiting()
     const a = lastArgs
@@ -209,11 +212,16 @@ export function debounceAsync<Args extends unknown[], Return>(
 
   if (externalSignal) {
     if (externalSignal.aborted) {
-      debounced.cancel(externalSignal.reason)
+      disabled = true
     } else {
-      externalSignal.addEventListener('abort', () => debounced.cancel(externalSignal.reason), {
-        once: true,
-      })
+      externalSignal.addEventListener(
+        'abort',
+        () => {
+          disabled = true
+          debounced.cancel(externalSignal.reason)
+        },
+        { once: true },
+      )
     }
   }
 

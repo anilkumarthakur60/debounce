@@ -158,4 +158,11 @@ describe('debounce', () => {
     vi.advanceTimersByTime(50)
     expect(seen).toBe(42)
   })
+
+  it('does not schedule a maxWait timer for maxWait: Infinity', () => {
+    const d = debounce(vi.fn(), 100, { maxWait: Infinity })
+
+    d('a')
+    expect(vi.getTimerCount()).toBe(1)
+  })
 })

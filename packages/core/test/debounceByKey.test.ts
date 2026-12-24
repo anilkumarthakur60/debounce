@@ -60,4 +60,58 @@ describe('debounceByKey', () => {
     expect(d.pending('b')).toBe(false)
     expect(d.pending()).toBe(true)
   })
+
+  it('evicts settled keys when only the leading edge fires', () => {
+    const k = debounceByKey(vi.fn(), 100, { leading: true, trailing: false })
+
+    k('a')
+    k('b')
+    expect(k.size()).toBe(2)
+    vi.advanceTimersByTime(100)
+    expect(k.size()).toBe(0)
+  })
+
+  it('registers a single abort listener however many keys are used', () => {
+    const ctrl = new AbortController()
+    const listen = vi.spyOn(ctrl.signal, 'addEventListener')
+    const fn = vi.fn()
+    const k = debounceByKey(fn, 100, { signal: ctrl.signal })
+
+    k('a')
+    k('b')
+    k('c')
+    expect(listen).toHaveBeenCalledTimes(1)
+
+    ctrl.abort()
+    k('d')
+    vi.advanceTimersByTime(100)
+    expect(fn).not.toHaveBeenCalled()
+    expect(k.size()).toBe(0)
+  })
+
+  it('flushes the least-recently-used key when maxKeys is exceeded', () => {
+    const fn = vi.fn()
+    const k = debounceByKey(fn, 100, { maxKeys: 2 })
+
+    k('a')
+    k('b')
+    k('a')
+    k('c')
+    expect(fn.mock.calls).toEqual([['b']])
+    expect(k.size()).toBe(2)
+  })
+
+  it('flush() runs every pending key', () => {
+    const fn = vi.fn()
+    const k = debounceByKey(fn, 100)
+
+    k('a', 1)
+    k('b', 2)
+    k.flush()
+    expect(fn.mock.calls).toEqual([
+      ['a', 1],
+      ['b', 2],
+    ])
+    expect(k.pending()).toBe(false)
+  })
 })

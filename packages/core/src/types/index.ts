@@ -46,9 +46,9 @@ export interface ThrottleOptions {
   trailing?: boolean
 
   /**
-   * Optional cap that forces the throttled function to fire if calls keep
-   * coming continuously beyond `maxWait` ms. Defaults to `wait` (standard
-   * throttle behavior). Set to `Infinity` to disable.
+   * Lengthens the interval between invocations to `maxWait` ms when it is
+   * greater than `wait`. Smaller or non-finite values have no effect.
+   * @default wait
    */
   maxWait?: number
 
@@ -135,6 +135,7 @@ export type ThrottledFunction<Args extends unknown[], Return = void> = Debounced
  */
 export interface DebouncedAsyncFunction<Args extends unknown[], Return> {
   (...args: Args): Promise<Return>
+  /** Reject pending and in-flight calls. The function can be called again afterwards. */
   cancel(reason?: unknown): void
   flush(): Promise<Return | undefined>
   pending(): boolean

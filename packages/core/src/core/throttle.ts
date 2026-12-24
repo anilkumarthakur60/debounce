@@ -21,10 +21,13 @@ export function throttle<Args extends unknown[], Return = void>(
   options?: ThrottleOptions,
 ): ThrottledFunction<Args, Return> {
   const { leading = true, trailing = true, maxWait, signal } = options ?? {}
-  const resolvedMaxWait = maxWait !== undefined ? Math.max(maxWait, wait) : wait
+  const interval =
+    maxWait !== undefined && Number.isFinite(maxWait) ? Math.max(maxWait, wait) : wait
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined
-  let lastInvokeTime: number | undefined
+  // Start of the current interval: the last invocation, or the first call of a
+  // burst when `leading` is false.
+  let intervalStart: number | undefined
   let lastArgs: Args | undefined
   let callContext: unknown
   let result: Return | undefined
@@ -32,7 +35,7 @@ export function throttle<Args extends unknown[], Return = void>(
 
   function invokeFunc(time: number, args: Args, context: unknown): Return {
     lastArgs = undefined
-    lastInvokeTime = time
+    intervalStart = time
     result = func.apply(context, args)
     return result
   }
@@ -48,28 +51,24 @@ export function throttle<Args extends unknown[], Return = void>(
     if (aborted) return
 
     const time = Date.now()
-    // First call: with leading=true, fire immediately. With leading=false,
-    // schedule for `wait` ms from now.
-    const isFirstCall = lastInvokeTime === undefined
-    const elapsed = isFirstCall ? 0 : time - (lastInvokeTime as number)
-    const isInvoking = isFirstCall ? leading : elapsed >= resolvedMaxWait
+    if (intervalStart === undefined || time - intervalStart >= interval) {
+      if (leading) {
+        clearTimers()
+        invokeFunc(time, args, this)
+        return
+      }
+      // A trailing timer that is due but hasn't fired yet still owns the
+      // current interval; otherwise this call opens a new one.
+      if (timeoutId === undefined) intervalStart = time
+    }
+
+    if (!trailing) return
 
     lastArgs = args
     callContext = this
 
-    if (isInvoking) {
-      invokeFunc(time, args, this)
-      clearTimers()
-      return
-    }
-
-    if (isFirstCall && !leading) {
-      // Initialize the cooldown clock so trailing fires at wait ms from first call.
-      lastInvokeTime = time
-    }
-
-    if (timeoutId === undefined && trailing) {
-      const remaining = Math.max(0, resolvedMaxWait - elapsed)
+    if (timeoutId === undefined) {
+      const remaining = Math.max(0, interval - (time - (intervalStart as number)))
       timeoutId = setTimeout(() => {
         timeoutId = undefined
         if (lastArgs !== undefined) {
@@ -83,7 +82,7 @@ export function throttle<Args extends unknown[], Return = void>(
     clearTimers()
     lastArgs = undefined
     callContext = undefined
-    lastInvokeTime = undefined
+    intervalStart = undefined
   }
 
   throttled.flush = (): Return | undefined => {

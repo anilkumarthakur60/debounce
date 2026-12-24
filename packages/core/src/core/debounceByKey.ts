@@ -1,4 +1,4 @@
-import { debounce } from './debounce'
+import { createDebounce } from './debounce'
 import type {
   DebouncedFunction,
   DebounceByKeyOptions,
@@ -34,7 +34,8 @@ export function debounceByKey<Args extends unknown[], Return = void>(
   wait: number,
   options?: DebounceByKeyOptions,
 ): KeyedDebouncedFunction<Args, Return> {
-  const { maxKeys = Infinity, ...debounceOpts } = options ?? {}
+  const { maxKeys = Infinity, signal, ...debounceOpts } = options ?? {}
+  let aborted = signal?.aborted ?? false
   // Map preserves insertion order, giving us LRU semantics for free when we
   // delete + re-insert on access.
   const map = new Map<string, DebouncedFunction<Args, Return>>()
@@ -55,33 +56,29 @@ export function debounceByKey<Args extends unknown[], Return = void>(
   }
 
   function getOrCreate(key: string): DebouncedFunction<Args, Return> {
-    let entry = map.get(key)
+    const entry = map.get(key)
     if (entry) {
       touch(key, entry)
       return entry
     }
-    // Wrap the user fn so the per-key entry self-evicts after each trailing
-    // invocation completes - keeps the live map size proportional to *pending*
-    // work, not lifetime cardinality.
-    const wrapped = (...args: Args): Return => {
-      const result = func(key, ...args)
-      // Defer the delete to the end of the microtask so `pending()`/`flush()`
-      // called synchronously inside the user fn still see a consistent map.
-      void Promise.resolve().then(() => {
-        const current = map.get(key)
-        if (current && !current.pending()) {
-          map.delete(key)
-        }
-      })
-      return result
-    }
-    entry = debounce<Args, Return>(wrapped, wait, debounceOpts)
-    map.set(key, entry)
+    // Evict the entry once its window closes - keeps the live map size
+    // proportional to *pending* work, not lifetime cardinality. An entry that
+    // `func` re-scheduled is still pending and stays.
+    const created = createDebounce<Args, Return>(
+      (...args: Args): Return => func(key, ...args),
+      wait,
+      debounceOpts,
+      () => {
+        if (map.get(key) === created && !created.pending()) map.delete(key)
+      },
+    )
+    map.set(key, created)
     evictIfNeeded()
-    return entry
+    return created
   }
 
   const fn = function (key: string, ...args: Args): void {
+    if (aborted) return
     getOrCreate(key)(...args)
   } as KeyedDebouncedFunction<Args, Return>
 
@@ -113,6 +110,19 @@ export function debounceByKey<Args extends unknown[], Return = void>(
   }
 
   fn.size = (): number => map.size
+
+  // One listener for the whole factory rather than one per key, so a long-lived
+  // signal doesn't accumulate listeners.
+  if (signal && !aborted) {
+    signal.addEventListener(
+      'abort',
+      () => {
+        aborted = true
+        fn.cancel()
+      },
+      { once: true },
+    )
+  }
 
   return fn
 }

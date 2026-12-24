@@ -91,4 +91,41 @@ describe('throttle', () => {
     expect(fn).toHaveBeenCalledTimes(1)
     expect(fn).toHaveBeenCalledWith('a')
   })
+
+  it('waits again after an idle period when leading=false', () => {
+    const fn = vi.fn()
+    const t = throttle(fn, 100, { leading: false })
+
+    t('a')
+    vi.advanceTimersByTime(1000)
+    expect(fn).toHaveBeenCalledTimes(1)
+
+    t('b')
+    expect(fn).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(100)
+    expect(fn).toHaveBeenCalledTimes(2)
+    expect(fn).toHaveBeenLastCalledWith('b')
+  })
+
+  it('flush() does not run a call dropped by trailing=false', () => {
+    const fn = vi.fn()
+    const t = throttle(fn, 100, { trailing: false })
+
+    t('a')
+    t('b')
+    t.flush()
+    expect(fn).toHaveBeenCalledTimes(1)
+  })
+
+  it('treats maxWait: Infinity as the standard wait interval', () => {
+    const fn = vi.fn()
+    const t = throttle(fn, 100, { maxWait: Infinity })
+
+    t('a')
+    t('b')
+    vi.advanceTimersByTime(99)
+    expect(fn).toHaveBeenCalledTimes(1)
+    vi.advanceTimersByTime(1)
+    expect(fn).toHaveBeenCalledTimes(2)
+  })
 })

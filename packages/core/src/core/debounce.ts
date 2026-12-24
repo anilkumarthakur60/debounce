@@ -32,8 +32,21 @@ export function debounce<Args extends unknown[], Return = void>(
   wait: number,
   options?: DebounceOptions,
 ): DebouncedFunction<Args, Return> {
+  return createDebounce(func, wait, options)
+}
+
+/**
+ * Internal implementation behind {@link debounce}. `onSettled` runs whenever a
+ * debounce window closes, whether or not it invoked `func`.
+ */
+export function createDebounce<Args extends unknown[], Return>(
+  func: (...args: Args) => Return,
+  wait: number,
+  options?: DebounceOptions,
+  onSettled?: () => void,
+): DebouncedFunction<Args, Return> {
   const { leading = false, trailing = true, maxWait, signal } = options ?? {}
-  const hasMaxWait = maxWait !== undefined
+  const hasMaxWait = maxWait !== undefined && Number.isFinite(maxWait)
   const resolvedMaxWait = hasMaxWait ? Math.max(maxWait, wait) : 0
 
   let timeoutId: ReturnType<typeof setTimeout> | undefined
@@ -80,12 +93,16 @@ export function debounce<Args extends unknown[], Return = void>(
   function trailingEdge(time: number): Return | undefined {
     // Clear BOTH timers - whichever didn't fire would otherwise leak.
     clearTimers()
-    if (trailing && lastArgs !== undefined) {
-      return invokeFunc(time)
+    try {
+      if (trailing && lastArgs !== undefined) {
+        return invokeFunc(time)
+      }
+      lastArgs = undefined
+      callContext = undefined
+      return result
+    } finally {
+      onSettled?.()
     }
-    lastArgs = undefined
-    callContext = undefined
-    return result
   }
 
   function timerExpired(): void {
