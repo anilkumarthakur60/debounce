@@ -78,4 +78,3 @@ Re-connecting the element keeps working - you never dispose a controller by hand
 - [What is @anil-labs/debounce?](/guide/introduction) and [Getting Started](/guide/getting-started)
 - Utilities in depth: [`debounce`](/guide/debounce), [`throttle`](/guide/throttle), [`debounceAsync`](/guide/debounce-async)
 - Full [API & options reference](/reference/api)
-- [Live demos](https://anil-labs-debounce.vercel.app)

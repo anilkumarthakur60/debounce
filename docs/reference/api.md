@@ -172,7 +172,7 @@ Accepted by `throttle`.
 | --- | --- | --- | --- |
 | `leading` | `boolean` | `true` | Invoke on the leading edge of each interval. |
 | `trailing` | `boolean` | `true` | Invoke on the trailing edge of each interval. |
-| `maxWait` | `number` | `wait` | Cap forcing a fire if calls keep coming past `maxWait` ms. Set to `Infinity` to disable. |
+| `maxWait` | `number` | `wait` | Lengthens the interval between calls when greater than `wait`. Smaller or non-finite values have no effect. |
 | `signal` | `AbortSignal` | - | Aborting it cancels pending invocations and disables the throttle. |
 
 ### `DebounceByKeyOptions`

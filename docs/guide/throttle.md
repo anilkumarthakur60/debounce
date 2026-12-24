@@ -53,7 +53,7 @@ Use debounce to react to the *final* value; use throttle to *keep up* at a fixed
 | --- | --- | --- | --- |
 | `leading` | `boolean` | `true` | Fire on the leading edge of each interval. |
 | `trailing` | `boolean` | `true` | Fire on the trailing edge of each interval. |
-| `maxWait` | `number` | `wait` | Cap that forces a call when calls stream continuously. Defaults to `wait` (standard throttle); set to `Infinity` to disable. |
+| `maxWait` | `number` | `wait` | Lengthens the interval between calls when greater than `wait`. Smaller or non-finite values have no effect. |
 | `signal` | `AbortSignal` | - | Aborting cancels pending work and disables the throttle. |
 
 ::: tip leading defaults to `true`

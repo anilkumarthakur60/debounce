@@ -65,11 +65,16 @@ export const Preview = component$(() => {
 | `useDebounceByKey$(fn, delay, options?)` | `Signal<NoSerialize<Fn> \| undefined>` | One [debounce timer per key](/guide/debounce-by-key). |
 | `useDebouncedAsync$(fn, delay, options?)` | `Signal<NoSerialize<Fn> \| undefined>` | [Async](/guide/debounce-async) debounce with `AbortSignal`. |
 | `useDebouncedValue(source, delay, options?)` | `Signal<T>` | SSR-safe debounced mirror of a source signal. |
+| `useThrottledValue(source, wait)` | `Signal<T>` | SSR-safe mirror that changes at most once every `wait` ms. |
 | `$` | - | Re-exported Qwik optimizer marker, for convenience. |
 
 The wrapped function inside each `use*$` signal is the core function, so once it is
 resolved on the client you can call `ref.value?.cancel()`, `.flush()` and
 `.pending()` - see the [API reference](/reference/api).
+
+Qwik loads callbacks on demand, so they always run asynchronously and `.flush()` returns
+a Promise of the result. The `signal` option isn't available here: an `AbortSignal`
+can't be serialized into the page, and pending work is cancelled automatically.
 
 ## Cleanup
 
@@ -82,4 +87,3 @@ nothing leaks across navigations.
 - [What is @anil-labs/debounce?](/guide/introduction) and [Getting Started](/guide/getting-started)
 - Utilities in depth: [`debounce`](/guide/debounce), [`throttle`](/guide/throttle), [`debounceAsync`](/guide/debounce-async)
 - Full [API & options reference](/reference/api)
-- [Live demos](https://anil-labs-debounce.vercel.app)

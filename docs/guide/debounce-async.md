@@ -54,14 +54,15 @@ calls reject.
 | `abortInFlight` | `boolean` | `true` | Abort the previous in-flight call (via its signal) when a newer call supersedes it. |
 | `passSignal` | `boolean` | `false` | Append an `AbortSignal` as `fn`'s last argument - use it for `fetch`. |
 | `signal` | `AbortSignal` | - | External signal; aborting it rejects all pending and in-flight calls. |
-| `leading` | `boolean` | `false` | Invoke on the leading edge. |
+| `leading` | `boolean` | `false` | Invoke on the leading edge. With `trailing: false`, calls within the window share its result. |
 | `trailing` | `boolean` | `true` | Invoke on the trailing edge. |
 
 ## Lifecycle
 
 The async wrapper's helpers are Promise-aware:
 
-- `.cancel(reason?)` - reject the pending/in-flight call with an optional reason.
+- `.cancel(reason?)` - reject the pending/in-flight call with an optional reason. The
+  function stays usable; abort the external `signal` to disable it for good.
 - `.flush()` - run the pending call now; returns `Promise<Return | undefined>`.
 - `.pending()` - `true` while a call is scheduled or in flight.
 

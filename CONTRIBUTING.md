@@ -37,7 +37,7 @@ packages/
   preact/    # Preact hooks (preact/hooks port of the React adapter)
   qwik/      # Qwik composables (useDebounce$, resumable-safe noSerialize)
   lit/       # Lit reactive controllers (DebounceController, ThrottleController, …)
-examples/     # one Vite app per binding (also the deployed demos)
+examples/     # Vite apps for React, Vue, Svelte, Solid and vanilla JS
 docs/         # VitePress documentation site
 ```
 

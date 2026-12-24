@@ -122,4 +122,3 @@ function Search() {
 - Learn each utility in depth - start with [`debounce`](/guide/debounce).
 - See the idiomatic API for your [framework](/frameworks/react).
 - Browse the full [API & options reference](/reference/api).
-- Try everything in the [live demos](https://anil-labs-debounce.vercel.app).

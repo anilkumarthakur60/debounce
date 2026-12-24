@@ -79,4 +79,4 @@ Because teardown goes through `onCleanup`, these primitives also compose inside 
 - [`debounceByKey`](/guide/debounce-by-key) - per-key debouncing
 - [`debounceAsync`](/guide/debounce-async) - promise-aware debouncing with abort
 - [API & options reference](/reference/api)
-- [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)
+- [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

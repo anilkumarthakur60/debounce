@@ -73,6 +73,7 @@ function Filter() {
 | `useDebounceByKey(fn, wait, options?)` | Independent debounce per key; adds `.size()`. |
 | `useDebouncedValue(value, delay, options?)` | Reactive value that trails `value` by `delay` ms. |
 | `useDebouncedState(initial, delay, options?)` | `readonly [value, setValue, debouncedValue]`. |
+| `useThrottledValue(value, wait, options?)` | Reactive value that changes at most once every `wait` ms. |
 | `useRafThrottledValue(value)` | Reactive value updated at most once per frame. |
 
 ## Cleanup
@@ -92,4 +93,4 @@ The package includes a `'use client'` directive, so importing these hooks from a
 - [`debounceByKey`](/guide/debounce-by-key) - per-key debouncing
 - [`debounceAsync`](/guide/debounce-async) - promise-aware debouncing with abort
 - [API & options reference](/reference/api)
-- [Live demos](https://anil-labs-debounce.vercel.app) · [Source on GitHub](https://github.com/anilkumarthakur60/debounce)
+- [Source on GitHub](https://github.com/anilkumarthakur60/debounce)

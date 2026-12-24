@@ -17,7 +17,7 @@ value. One tiny core engine, eight framework bindings.
 - 🛑 **`AbortSignal`-native** - cancel pending work; `debounceAsync` aborts superseded requests.
 - 🧪 **Tested & tree-shakeable** - thorough Vitest suite; `sideEffects: false`.
 
-📖 **[Documentation](https://anilkumarthakur60.github.io/debounce/)** · 🚀 **[Live demos](https://anil-labs-debounce.vercel.app)**
+📖 **[Documentation](https://anilkumarthakur60.github.io/debounce/)**
 
 ## Install
 
@@ -103,7 +103,7 @@ await search('anil') // resolves with the next real invocation's result
 
 ```
 packages/   core + react/vue/svelte/solid/angular/preact/qwik/lit
-examples/   one Vite feature-gallery per binding (the deployed demos)
+examples/   Vite feature galleries for React, Vue, Svelte, Solid and vanilla JS
 docs/       VitePress documentation site
 ```
 

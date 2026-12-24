@@ -12,9 +12,6 @@ hero:
     - theme: alt
       text: Why debounce?
       link: /guide/introduction
-    - theme: alt
-      text: Live Demos
-      link: https://anil-labs-debounce.vercel.app
 
 features:
   - icon: 🎯

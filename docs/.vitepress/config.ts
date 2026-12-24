@@ -1,7 +1,6 @@
 import { defineConfig } from 'vitepress'
 
 const REPO = 'https://github.com/anilkumarthakur60/debounce'
-const DEMOS = 'https://anil-labs-debounce.vercel.app'
 
 export default defineConfig({
   // '/' for local dev and custom domains; the Pages workflow sets DOCS_BASE
@@ -32,7 +31,6 @@ export default defineConfig({
       { text: 'Utilities', link: '/guide/debounce' },
       { text: 'Frameworks', link: '/frameworks/react' },
       { text: 'Reference', link: '/reference/api' },
-      { text: 'Demos', link: DEMOS },
       {
         text: '0.1.0',
         items: [

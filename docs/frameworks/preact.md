@@ -64,6 +64,7 @@ const [value, setValue, debounced] = useDebouncedState('', 300)
 | `useDebouncedAsync(fn, wait, options?)` | [Async](/guide/debounce-async) debounce with `AbortSignal`. |
 | `useDebouncedValue(value, delay, options?)` | A debounced copy of `value`. |
 | `useDebouncedState(initial, delay, options?)` | `[value, setValue, debouncedValue]` tuple. |
+| `useThrottledValue(value, wait, options?)` | A copy of `value` updated at most once every `wait` ms. |
 | `useRafThrottledValue(value)` | A copy of `value` updated once per frame. |
 
 The callback hooks return the core function, so `.cancel()`, `.flush()` and
@@ -80,4 +81,3 @@ no manual disposal required.
 - [What is @anil-labs/debounce?](/guide/introduction) and [Getting Started](/guide/getting-started)
 - Utilities in depth: [`debounce`](/guide/debounce), [`throttle`](/guide/throttle), [`debounceAsync`](/guide/debounce-async)
 - Full [API & options reference](/reference/api)
-- [Live demos](https://anil-labs-debounce.vercel.app)
